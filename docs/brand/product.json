@@ -1,0 +1,22 @@
+{
+  "name": "Zotero AtlasFlow",
+  "series": "Zotero Flow",
+  "role": [
+    "知识组织",
+    "Knowledge"
+  ],
+  "shortDescription": [
+    "按研究专题整理文献、批注与证据，构建可编辑的知识图谱。",
+    "Map research topics, link PDF annotations and organize evidence in Zotero."
+  ],
+  "introduction": [
+    "面向论文研读和知识整理，在 Zotero 内用画布与大纲组织文献材料、节点和任务，并按需使用 AI 生成研读草稿。",
+    "For paper reading and knowledge organization: arrange literature, nodes, and tasks using a canvas and outline in Zotero, with optional AI-generated reading drafts."
+  ],
+  "githubDescription": "Map research topics, link PDF annotations and organize evidence in Zotero. Part of Zotero Flow.",
+  "repository": "https://github.com/groele/Zotero-AtlasFlow",
+  "addonID": "mindflow@groele.org",
+  "version": "0.0.1",
+  "releaseStatus": "unreleased",
+  "license": "MIT"
+}

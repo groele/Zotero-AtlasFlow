@@ -1,0 +1,315 @@
+<linkset xmlns="http://www.mozilla.org/keymaster/gatekeeper/there.is.only.xul"
+         xmlns:html="http://www.w3.org/1999/xhtml">
+  <html:link rel="localization" href="mindflow.ftl" />
+</linkset>
+<vbox xmlns="http://www.mozilla.org/keymaster/gatekeeper/there.is.only.xul"
+      xmlns:html="http://www.w3.org/1999/xhtml"
+      xmlns:svg="http://www.w3.org/2000/svg"
+      id="mindflow-preferences-pane" class="mindflow-prefs-container"
+      onload="MindFlow_Preferences.init(window)">
+  <html:header class="mindflow-pref-header">
+    <html:div class="mindflow-pref-identity">
+      <html:img class="mindflow-pref-brand-icon" src="chrome://mindflow/content/icons/icon-accent.svg" width="38" height="38" alt="" />
+      <html:div class="mindflow-pref-title-area">
+        <html:h1 class="mindflow-pref-title" data-l10n-id="mindflow-pref-title"></html:h1>
+        <html:span class="mindflow-pref-version" data-l10n-id="mindflow-pref-version" data-l10n-args='{"version":"0.0.1"}'></html:span>
+      </html:div>
+      <html:p id="mindflow-pref-status" class="mindflow-pref-status" role="status" aria-live="polite" data-l10n-id="mindflow-pref-status-checking"></html:p>
+    </html:div>
+    <html:div class="mindflow-miniature" id="mindflow-map-preview" role="img" data-l10n-id="mindflow-pref-preview"></html:div>
+  </html:header>
+
+  <html:nav class="mindflow-pref-tabs" role="tablist" data-l10n-id="mindflow-pref-nav">
+    <html:button id="mindflow-tab-overview" type="button" role="tab" aria-controls="mindflow-panel-overview" aria-selected="true" tabindex="0">
+      <svg:svg class="mindflow-tab-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><svg:path d="M4 3h5a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Zm11 0h5a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1h-5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1ZM4 14h5a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-5a1 1 0 0 1 1-1Zm11 0h5a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1h-5a1 1 0 0 1-1-1v-5a1 1 0 0 1 1-1Z" /></svg:svg>
+      <html:span data-l10n-id="mindflow-pref-tab-overview"></html:span>
+    </html:button>
+    <html:button id="mindflow-tab-workspace" type="button" role="tab" aria-controls="mindflow-panel-workspace" aria-selected="false" tabindex="-1">
+      <svg:svg class="mindflow-tab-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><svg:path d="M4.5 4h15A2.5 2.5 0 0 1 22 6.5v11a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 2 17.5v-11A2.5 2.5 0 0 1 4.5 4ZM2 9h20M9 9v11" /></svg:svg>
+      <html:span data-l10n-id="mindflow-pref-tab-workspace"></html:span>
+    </html:button>
+    <html:button id="mindflow-tab-papers" type="button" role="tab" aria-controls="mindflow-panel-papers" aria-selected="false" tabindex="-1">
+      <svg:svg class="mindflow-tab-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><svg:path d="M12 6C9 4 6 4 2 5v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1Zm0 0v14" /></svg:svg>
+      <html:span data-l10n-id="mindflow-pref-tab-papers"></html:span>
+    </html:button>
+    <html:button id="mindflow-tab-editor" type="button" role="tab" aria-controls="mindflow-panel-editor" aria-selected="false" tabindex="-1">
+      <svg:svg class="mindflow-tab-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><svg:path d="M3 9h6v6H3zM15 3h6v6h-6zM15 15h6v6h-6zM9 12h1a2 2 0 0 0 2-2V8a2 2 0 0 1 2-2h1M9 12h1a2 2 0 0 1 2 2v2a2 2 0 0 0 2 2h1" /></svg:svg>
+      <html:span data-l10n-id="mindflow-pref-tab-editor"></html:span>
+    </html:button>
+    <html:button id="mindflow-tab-archive" type="button" role="tab" aria-controls="mindflow-panel-archive" aria-selected="false" tabindex="-1">
+      <svg:svg class="mindflow-tab-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><svg:path d="M3 4h18v5H3zM5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9m-9 4h4" /></svg:svg>
+      <html:span data-l10n-id="mindflow-pref-tab-archive"></html:span>
+    </html:button>
+    <html:button id="mindflow-tab-maintenance" type="button" role="tab" aria-controls="mindflow-panel-maintenance" aria-selected="false" tabindex="-1">
+      <svg:svg class="mindflow-tab-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><svg:path d="M3 6h5m4 0h9M3 18h9m4 0h5M10 3.5a2.5 2.5 0 1 0 .01 0Zm4 12a2.5 2.5 0 1 0 .01 0Z" /></svg:svg>
+      <html:span data-l10n-id="mindflow-pref-tab-maintenance"></html:span>
+    </html:button>
+  </html:nav>
+  <html:section role="tabpanel" class="mindflow-panel" id="mindflow-panel-overview" aria-labelledby="mindflow-tab-overview">
+    <html:details open="open" class="mindflow-setting-card" id="mindflow-group-quick">
+      <html:summary class="mindflow-card-summary">
+        <html:h2 class="mindflow-card-title" data-l10n-id="mindflow-pref-section-quick"></html:h2>
+        <html:span class="mindflow-summary-value" id="mindflow-value-quick"></html:span>
+      </html:summary>
+      <html:div class="mindflow-card-body">
+        <html:div class="mindflow-quick-row" data-feature="resume">
+          <html:span class="mindflow-feature-icon" aria-hidden="true"><svg:svg class="mindflow-feature-glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><svg:path d="M5 4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4Zm4 3h6m-6 4h4" /></svg:svg></html:span>
+          <html:div class="mindflow-quick-copy">
+            <html:span id="mindflow-quick-resume" class="mindflow-quick-name" data-l10n-id="mindflow-pref-quick-resume"></html:span>
+            <html:span class="mindflow-purpose" id="mindflow-purpose-resume" data-l10n-id="mindflow-pref-purpose-resume"></html:span>
+          </html:div>
+          <html:button type="button" class="mindflow-step" id="mindflow-step-resume" aria-labelledby="mindflow-quick-resume mindflow-step-resume" aria-controls="mindflow-group-workspace">
+            <html:span class="mindflow-visually-hidden" data-l10n-id="mindflow-pref-jump"></html:span>
+          </html:button>
+          <html:input type="checkbox" role="switch" class="mindflow-switch" data-mirror="mindflow-pref-projectResume" aria-labelledby="mindflow-quick-resume" aria-describedby="mindflow-purpose-resume" />
+        </html:div>
+        <html:div class="mindflow-quick-row" data-feature="annotations">
+          <html:span class="mindflow-feature-icon" aria-hidden="true"><svg:svg class="mindflow-feature-glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><svg:path d="M12 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-6M17 4l3 3M9 12l9.25-9.25a1.4 1.4 0 0 1 2 0l1 1a1.4 1.4 0 0 1 0 2L12 15l-4 1Z" /></svg:svg></html:span>
+          <html:div class="mindflow-quick-copy">
+            <html:span id="mindflow-quick-annotations" class="mindflow-quick-name" data-l10n-id="mindflow-pref-quick-annotations"></html:span>
+            <html:span class="mindflow-purpose" id="mindflow-purpose-annotations" data-l10n-id="mindflow-pref-purpose-annotations"></html:span>
+          </html:div>
+          <html:button type="button" class="mindflow-step" id="mindflow-step-annotations" aria-labelledby="mindflow-quick-annotations mindflow-step-annotations" aria-controls="mindflow-group-import">
+            <html:span class="mindflow-visually-hidden" data-l10n-id="mindflow-pref-jump"></html:span>
+          </html:button>
+          <html:input type="checkbox" role="switch" class="mindflow-switch" data-mirror="mindflow-pref-zoteroIncludeAnnotations" aria-labelledby="mindflow-quick-annotations" aria-describedby="mindflow-purpose-annotations" />
+        </html:div>
+        <html:div class="mindflow-quick-row" data-feature="expand">
+          <html:span class="mindflow-feature-icon" aria-hidden="true"><svg:svg class="mindflow-feature-glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><svg:path d="M4 5a2.5 2.5 0 1 0 5 0 2.5 2.5 0 1 0-5 0ZM15 5a2.5 2.5 0 1 0 5 0 2.5 2.5 0 1 0-5 0ZM4 19a2.5 2.5 0 1 0 5 0 2.5 2.5 0 1 0-5 0ZM6.5 7.5v9m11-9c0 8-11 2-11 9" /></svg:svg></html:span>
+          <html:div class="mindflow-quick-copy">
+            <html:span id="mindflow-quick-expand" class="mindflow-quick-name" data-l10n-id="mindflow-pref-quick-expand"></html:span>
+            <html:span class="mindflow-purpose" id="mindflow-purpose-expand" data-l10n-id="mindflow-pref-purpose-expand"></html:span>
+          </html:div>
+          <html:button type="button" class="mindflow-step" id="mindflow-step-expand" aria-labelledby="mindflow-quick-expand mindflow-step-expand" aria-controls="mindflow-group-behavior">
+            <html:span class="mindflow-visually-hidden" data-l10n-id="mindflow-pref-jump"></html:span>
+          </html:button>
+          <html:input type="checkbox" role="switch" class="mindflow-switch" data-mirror="mindflow-pref-autoExpandOnAddChild" aria-labelledby="mindflow-quick-expand" aria-describedby="mindflow-purpose-expand" />
+        </html:div>
+        <html:div class="mindflow-quick-row" data-feature="archive">
+          <html:span class="mindflow-feature-icon" aria-hidden="true"><svg:svg class="mindflow-feature-glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><svg:path d="M3 4h18v5H3zM5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9m-9 4h4" /></svg:svg></html:span>
+          <html:div class="mindflow-quick-copy">
+            <html:span id="mindflow-quick-archive" class="mindflow-quick-name" data-l10n-id="mindflow-pref-quick-archive"></html:span>
+            <html:span class="mindflow-purpose" id="mindflow-purpose-archive" data-l10n-id="mindflow-pref-purpose-archive"></html:span>
+          </html:div>
+          <html:button type="button" class="mindflow-step" id="mindflow-step-archive" aria-labelledby="mindflow-quick-archive mindflow-step-archive" aria-controls="mindflow-group-archive">
+            <html:span class="mindflow-visually-hidden" data-l10n-id="mindflow-pref-jump"></html:span>
+          </html:button>
+          <html:input type="checkbox" role="switch" class="mindflow-switch" data-mirror="mindflow-pref-projectAutoArchive" aria-labelledby="mindflow-quick-archive" aria-describedby="mindflow-purpose-archive" />
+        </html:div>
+        <html:div class="mindflow-quick-row" data-feature="snapshots">
+          <html:span class="mindflow-feature-icon" aria-hidden="true"><svg:svg class="mindflow-feature-glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><svg:path d="M3 4v5h5M3.4 9a9 9 0 1 1 .5 7M12 7v5l3.5 2" /></svg:svg></html:span>
+          <html:div class="mindflow-quick-copy">
+            <html:span id="mindflow-quick-snapshots" class="mindflow-quick-name" data-l10n-id="mindflow-pref-quick-snapshots"></html:span>
+            <html:span class="mindflow-purpose" id="mindflow-purpose-snapshots" data-l10n-id="mindflow-pref-purpose-snapshots"></html:span>
+          </html:div>
+          <html:button type="button" class="mindflow-step" id="mindflow-step-snapshots" aria-labelledby="mindflow-quick-snapshots mindflow-step-snapshots" aria-controls="mindflow-group-snapshots">
+            <html:span class="mindflow-visually-hidden" data-l10n-id="mindflow-pref-jump"></html:span>
+          </html:button>
+          <html:input type="checkbox" role="switch" class="mindflow-switch" data-mirror="mindflow-pref-autoSnapshotEnabled" aria-labelledby="mindflow-quick-snapshots" aria-describedby="mindflow-purpose-snapshots" />
+        </html:div>
+        <html:div class="mindflow-quick-row" data-feature="cloud">
+          <html:span class="mindflow-feature-icon" aria-hidden="true"><svg:svg class="mindflow-feature-glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><svg:path d="M7 18H6a4.5 4.5 0 0 1-.64-8.95A7 7 0 0 1 19 10.5 3.8 3.8 0 0 1 18.2 18H17M12 21V11m-4 4 4-4 4 4" /></svg:svg></html:span>
+          <html:div class="mindflow-quick-copy">
+            <html:span id="mindflow-quick-cloud" class="mindflow-quick-name" data-l10n-id="mindflow-pref-quick-cloud"></html:span>
+            <html:span class="mindflow-purpose" id="mindflow-purpose-cloud" data-l10n-id="mindflow-pref-purpose-cloud"></html:span>
+          </html:div>
+          <html:button type="button" class="mindflow-step" id="mindflow-step-cloud" aria-labelledby="mindflow-quick-cloud mindflow-step-cloud" aria-controls="mindflow-group-cloud">
+            <html:span class="mindflow-visually-hidden" data-l10n-id="mindflow-pref-jump"></html:span>
+          </html:button>
+          <html:input type="checkbox" role="switch" class="mindflow-switch" data-mirror="mindflow-pref-webdav-enabled" aria-labelledby="mindflow-quick-cloud" aria-describedby="mindflow-purpose-cloud" />
+        </html:div>
+      </html:div>
+    </html:details>
+    <html:details class="mindflow-setting-card" id="mindflow-group-start">
+      <html:summary class="mindflow-card-summary">
+        <html:h2 class="mindflow-card-title" data-l10n-id="mindflow-pref-section-start"></html:h2>
+        <html:span class="mindflow-summary-value" id="mindflow-value-start"></html:span>
+      </html:summary>
+      <html:div class="mindflow-card-body">
+      <html:div id="mindflow-pref-startup" class="mindflow-pref-content" />
+      </html:div>
+    </html:details>
+  </html:section>
+  <html:section role="tabpanel" class="mindflow-panel" id="mindflow-panel-workspace" aria-labelledby="mindflow-tab-workspace" hidden="hidden">
+    <html:details class="mindflow-setting-card" id="mindflow-group-workspace">
+      <html:summary class="mindflow-card-summary">
+        <html:h2 class="mindflow-card-title" data-l10n-id="mindflow-pref-section-workspace"></html:h2>
+        <html:span class="mindflow-summary-value" id="mindflow-value-workspace"></html:span>
+      </html:summary>
+      <html:div class="mindflow-card-body">
+      <html:div id="mindflow-pref-workspace" class="mindflow-pref-content" />
+      </html:div>
+    </html:details>
+    <html:details class="mindflow-setting-card" id="mindflow-group-buttons">
+      <html:summary class="mindflow-card-summary">
+        <html:h2 class="mindflow-card-title" data-l10n-id="mindflow-pref-section-buttons"></html:h2>
+        <html:span class="mindflow-summary-value" id="mindflow-value-buttons"></html:span>
+      </html:summary>
+      <html:div class="mindflow-card-body">
+      <html:div id="mindflow-pref-buttons" class="mindflow-pref-content" />
+      </html:div>
+    </html:details>
+    <html:details class="mindflow-setting-card" id="mindflow-group-placement">
+      <html:summary class="mindflow-card-summary">
+        <html:h2 class="mindflow-card-title" data-l10n-id="mindflow-pref-section-placement"></html:h2>
+        <html:span class="mindflow-summary-value" id="mindflow-value-placement"></html:span>
+      </html:summary>
+      <html:div class="mindflow-card-body">
+      <html:div id="mindflow-pref-placement" class="mindflow-pref-content" />
+      </html:div>
+    </html:details>
+  </html:section>
+  <html:section role="tabpanel" class="mindflow-panel" id="mindflow-panel-papers" aria-labelledby="mindflow-tab-papers" hidden="hidden">
+    <html:details class="mindflow-setting-card" id="mindflow-group-import">
+      <html:summary class="mindflow-card-summary">
+        <html:h2 class="mindflow-card-title" data-l10n-id="mindflow-pref-section-import"></html:h2>
+        <html:span class="mindflow-summary-value" id="mindflow-value-import"></html:span>
+      </html:summary>
+      <html:div class="mindflow-card-body">
+      <html:div id="mindflow-pref-literature" class="mindflow-pref-content" />
+      </html:div>
+    </html:details>
+    <html:details class="mindflow-setting-card" id="mindflow-group-analysis">
+      <html:summary class="mindflow-card-summary">
+        <html:h2 class="mindflow-card-title" data-l10n-id="mindflow-pref-section-analysis"></html:h2>
+        <html:span class="mindflow-summary-value" id="mindflow-value-analysis"></html:span>
+      </html:summary>
+      <html:div class="mindflow-card-body">
+      <html:div id="mindflow-pref-ai" class="mindflow-pref-content" />
+      </html:div>
+    </html:details>
+  </html:section>
+  <html:section role="tabpanel" class="mindflow-panel" id="mindflow-panel-editor" aria-labelledby="mindflow-tab-editor" hidden="hidden">
+    <html:details class="mindflow-setting-card" id="mindflow-group-canvas">
+      <html:summary class="mindflow-card-summary">
+        <html:h2 class="mindflow-card-title" data-l10n-id="mindflow-pref-section-canvas"></html:h2>
+        <html:span class="mindflow-summary-value" id="mindflow-value-canvas"></html:span>
+      </html:summary>
+      <html:div class="mindflow-card-body">
+      <html:div id="mindflow-pref-editing" class="mindflow-pref-content" />
+      </html:div>
+    </html:details>
+    <html:details class="mindflow-setting-card" id="mindflow-group-zoom">
+      <html:summary class="mindflow-card-summary">
+        <html:h2 class="mindflow-card-title" data-l10n-id="mindflow-pref-section-zoom"></html:h2>
+        <html:span class="mindflow-summary-value" id="mindflow-value-zoom"></html:span>
+      </html:summary>
+      <html:div class="mindflow-card-body">
+      <html:div id="mindflow-pref-canvas" class="mindflow-pref-content" />
+      </html:div>
+    </html:details>
+    <html:details class="mindflow-setting-card" id="mindflow-group-behavior">
+      <html:summary class="mindflow-card-summary">
+        <html:h2 class="mindflow-card-title" data-l10n-id="mindflow-pref-section-behavior"></html:h2>
+        <html:span class="mindflow-summary-value" id="mindflow-value-behavior"></html:span>
+      </html:summary>
+      <html:div class="mindflow-card-body">
+      <html:div id="mindflow-pref-behavior" class="mindflow-pref-content" />
+      </html:div>
+    </html:details>
+  </html:section>
+  <html:section role="tabpanel" class="mindflow-panel" id="mindflow-panel-archive" aria-labelledby="mindflow-tab-archive" hidden="hidden">
+    <html:details class="mindflow-setting-card" id="mindflow-group-archive">
+      <html:summary class="mindflow-card-summary">
+        <html:h2 class="mindflow-card-title" data-l10n-id="mindflow-pref-section-archive"></html:h2>
+        <html:span class="mindflow-summary-value" id="mindflow-value-archive"></html:span>
+      </html:summary>
+      <html:div class="mindflow-card-body">
+      <html:div id="mindflow-pref-archive" class="mindflow-pref-content" />
+      </html:div>
+    </html:details>
+    <html:details class="mindflow-setting-card" id="mindflow-group-snapshots">
+      <html:summary class="mindflow-card-summary">
+        <html:h2 class="mindflow-card-title" data-l10n-id="mindflow-pref-section-snapshots"></html:h2>
+        <html:span class="mindflow-summary-value" id="mindflow-value-snapshots"></html:span>
+      </html:summary>
+      <html:div class="mindflow-card-body">
+      <html:div id="mindflow-pref-snapshots" class="mindflow-pref-content" />
+      </html:div>
+    </html:details>
+    <html:details class="mindflow-setting-card" id="mindflow-group-mirror">
+      <html:summary class="mindflow-card-summary">
+        <html:h2 class="mindflow-card-title" data-l10n-id="mindflow-pref-section-mirror"></html:h2>
+        <html:span class="mindflow-summary-value" id="mindflow-value-mirror"></html:span>
+      </html:summary>
+      <html:div class="mindflow-card-body">
+      <html:div id="mindflow-pref-backup" class="mindflow-pref-content" />
+      </html:div>
+    </html:details>
+    <html:details class="mindflow-setting-card" id="mindflow-group-cloud">
+      <html:summary class="mindflow-card-summary">
+        <html:h2 class="mindflow-card-title" data-l10n-id="mindflow-pref-section-cloud"></html:h2>
+        <html:span class="mindflow-summary-value" id="mindflow-value-cloud"></html:span>
+      </html:summary>
+      <html:div class="mindflow-card-body">
+      <html:div id="mindflow-pref-webdav" class="mindflow-pref-content" />
+      </html:div>
+    </html:details>
+  </html:section>
+  <html:section role="tabpanel" class="mindflow-panel" id="mindflow-panel-maintenance" aria-labelledby="mindflow-tab-maintenance" hidden="hidden">
+    <html:details class="mindflow-setting-card" id="mindflow-group-keys">
+      <html:summary class="mindflow-card-summary">
+        <html:h2 class="mindflow-card-title" data-l10n-id="mindflow-pref-section-keys"></html:h2>
+      </html:summary>
+      <html:div class="mindflow-card-body">
+      <html:div id="mindflow-pref-shortcuts" class="mindflow-pref-content">
+        <html:div class="mindflow-shortcuts-grid">
+          <html:div class="mindflow-shortcut-item">
+            <html:kbd class="mindflow-kbd" data-l10n-id="mindflow-pref-key-0"></html:kbd>
+            <html:span class="mindflow-shortcut-label" data-l10n-id="mindflow-pref-shortcut-child"></html:span>
+          </html:div>
+          <html:div class="mindflow-shortcut-item">
+            <html:kbd class="mindflow-kbd" data-l10n-id="mindflow-pref-key-1"></html:kbd>
+            <html:span class="mindflow-shortcut-label" data-l10n-id="mindflow-pref-shortcut-sibling"></html:span>
+          </html:div>
+          <html:div class="mindflow-shortcut-item">
+            <html:kbd class="mindflow-kbd" data-l10n-id="mindflow-pref-key-2"></html:kbd>
+            <html:span class="mindflow-shortcut-label" data-l10n-id="mindflow-pref-shortcut-edit"></html:span>
+          </html:div>
+          <html:div class="mindflow-shortcut-item">
+            <html:kbd class="mindflow-kbd" data-l10n-id="mindflow-pref-key-3"></html:kbd>
+            <html:span class="mindflow-shortcut-label" data-l10n-id="mindflow-pref-shortcut-delete"></html:span>
+          </html:div>
+          <html:div class="mindflow-shortcut-item">
+            <html:kbd class="mindflow-kbd" data-l10n-id="mindflow-pref-key-4"></html:kbd>
+            <html:span class="mindflow-shortcut-label" data-l10n-id="mindflow-pref-shortcut-toggle"></html:span>
+          </html:div>
+          <html:div class="mindflow-shortcut-item">
+            <html:kbd class="mindflow-kbd" data-l10n-id="mindflow-pref-key-5"></html:kbd>
+            <html:span class="mindflow-shortcut-label" data-l10n-id="mindflow-pref-shortcut-levels"></html:span>
+          </html:div>
+          <html:div class="mindflow-shortcut-item">
+            <html:kbd class="mindflow-kbd" data-l10n-id="mindflow-pref-key-6"></html:kbd>
+            <html:span class="mindflow-shortcut-label" data-l10n-id="mindflow-pref-shortcut-replace"></html:span>
+          </html:div>
+          <html:div class="mindflow-shortcut-item">
+            <html:kbd class="mindflow-kbd" data-l10n-id="mindflow-pref-key-7"></html:kbd>
+            <html:span class="mindflow-shortcut-label" data-l10n-id="mindflow-pref-shortcut-help"></html:span>
+          </html:div>
+        </html:div>
+      </html:div>
+      </html:div>
+    </html:details>
+    <html:details class="mindflow-setting-card" id="mindflow-group-reset">
+      <html:summary class="mindflow-card-summary">
+        <html:h2 class="mindflow-card-title" data-l10n-id="mindflow-pref-section-reset"></html:h2>
+      </html:summary>
+      <html:div class="mindflow-card-body">
+        <html:div class="mindflow-form-row">
+          <html:div class="mindflow-form-label-wrap">
+            <html:span class="mindflow-form-label" data-l10n-id="mindflow-pref-reset-label"></html:span>
+            <html:span class="mindflow-form-desc" data-l10n-id="mindflow-pref-reset-desc"></html:span>
+          </html:div>
+          <html:button id="mindflow-btn-reset-defaults" class="mindflow-btn-secondary" type="button" data-l10n-id="mindflow-pref-reset-btn"></html:button>
+        </html:div>
+      </html:div>
+    </html:details>
+  <html:footer class="mindflow-pref-release" aria-labelledby="mindflow-release-heading">
+    <html:h2 id="mindflow-release-heading" class="mindflow-pref-release-title" data-l10n-id="mindflow-pref-release-section-title"></html:h2>
+    <html:p><html:span class="mindflow-pref-release-label" data-l10n-id="mindflow-pref-release-notes-label"></html:span><html:a href="https://github.com/groele/Zotero-AtlasFlow/releases" target="_blank" rel="noopener noreferrer" data-l10n-id="mindflow-pref-release-notes-text"></html:a></html:p>
+    <html:p><html:span class="mindflow-pref-release-label" data-l10n-id="mindflow-pref-release-date-label"></html:span><html:span data-l10n-id="mindflow-pref-release-date"></html:span></html:p>
+    <html:p><html:span class="mindflow-pref-release-label" data-l10n-id="mindflow-pref-release-current-label"></html:span><html:span data-l10n-id="mindflow-pref-release-xpi"></html:span></html:p>
+    <html:p><html:span class="mindflow-pref-release-label" data-l10n-id="mindflow-pref-release-repo-label"></html:span><html:a href="https://github.com/groele/Zotero-AtlasFlow" target="_blank" rel="noopener noreferrer" data-l10n-id="mindflow-pref-release-repo"></html:a></html:p>
+  </html:footer>
+  </html:section>
+</vbox>

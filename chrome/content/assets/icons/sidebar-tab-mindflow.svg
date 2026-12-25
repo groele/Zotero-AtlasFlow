@@ -1,0 +1,6 @@
+<svg width="16" height="16" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <title>Zotero AtlasFlow</title>
+  <path fill="context-fill currentColor" d="M60 115C47 104 32 99 16 97Q6 96 6 85V30Q6 19 17 21C43 26 60 39 60 55V78Q53 69 41 61A11 11 0 1 0 36 68Q53 79 60 100Z"/>
+  <path fill="context-fill currentColor" transform="translate(128 0) scale(-1 1)" d="M60 115C47 104 32 99 16 97Q6 96 6 85V30Q6 19 17 21C43 26 60 39 60 55V78Q53 69 41 61A11 11 0 1 0 36 68Q53 79 60 100Z"/>
+  <circle fill="context-fill currentColor" cx="64" cy="23" r="13"/>
+</svg>

@@ -1,0 +1,61 @@
+.mindflow-app {
+  --mf-paper:#fff;--mf-rail:#f4f7f9;--mf-text:#203446;--mf-sub:#576c7c;--mf-line:#dde6eb;
+  --mf-accent:#14665f;--mf-tint:#dff1ed;--mf-warn:#95541e;
+}
+.mindflow-app.dark {
+  --mf-paper:#172232;--mf-rail:#101b29;--mf-text:#e3edf4;--mf-sub:#acbfcc;--mf-line:#344457;
+  --mf-accent:#8bd7c8;--mf-tint:#20403f;--mf-warn:#ffca8a;
+}
+.mf-strip,.mf-desk,.mf-evidence,.mf-alert {
+  font:14px/1.55 system-ui,"Microsoft YaHei UI",sans-serif;color:var(--mf-text);background:var(--mf-paper);
+}
+.mf-strip,.mf-actions,.mf-tools,.mf-heading,.mf-row,.mf-desk form,.mf-alert {
+  display:flex;align-items:center;gap:8px;
+}
+.mf-strip {
+  height:48px;flex:none;padding:0 16px;gap:5px;overflow-x:auto;border-bottom:1px solid var(--mf-line);order:-2;
+}
+.mindflow-app.flex-col-reverse .mf-strip{order:2}
+.mf-strip button,.mf-desk button,.mf-evidence button,.mf-alert button {
+  display:inline-flex;align-items:center;gap:7px;border:0;border-radius:6px;padding:7px 11px;
+  cursor:pointer;font:inherit;text-align:start;line-height:1.4;color:inherit;overflow-wrap:anywhere;
+}
+.mf-strip button{white-space:nowrap;flex:none;font-size:13px}
+.mf-strip .mf-brand{width:clamp(178px,calc(20vw - 16px),242px);color:var(--mf-accent);font-size:14px;padding-left:2px}
+.mf-brand b,.mf-desk aside span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mf-flex,.mf-desk aside span,.mf-row>button:first-of-type,.mf-heading h2{flex:1;min-width:0}
+.mf-strip svg,.mf-desk svg{flex:none}
+.mf-desk button:disabled{opacity:.45;cursor:default}
+.mf-desk button:enabled:hover,.mf-strip button:hover,.mf-evidence button:hover{background:var(--mf-rail)}
+.mf-desk aside button[aria-pressed=true] {
+  background:var(--mf-tint);color:var(--mf-accent);font-weight:600;
+}
+.mf-strip .mf-retry,.mf-alert,.mf-evidence strong{color:var(--mf-warn)}
+.mf-alert{position:absolute;top:48px;right:16px;z-index:85;padding:8px 14px;box-shadow:0 4px 22px #132e4321;border-radius:8px;max-width:90%}
+.mf-desk{position:absolute;inset:48px 0 0;display:grid;grid-template-columns:clamp(194px,20vw,258px) minmax(0,1fr);z-index:45;}
+.mf-desk aside,.mf-desk main{overflow:auto;scrollbar-width:thin}
+.mf-desk aside{background:var(--mf-rail);border-right:1px solid var(--mf-line);padding:20px 12px}
+.mf-desk aside button{width:100%;font-size:13px;margin-bottom:3px;min-height:33px}
+.mf-desk aside button:hover{box-shadow:inset 0 0 0 1px var(--mf-line)}
+.mf-desk small,.mf-desk h3{color:var(--mf-sub);font-size:12px}
+.mf-desk aside small{margin-left:auto}
+.mf-desk h3{font-weight:600;margin:24px 10px 8px}
+.mf-desk main{padding:clamp(24px,3.7vw,56px) max(4vw,calc((100% - 1040px)/2)) 60px}
+.mf-desk h2{font-size:clamp(21px,2.25vw,32px);font-weight:650;letter-spacing:-.02em;overflow-wrap:anywhere}
+.mf-heading{margin-bottom:18px}
+.mf-actions,.mf-desk form{flex-wrap:wrap;margin:0 0 24px}
+.mf-desk .mf-new,.mf-actions button,.mf-desk form button,.mf-tools button{border:1px solid var(--mf-line);background:var(--mf-paper)}
+.mf-desk button.mf-primary,.mf-desk button.mf-primary:hover{background:#176961;color:white;border-color:transparent}
+.mf-desk button.mf-primary:hover{background:#10544d}
+.mf-desk input:not([type=checkbox]){flex:1;min-width:72px;padding:8px 10px;color:var(--mf-text);background:var(--mf-rail);border-radius:6px}
+.mf-tools{padding:0 0 16px;color:var(--mf-sub);font-size:13px;flex-wrap:wrap}
+
+.mf-desk input[type=checkbox]{accent-color:var(--mf-accent);width:15px;height:15px;flex:none}
+.mf-row{padding:7px 2px;border-bottom:1px solid var(--mf-line)}
+.mf-row svg,.mf-evidence button{color:var(--mf-accent)}
+.mf-desk article{padding:10px 0 10px 14px;border-left:2px solid var(--mf-line)}
+.mf-desk article button{font-weight:600}
+.mf-desk p,.mf-evidence blockquote,.mf-desk blockquote{white-space:pre-wrap;overflow-wrap:anywhere;color:var(--mf-sub);margin:6px 10px 10px}
+.mf-evidence{font-size:13px;user-select:text}
+.mf-evidence blockquote,.mf-desk blockquote{background:var(--mf-rail);border-left:3px solid var(--mf-accent);padding:10px;margin:8px 0}
+.mf-desk :focus-visible,.mf-strip :focus-visible,.mf-evidence :focus-visible{outline:2px solid var(--mf-accent);outline-offset:1px}

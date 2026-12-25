@@ -1,0 +1,29 @@
+# Temporary and backup directories
+/backups/
+/tests/
+/output/
+**/node_modules/
+**/__pycache__/
+*.pyc
+# Local builds and installer checksums are delivery artifacts.
+*.xpi
+/SHA256SUMS.txt
+/SHA512SUMS.txt
+/docs/package-verification.json
+
+# OS metadata
+.DS_Store
+Thumbs.db
+
+# Editor directories and files
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Logs
+logs
+*.log

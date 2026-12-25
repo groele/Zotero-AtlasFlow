@@ -1,0 +1,10 @@
+# AtlasFlow release policy
+
+AtlasFlow starts at v0.0.1 in a separate repository. MindFlow keeps its existing history, tags, releases and feeds. The two products share the installed add-on ID `mindflow@groele.org` so an existing user can migrate once by installing the new XPI manually.
+
+1. Keep the package and lock files, both manifests, brand metadata, localized version arguments, README files and runtime asset URLs in sync. Increment the version for each subsequent development round. Build with `npm test`.
+2. During local development use `releaseStatus: unreleased` in the product metadata. A candidate build verifies the XPI without modifying update feeds. Before the first release, both feeds have an empty updates array and the architecture baseline records a null last release.
+3. Create local annotated tags with `python scripts/release-tags.py --create-tag vX.Y.Z` after committing a clean, reviewed build. Verify with `python scripts/release-tags.py --tag vX.Y.Z`. Do not move tags or reuse a version for changed runtime bytes.
+4. Only publish with explicit authorization. Use the exact tagged XPI for the release asset `zotero-atlasflow-X.Y.Z.xpi`. Use the title `Zotero AtlasFlow X.Y.Z`. Verify the downloaded bytes against the candidate before advertising the update. If a runtime change is required, prepare a new version.
+5. To publish metadata for an already tagged candidate, set the product status to released in the publication checkout. Update the baseline, README links and release notes. Generate both identical update manifests from the verified payload with `python scripts/package-xpi.py --update-feeds` and check them with `--verify-only`. Confirm the SHA-512 and immutable release URL, then re-run the guard. Keep the tagged runtime immutable. In the next development cycle the settings footer can link to the previous verified installer.
+6. The installed add-on checks `https://raw.githubusercontent.com/groele/Zotero-AtlasFlow/main/zotero/update.json`. The root copy is a mirror. Never redirect either legacy MindFlow feed to the lower version number.

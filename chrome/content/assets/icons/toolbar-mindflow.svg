@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <title>Zotero AtlasFlow</title>
+  <defs>
+    <linearGradient id="page" x1="8" y1="20" x2="50" y2="111" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#7B8AFF"/>
+      <stop offset=".56" stop-color="#4E60ED"/>
+      <stop offset="1" stop-color="#294BC5"/>
+    </linearGradient>
+    <linearGradient id="idea" x1="5" y1="22" x2="54" y2="112" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#27D5CB"/>
+      <stop offset=".55" stop-color="#0CB3A2"/>
+      <stop offset="1" stop-color="#00817D"/>
+    </linearGradient>
+    <linearGradient id="spark" x1="58" y1="9" x2="72" y2="33" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFC745"/>
+      <stop offset="1" stop-color="#FF782B"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#page)" d="M60 115C47 104 32 99 16 97Q6 96 6 85V30Q6 19 17 21C43 26 60 39 60 55V78Q53 69 41 61A11 11 0 1 0 36 68Q53 79 60 100Z"/>
+  <path fill="url(#idea)" transform="translate(128 0) scale(-1 1)" d="M60 115C47 104 32 99 16 97Q6 96 6 85V30Q6 19 17 21C43 26 60 39 60 55V78Q53 69 41 61A11 11 0 1 0 36 68Q53 79 60 100Z"/>
+  <circle fill="url(#spark)" cx="64" cy="23" r="13"/>
+</svg>

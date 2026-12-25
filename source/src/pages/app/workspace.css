@@ -1,0 +1,65 @@
+.mindflow-app {
+  --mf-rail:#f5f6f8;--mf-text:#202833;--mf-sub:#59697c;--mf-line:#dfe4eb;
+  --mf-accent:#166c72;--mf-tint:#e1f1f1;
+}
+.mindflow-app.dark {
+  --mf-paper:#24272e;--mf-rail:#1c1f25;--mf-text:#edf0f5;--mf-sub:#b1bdce;--mf-line:#3c424d;
+  --mf-accent:#8edbd3;--mf-tint:#1f4348;
+}
+.mf-strip button[aria-pressed=true]{color:var(--mf-text)}
+.mf-strip button[aria-pressed=true]::after{background:linear-gradient(90deg,#635bd9,#169a99);height:2px}
+.mf-strip button[aria-pressed]:hover{color:var(--mf-text)}
+.mf-desk .mf-heading{margin-bottom:14px}
+.mf-desk .mf-heading h2{font-size:clamp(20px,1.6vw,25px);font-weight:650}
+.mf-desk aside small,.mf-source-head small,.mf-source-tools small{
+  border-radius:20px;background:color-mix(in srgb,var(--mf-sub) 9%,transparent);font:500 12px/19px system-ui;
+  padding:0 7px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.mf-desk aside button{min-height:32px;padding-block:7px}
+.mf-desk aside h3{margin-block:22px 6px}
+.mf-desk .mf-actions,.mf-desk .mf-summary{margin-bottom:16px;gap:8px}
+.mf-desk .mf-summary{padding-block:10px;gap:10px 22px;border-block:1px solid var(--mf-line)}
+.mf-desk .mf-actions button,.mf-desk .mf-tools button{font-size:13px;min-height:30px;padding:6px 10px;border-radius:7px}
+.mf-desk .mf-tools .mf-switch button,.mf-desk .mf-search button{padding:5px;min-height:26px}
+.mf-desk .mf-tools .mf-batch{background:var(--mf-tint);border-color:transparent}
+.mf-desk .is-grid{gap:15px}
+.mf-desk .is-grid .mf-row{border-radius:10px;box-shadow:0 2px 6px #15203308;overflow:hidden}
+.mf-desk .is-grid .mf-row[data-current=true]{border-color:color-mix(in srgb,var(--mf-accent) 54%,var(--mf-line))}
+.mf-desk .is-grid .mf-row:is(:hover,[data-selected=true]){border-color:var(--mf-accent);box-shadow:0 3px 12px #132c4914}
+.mf-desk .is-grid .mf-open:focus-visible{outline-offset:-3px}
+.mf-desk .is-grid .mf-map-title{font-size:14px;padding:11px 14px 3px}
+.mf-desk .is-grid small{padding-inline:14px}
+.mf-desk .is-list .mf-row:hover,.mf-source-head{background:var(--mf-rail)}
+.mf-desk .mf-tools .mf-select-all{background:transparent;border-color:transparent;color:var(--mf-accent)}
+.mf-desk .mf-source-tools{border-bottom:1px solid var(--mf-line);padding:0 0 9px;margin-bottom:14px}
+.mf-source-tools .mf-search{margin-inline-start:auto}
+.mf-desk .mf-source-tools button[aria-pressed]{background:none;border:0}
+.mf-desk .mf-source-tools button[aria-pressed=true]{color:var(--mf-accent);font-weight:600;background:var(--mf-tint)}
+.mf-actions [role=status]{font-size:13px;color:var(--mf-accent)}
+.mf-source{border:1px solid var(--mf-line);border-radius:10px;overflow:hidden;margin-block:12px;font-size:13px}
+.mf-source-head,.mf-quote-actions{display:flex;gap:8px;align-items:center;padding:8px 14px}
+.mf-source-head>svg,.mf-quote-actions button,.mf-source-head button+small+button{color:var(--mf-accent)}
+.mf-source-head button:first-of-type{flex:1;min-width:0;color:var(--mf-text);font-weight:600;font-size:14px}
+.mf-desk .mf-source button{padding:5px 6px}
+.mf-quote{border-top:1px solid var(--mf-line);padding:10px 15px 12px;user-select:text}
+.mf-quote-actions{padding:0;flex-wrap:wrap;font-size:12px}
+.mf-quote-actions strong{color:var(--mf-warn);margin-inline-start:auto}
+.mf-compare{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,305px),1fr));gap:12px}
+.mf-compare blockquote{font-size:14px;color:var(--mf-text);line-height:1.75;padding:8px 14px;border-left-width:2px}
+.mf-compare blockquote+blockquote{border-color:var(--mf-warn);background:color-mix(in srgb,var(--mf-warn) 7%,var(--mf-paper))}
+.mf-compare blockquote button{display:flex;background:var(--mf-tint);color:var(--mf-accent);font-size:13px;margin-top:8px}
+.mf-compare blockquote p,.mf-quote>p{margin:4px 0}
+@media(min-width:741px){
+ .mf-desk main{padding:26px max(26px,calc((100% - 1180px)/2)) 52px}
+ .mf-desk aside{padding:15px 10px}
+ .mf-desk .mf-catalog.is-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,254px),1fr))}
+}
+@media(max-width:740px){
+ .mf-source-head{flex-wrap:wrap}
+ .mf-source-head button:first-of-type{flex-basis:75%}
+ .mf-source-tools .mf-search{flex-basis:100%;max-width:none}
+ .mf-desk .mf-summary{gap:9px}
+ .mf-desk .mf-tools .mf-batch{max-width:100%}
+}
+@media(prefers-reduced-motion:no-preference){
+ .mf-strip button,.mf-desk button,.mf-catalog .mf-row{transition:background-color .15s,border-color .15s,box-shadow .15s}
+}
