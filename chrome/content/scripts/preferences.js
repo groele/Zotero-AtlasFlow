@@ -525,7 +525,6 @@
   }
 
   // src/preferenceNavigation.ts
-  var sessions = /* @__PURE__ */ new WeakMap();
   function syncOverview(doc) {
     for (const shortcut of doc.querySelectorAll("#mindflow-preferences-pane [data-mirror]")) {
       const control = doc.getElementById(shortcut.dataset.mirror);
@@ -534,15 +533,10 @@
     }
     updatePresentation(doc);
   }
-  function bindPreferencesPane(win) {
+  function bindPreferencesPane(win, signal) {
     const doc = win.document;
     const root = doc.getElementById("mindflow-preferences-pane");
     if (!root) return;
-    sessions.get(root)?.abort();
-    const controller = new AbortController();
-    sessions.set(root, controller);
-    const { signal } = controller;
-    win.addEventListener("unload", () => controller.abort(), { once: true, signal });
     const tabs = Array.from(root.querySelectorAll('[role="tab"]'));
     const panels = tabs.map((tab) => doc.getElementById(tab.getAttribute("aria-controls")));
     const tablist = root.querySelector('[role="tablist"]');
@@ -1222,7 +1216,7 @@
   }
 
   // src/preferences.ts
-  var paneObservers = /* @__PURE__ */ new WeakMap();
+  var paneSessions = /* @__PURE__ */ new WeakMap();
   function refreshControls(doc) {
     const settings = readSettings();
     for (const fields of Object.values(FIELDS)) {
@@ -1238,8 +1232,14 @@
     updateDependencies(doc);
   }
   function init(win) {
+    const doc = win.document;
+    paneSessions.get(doc)?.abort();
+    const session = new AbortController();
+    const { signal } = session;
+    paneSessions.set(doc, session);
+    win.addEventListener("pagehide", () => session.abort(), { once: true, signal });
+    signal.addEventListener("abort", () => paneSessions.delete(doc), { once: true });
     try {
-      const doc = win.document;
       const settings = readSettings();
       for (const [group, fields] of Object.entries(FIELDS)) {
         const container = doc.getElementById("mindflow-pref-" + group);
@@ -1274,7 +1274,7 @@
             } catch (error) {
               status(doc, String(error?.message || error), true);
             }
-          });
+          }, { signal });
           container.appendChild(button);
         }
         if (group === "snapshots") {
@@ -1290,11 +1290,11 @@
           ), "mindflow-pref-notice-webdav");
         }
       }
-      bindPreferencesPane(win);
+      bindPreferencesPane(win, signal);
       updateDependencies(doc);
       const resetButton = doc.getElementById("mindflow-btn-reset-defaults");
       if (resetButton) {
-        resetButton.onclick = () => {
+        resetButton.addEventListener("click", () => {
           if (!win.confirm(T("恢复 AtlasFlow 默认偏好设置？已保存的思维导图、文献附件和历史快照不会被删除。", "Restore AtlasFlow default preferences? Saved mind maps, literature items, and snapshots will not be deleted."))) return;
           try {
             const fresh = JSON.parse(JSON.stringify(DEFAULTS));
@@ -1311,18 +1311,19 @@
           } catch (error) {
             status(doc, T("重置失败：", "Reset failed: ") + error, true);
           }
-        };
+        }, { signal });
       }
-      if (!paneObservers.has(doc) && Zotero.Prefs?.registerObserver) {
-        const observer = [ROOT, ...Object.keys(NATIVE_DEFAULTS).map((key) => PREFIX + key)].map((key) => Zotero.Prefs.registerObserver(key, () => refreshControls(doc), true));
-        paneObservers.set(doc, observer);
-        win.addEventListener("unload", () => {
-          for (const id of observer) Zotero.Prefs.unregisterObserver?.(id);
-          paneObservers.delete(doc);
-        }, { once: true });
+      if (Zotero.Prefs?.registerObserver && Zotero.Prefs?.unregisterObserver) {
+        for (const key of [ROOT, ...Object.keys(NATIVE_DEFAULTS).map((key2) => PREFIX + key2)]) {
+          const id = Zotero.Prefs.registerObserver(key, () => {
+            if (!signal.aborted) refreshControls(doc);
+          }, true);
+          signal.addEventListener("abort", () => Zotero.Prefs.unregisterObserver(id), { once: true });
+        }
       }
       status(doc, "", false, "loaded");
     } catch (error) {
+      session.abort();
       Zotero.logError?.("[AtlasFlow] Preference pane error: " + error);
       status(win.document, T("设置面板加载失败：", "Failed to load preferences pane: ") + error, true);
     }

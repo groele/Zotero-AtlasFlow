@@ -1964,7 +1964,7 @@
 
           // F. Request opening Zotero Native Preferences Page (Plugin Settings Area)
           if (data.type === 'MINDFLOW_OPEN_PREFERENCES') {
-            data.target === 'llm-for-zotero' ? this.openLLMPreferences() : this.openPreferencesPane(window);
+            data.target === 'llm-for-zotero' ? this.openLLMPreferences(window) : this.openPreferencesPane(window);
           }
 
           // G. Request saving MindMapDocument directly to Zotero Item Attachment & Note
@@ -3116,9 +3116,8 @@
       });
     },
 
-    openLLMPreferences() {
-      if (typeof Zotero.openPreferences !== 'function') throw new Error('无法打开 Zotero 设置。');
-      Zotero.openPreferences('zotero-llm@github.com.yilewang');
+    openLLMPreferences(targetWindow) {
+      return this.openPreferencesPane(targetWindow, 'zotero-llm@github.com.yilewang');
     },
     async preparePaperAnalysis(reference, options = {}) {
       if (this._lifecycleActive === false) throw new Error(AI_CANCELLED);
@@ -4084,7 +4083,7 @@
       return mfNoteSync.renderNodeToHtml(node, level, parentNode);
     },
 
-    openPreferencesPane(targetWindow) {
+    openPreferencesPane(targetWindow, pane = this._preferencePaneID || 'mindflow@groele.org') {
       try {
         const win =
           targetWindow ||
@@ -4093,7 +4092,7 @@
 
         // 1. Zotero.openPreferences API
         if (typeof Zotero.openPreferences === 'function') {
-          Zotero.openPreferences(this._preferencePaneID || 'mindflow@groele.org');
+          Zotero.openPreferences(pane);
           return;
         }
 
@@ -4103,7 +4102,7 @@
             'chrome://zotero/content/preferences/preferences.xhtml',
             'preferences',
             'chrome,titlebar,toolbar,centerscreen,resizable=yes',
-            { pane: this._preferencePaneID || 'mindflow@groele.org' }
+            { pane }
           );
           return;
         }

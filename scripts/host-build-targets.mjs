@@ -54,13 +54,13 @@ export const ENTRY_PARTS = [
   { file: 'src/host/entry/09-methods-toolbar-and-window-cleanup.ts', lines: [2112, 2417], role: 'methods-toolbar-and-window-cleanup' },
   { file: 'src/host/entry/10-methods-attachments-and-open-trigger.ts', lines: [2418, 2648], role: 'methods-attachments-and-open-trigger' },
   { file: 'src/host/entry/11-methods-open-mind-flow.ts', lines: [2649, 2935], role: 'methods-open-mind-flow' },
-  { file: 'src/host/entry/12-methods-serialize-item-and-ai-config.ts', lines: [2936, 3121], role: 'methods-serialize-item-and-ai-config' },
-  { file: 'src/host/entry/13-methods-prepare-paper-analysis.ts', lines: [3122, 3373], role: 'methods-prepare-paper-analysis' },
-  { file: 'src/host/entry/14-methods-analyze-paper-with-ai-begin.ts', lines: [3374, 3719], role: 'methods-analyze-paper-with-ai-begin' },
-  { file: 'src/host/entry/15-methods-analyze-paper-with-ai-end.ts', lines: [3720, 3771], role: 'methods-analyze-paper-with-ai-end' },
-  { file: 'src/host/entry/16-methods-save-mind-map-begin.ts', lines: [3772, 4080], role: 'methods-save-mind-map-begin' },
-  { file: 'src/host/entry/17-methods-save-mind-map-end.ts', lines: [4081, 4131], role: 'methods-save-mind-map-end' },
-  { file: 'src/host/entry/18-methods-shutdown-and-init-launch.ts', lines: [4132, 4210], role: 'methods-shutdown-and-init-launch' },
+  { file: 'src/host/entry/12-methods-serialize-item-and-ai-config.ts', lines: [2936, 3120], role: 'methods-serialize-item-and-ai-config' },
+  { file: 'src/host/entry/13-methods-prepare-paper-analysis.ts', lines: [3121, 3372], role: 'methods-prepare-paper-analysis' },
+  { file: 'src/host/entry/14-methods-analyze-paper-with-ai-begin.ts', lines: [3373, 3718], role: 'methods-analyze-paper-with-ai-begin' },
+  { file: 'src/host/entry/15-methods-analyze-paper-with-ai-end.ts', lines: [3719, 3770], role: 'methods-analyze-paper-with-ai-end' },
+  { file: 'src/host/entry/16-methods-save-mind-map-begin.ts', lines: [3771, 4079], role: 'methods-save-mind-map-begin' },
+  { file: 'src/host/entry/17-methods-save-mind-map-end.ts', lines: [4080, 4130], role: 'methods-save-mind-map-end' },
+  { file: 'src/host/entry/18-methods-shutdown-and-init-launch.ts', lines: [4131, 4209], role: 'methods-shutdown-and-init-launch' },
 ];
 
 export const ENTRY_TARGET = {

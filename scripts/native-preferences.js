@@ -7,10 +7,24 @@
   const check=(ok,title)=>{if(!ok)throw Error(title);result.checks.push(title);};
   const wait=async fn=>{for(let i=0;i<130;i++){const v=fn();if(v)return v;await delay(100);}throw Error('Timed out waiting for '+fn);};
   let w;
+  const { registerObserver, unregisterObserver } = Zotero.Prefs;
+  const observed = new Set();
+  // Track registrations in this isolated profile, including those recreated by Reset.
+  Zotero.Prefs.registerObserver = function(key,...args){
+    const id=registerObserver.call(this,key,...args);
+    if(key==='mindflow.mindflow_app_settings'||String(key).startsWith('extensions.mindflow.'))observed.add(id);
+    return id;
+  };
+  Zotero.Prefs.unregisterObserver = function(id,...args){
+    const result=unregisterObserver.call(this,id,...args);
+    observed.delete(id);
+    return result;
+  };
   try{
     const host=await wait(()=>Zotero.MindFlow?._preferencePaneID&&Zotero.MindFlow);
     const win=await wait(()=>Zotero.getMainWindow()?.ZoteroPane&&Zotero.getMainWindow());
     result.id=host._preferencePaneID;
+    const baseline=new Set(observed);
     host.openPreferencesPane(win);
     w=await wait(()=>Array.from(Services.wm.getEnumerator(null)).find(x=>x.location.href.includes('preferences/preferences.xhtml')));
     const doc=w.document;
@@ -19,6 +33,8 @@
     w.resizeTo(1100,Math.min(1180,w.screen.availHeight-30));
     await delay(700);
     const cards=Array.from(root.querySelectorAll('details'));
+    const observerCount=observed.size;
+    check(observerCount>baseline.size,'Opening registers preference observers');
     const box=n=>n.getBoundingClientRect();
     const shot=async name=>{
       await delay(400);
@@ -244,9 +260,24 @@
     query('');
     await delay(250);
     check(active()===0&&panels.filter(p=>!p.hidden).length===1&&cards.every((g,i)=>g.open===openBefore[i]),'Native search restores current tab and groups');
+    check(observed.size===observerCount,'Reset keeps exactly one set of observers');
+    w.close();
+    await wait(()=>w.closed);
+    await delay(350);
+    check(observed.size===baseline.size&&[...observed].every(id=>baseline.has(id)),'Closing removes all pane observers');
+    host.openPreferencesPane(win);
+    w=await wait(()=>Array.from(Services.wm.getEnumerator(null)).find(x=>!x.closed&&x.location.href.includes('preferences/preferences.xhtml')));
+    await wait(()=>w.document.getElementById('mindflow-pref-projectAutoArchive'));
+    check(observed.size===observerCount,'Reopening binds one set of observers');
+    w.close();
+    await wait(()=>w.closed);
+    await delay(350);
+    check(observed.size===baseline.size&&[...observed].every(id=>baseline.has(id)),'Second close leaves no stale observer');
     result.pass=true;
   }catch(e){result.error=String(e);result.stack=e.stack;result.body=w?.document?.getElementById('mindflow-preferences-pane')?.textContent?.slice(0,400);}
+  Zotero.Prefs.registerObserver=registerObserver;
+  Zotero.Prefs.unregisterObserver=unregisterObserver;
   await IOUtils.writeUTF8(PathUtils.join(dir,'preferences.json'),JSON.stringify(result,null,2));
-  w?.close();
+  if(w&&!w.closed)w.close();
   Services.startup.quit(Services.startup.eAttemptQuit);
 })();

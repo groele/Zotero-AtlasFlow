@@ -180,7 +180,6 @@
       });
     },
 
-    openLLMPreferences() {
-      if (typeof Zotero.openPreferences !== 'function') throw new Error('无法打开 Zotero 设置。');
-      Zotero.openPreferences('zotero-llm@github.com.yilewang');
+    openLLMPreferences(targetWindow) {
+      return this.openPreferencesPane(targetWindow, 'zotero-llm@github.com.yilewang');
     },

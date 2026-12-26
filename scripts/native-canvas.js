@@ -118,9 +118,14 @@
     if(!doc.querySelector('.af-library'))doc.querySelector('button[aria-label="文档库"]').click();
     await wait(()=>doc.querySelector('.af-filters'),'switcher');
     const filters=doc.querySelectorAll('.af-filters button');
+    const kinds=['all','library','project','free'];
+    await wait(()=>kinds.slice(1).every(kind=>doc.querySelector('.af-entry[data-kind="'+kind+'"]')),'library summaries loaded');
     for(const i of [1,2,3,0]){
-      filters[i].click();await Zotero.Promise.delay(180);
-      check(doc.querySelectorAll('.af-entry').length>0,'Document filter '+i);
+      filters[i].click();
+      await wait(()=>filters[i].getAttribute('aria-pressed')==='true'&&doc.querySelector('.af-entry'),'active filter '+i);
+      const rows=[...doc.querySelectorAll('.af-entry')];
+      check(i===0?kinds.slice(1).every(k=>rows.some(r=>r.dataset.kind===k)):
+        rows.length>0&&rows.every(r=>r.dataset.kind===kinds[i]),'Document filter '+kinds[i]);
     }
     await shot('canvas',1440,840);
     const surface = text=>doc.querySelector('span[title="'+text+'"]').closest('.absolute.select-none');

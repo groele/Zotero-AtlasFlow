@@ -24,7 +24,7 @@ import {
 
 declare const Zotero: any;
 
-const paneObservers = new WeakMap<Document, any>();
+const paneSessions = new WeakMap<Document, AbortController>();
 
 function refreshControls(doc: Document): void {
   const settings = readSettings();
@@ -42,8 +42,16 @@ function refreshControls(doc: Document): void {
 }
 
 export function init(win: Window): void {
+  const doc = win.document;
+  paneSessions.get(doc)?.abort();
+  const session = new AbortController();
+  const { signal } = session;
+  paneSessions.set(doc, session);
+  // Zotero can tear down its pane sandbox before window unload callbacks run.
+  // Dispose observers and the tab/search handlers together while the pane is live.
+  win.addEventListener('pagehide', () => session.abort(), { once: true, signal });
+  signal.addEventListener('abort', () => paneSessions.delete(doc), { once: true });
   try {
-    const doc = win.document;
     const settings = readSettings();
 
     for (const [group, fields] of Object.entries(FIELDS)) {
@@ -80,7 +88,7 @@ export function init(win: Window): void {
           } catch (error: any) {
             status(doc, String(error?.message || error), true);
           }
-        });
+        }, { signal });
         container.appendChild(button);
       }
       if (group === 'snapshots') {
@@ -97,12 +105,12 @@ export function init(win: Window): void {
       }
     }
 
-    bindPreferencesPane(win);
+    bindPreferencesPane(win, signal);
     updateDependencies(doc);
 
     const resetButton = doc.getElementById('mindflow-btn-reset-defaults');
     if (resetButton) {
-      resetButton.onclick = () => {
+      resetButton.addEventListener('click', () => {
         if (!win.confirm(T('恢复 AtlasFlow 默认偏好设置？已保存的思维导图、文献附件和历史快照不会被删除。', 'Restore AtlasFlow default preferences? Saved mind maps, literature items, and snapshots will not be deleted.'))) return;
         try {
           const fresh = JSON.parse(JSON.stringify(DEFAULTS));
@@ -119,21 +127,21 @@ export function init(win: Window): void {
         } catch (error: any) {
           status(doc, T('重置失败：', 'Reset failed: ') + error, true);
         }
-      };
+      }, { signal });
     }
 
-    if (!paneObservers.has(doc) && Zotero.Prefs?.registerObserver) {
-      const observer = [ROOT,...Object.keys(NATIVE_DEFAULTS).map(key=>PREFIX+key)]
-        .map(key=>Zotero.Prefs.registerObserver(key, () => refreshControls(doc), true));
-      paneObservers.set(doc, observer);
-      win.addEventListener('unload', () => {
-        for (const id of observer) Zotero.Prefs.unregisterObserver?.(id);
-        paneObservers.delete(doc);
-      }, { once: true });
+    if (Zotero.Prefs?.registerObserver && Zotero.Prefs?.unregisterObserver) {
+      for (const key of [ROOT, ...Object.keys(NATIVE_DEFAULTS).map(key => PREFIX + key)]) {
+        const id = Zotero.Prefs.registerObserver(key, () => {
+          if (!signal.aborted) refreshControls(doc);
+        }, true);
+        signal.addEventListener('abort', () => Zotero.Prefs.unregisterObserver(id), { once: true });
+      }
     }
 
     status(doc, '', false, 'loaded');
   } catch (error: any) {
+    session.abort();
     Zotero.logError?.('[AtlasFlow] Preference pane error: ' + error);
     status(win.document, T('设置面板加载失败：', 'Failed to load preferences pane: ') + error, true);
   }

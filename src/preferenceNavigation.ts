@@ -4,8 +4,6 @@ import { updatePresentation } from './preferencePreview';
  * One tablist per pane. Overview checkboxes are shortcuts to the real controls;
  * only the existing field listeners persist settings or validate changes.
  */
-const sessions = new WeakMap<HTMLElement, AbortController>();
-
 export function syncOverview(doc: Document): void {
   for (const shortcut of doc.querySelectorAll<HTMLInputElement>('#mindflow-preferences-pane [data-mirror]')) {
     const control = doc.getElementById(shortcut.dataset.mirror!) as HTMLInputElement | null;
@@ -15,15 +13,10 @@ export function syncOverview(doc: Document): void {
   updatePresentation(doc);
 }
 
-export function bindPreferencesPane(win: Window): void {
+export function bindPreferencesPane(win: Window, signal: AbortSignal): void {
   const doc = win.document;
   const root = doc.getElementById('mindflow-preferences-pane');
   if (!root) return;
-  sessions.get(root)?.abort();
-  const controller = new AbortController();
-  sessions.set(root, controller);
-  const { signal } = controller;
-  win.addEventListener('unload', () => controller.abort(), { once: true, signal });
 
   const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
   const panels = tabs.map(tab => doc.getElementById(tab.getAttribute('aria-controls')!)!);

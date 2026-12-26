@@ -240,3 +240,16 @@ test('host storage and attachment validation reject malformed dates, relationshi
   });
   assert.equal(blocked.success, false);
 });
+
+test('model and workspace settings share the native dialog fallback when openPreferences is absent', () => {
+  const f = fixture(), panes = [];
+  f.Zotero.openPreferences = undefined;
+  f.win.openDialog = (url, name, flags, options) => {
+    assert.equal(url, 'chrome://zotero/content/preferences/preferences.xhtml');
+    panes.push(options.pane);
+  };
+  f.host._preferencePaneID = 'registered-pane';
+  f.host.openLLMPreferences(f.win);
+  f.host.openPreferencesPane(f.win);
+  assert.deepEqual(panes, ['zotero-llm@github.com.yilewang','registered-pane']);
+});

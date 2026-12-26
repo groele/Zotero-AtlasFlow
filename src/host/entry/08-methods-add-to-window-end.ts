@@ -44,7 +44,7 @@
 
           // F. Request opening Zotero Native Preferences Page (Plugin Settings Area)
           if (data.type === 'MINDFLOW_OPEN_PREFERENCES') {
-            data.target === 'llm-for-zotero' ? this.openLLMPreferences() : this.openPreferencesPane(window);
+            data.target === 'llm-for-zotero' ? this.openLLMPreferences(window) : this.openPreferencesPane(window);
           }
 
           // G. Request saving MindMapDocument directly to Zotero Item Attachment & Note
