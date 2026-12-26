@@ -69,6 +69,7 @@ export async function renderItemPaneContent(opts: {
     return node;
   };
   const header = createEl('div', 'mf-header-top');
+  header.setAttribute('data-section', 'paper');
   header.appendChild(label('current-item', '当前文献', 'Current item'));
   if (!isEditable) {
     const badge = label('readonly-badge', '只读文献', 'Read-only');
@@ -86,6 +87,7 @@ export async function renderItemPaneContent(opts: {
   if (template) templateSelect.value = template;
   if (state) { state.templateTarget = target.id; state.templateSelect = templateSelect; }
   const createHeader = createEl('div', 'mf-header-top');
+  createHeader.setAttribute('data-section', 'create');
   createHeader.appendChild(templateLabel);
   if (!totalMaps) createHeader.appendChild(label('no-map', '暂无关联导图', 'No linked maps'));
   const primaryBtn = createEl('button', 'mf-btn-primary', totalMaps ? T('新增导图', 'Add map') : T('创建导图', 'Create map'));
@@ -206,7 +208,7 @@ export async function renderItemPaneContent(opts: {
     header.appendChild(toolPdf);
     lastPaneActions.push({ id: 'pdf', button: toolPdf, hasPDF: true });
   }
-  const toolImport = createEl('button', 'mf-tool-btn', T('导入导图', 'Import Map'));
+  const toolImport = createEl('button', 'mf-tool-btn', T('导入导图', 'Import'));
   toolImport.setAttribute('data-l10n-id', 'mindflow-item-pane-action-import');
   toolImport.disabled = false;
   toolImport.type = 'button';
@@ -217,7 +219,7 @@ export async function renderItemPaneContent(opts: {
     await host.openMindFlow({ mode: 'import_file' }, win);
   });
   toolsGrid.appendChild(toolImport);
-  const toolBlank = createEl('button', 'mf-tool-btn', T('独立空白导图', 'Blank Map'));
+  const toolBlank = createEl('button', 'mf-tool-btn', T('独立空白导图', 'Blank map'));
   toolBlank.setAttribute('data-l10n-id', 'mindflow-item-pane-action-blank');
   toolBlank.disabled = false;
   toolBlank.type = 'button';
@@ -235,7 +237,7 @@ export async function renderItemPaneContent(opts: {
     heading.className = 'mf-maps-title';
     mapsHeader.appendChild(heading);
     mapsHeader.appendChild(createEl('span', 'mf-map-count', String(totalMaps)));
-    const refreshBtn = createEl('button', 'mf-btn-refresh', '↻');
+    const refreshBtn = createEl('button', 'mf-btn-refresh');
     refreshBtn.type = 'button';
     refreshBtn.title = T('刷新列表', 'Refresh list');
     refreshBtn.setAttribute('aria-label', refreshBtn.title);
@@ -246,6 +248,7 @@ export async function renderItemPaneContent(opts: {
     mapsHeader.appendChild(refreshBtn);
     mapsSection.appendChild(mapsHeader);
     const mapsList = createEl('div', 'mf-maps-list');
+    const now = new Date();
     for (const att of maps) {
       const rawTitle = att.getField?.('title') || att.attachmentFilename || T('思维导图', 'Mind map');
       const cleanTitle = String(rawTitle).replace(/\s*\((?:MindFlow|AtlasFlow)\s*导图源文件\)$/i, '').replace(/\.mindflow$/i, '').trim() || String(rawTitle);
@@ -264,13 +267,21 @@ export async function renderItemPaneContent(opts: {
       cardTop.appendChild(cardName);
       card.appendChild(cardTop);
       if (att.dateModified) {
-        try {
-          const d = new Date(att.dateModified);
-          if (!Number.isNaN(d.valueOf())) {
-            const metaTime = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
-            card.appendChild(createEl('div', 'mf-map-card-meta', T(`修改于：${metaTime}`, `Modified ${metaTime}`)));
-          }
-        } catch (_) {}
+        const raw = String(att.dateModified);
+        const date = new Date(/^\d{4}-\d\d-\d\d \d\d:\d\d:\d\d$/.test(raw) ? raw.replace(' ', 'T') + 'Z' : raw);
+        if (Number.isFinite(date.getTime())) {
+          const pad = (n: number) => String(n).padStart(2, '0');
+          const day = pad(date.getMonth() + 1) + '/' + pad(date.getDate());
+          const time = pad(date.getHours()) + ':' + pad(date.getMinutes());
+          const full = date.getFullYear() + '/' + day + ' ' + time;
+          const sameYear = date.getFullYear() === now.getFullYear();
+          const shortDate = date.toDateString() === now.toDateString() ? time : sameYear ? day : full.slice(0, 10);
+          const meta = createEl('time', 'mf-map-card-meta', shortDate);
+          meta.dateTime = date.toISOString();
+          meta.title = T('修改于 ' + full, 'Modified ' + full);
+          meta.setAttribute('aria-label', meta.title);
+          cardTop.appendChild(meta);
+        }
       }
       const cardActions = createEl('div', 'mf-map-card-actions');
       const openBtn = createEl('button', 'mf-card-btn mf-card-btn-primary', T('打开', 'Open'));
@@ -283,8 +294,9 @@ export async function renderItemPaneContent(opts: {
         try { await host.openMindflowAttachment(att, win); }
         finally { openBtn.disabled = false; }
       });
+      openBtn.title = card.title;
       cardActions.appendChild(openBtn);
-      const exportBtn = createEl('button', 'mf-card-btn', T('导出大纲', 'Export Outline'));
+      const exportBtn = createEl('button', 'mf-card-btn', T('导出大纲', 'Export'));
       exportBtn.setAttribute('data-l10n-id', 'mindflow-item-pane-card-export');
       exportBtn.type = 'button';
       if (!isEditable) {
@@ -293,6 +305,7 @@ export async function renderItemPaneContent(opts: {
         exportBtn.title = T('当前文献处于只读库或回收站中，无法导出大纲笔记', 'Parent item is read-only or in Trash, cannot export outline note');
       }
       if (!isEditable) exportBtn.setAttribute('aria-label', exportBtn.title);
+      else exportBtn.title = T('将大纲保存为文献子笔记', 'Save the outline as a child note');
       onClick(exportBtn, async (e: any) => {
         e.preventDefault(); e.stopPropagation();
         const currentEditable = isTargetEditable(lastPaneTargetRef.current);
@@ -309,9 +322,10 @@ export async function renderItemPaneContent(opts: {
       });
       cardActions.appendChild(exportBtn);
       lastPaneActions.push({ id: 'export', button: exportBtn });
-      const locateBtn = createEl('button', 'mf-card-btn', T('定位附件', 'Locate Attachment'));
+      const locateBtn = createEl('button', 'mf-card-btn', T('定位附件', 'Locate'));
       locateBtn.setAttribute('data-l10n-id', 'mindflow-item-pane-card-locate');
       locateBtn.type = 'button';
+      locateBtn.title = T('在文献库中选中此附件', 'Select this attachment in the library');
       onClick(locateBtn, (e: any) => {
         e.preventDefault(); e.stopPropagation();
         const targetWin = win?.ZoteroPane ? win : Zotero.getMainWindow?.();

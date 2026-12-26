@@ -1,6 +1,6 @@
 {
   "name": "zotero-atlasflow",
-  "version": "0.0.11",
+  "version": "0.0.12",
   "type": "module",
   "description": "Zotero AtlasFlow - 面向科研文献的可视化知识组织与智能思维导图工具。 From Papers to Ideas, From Ideas to Knowledge.",
   "author": "groele",

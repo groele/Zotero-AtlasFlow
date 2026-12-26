@@ -27,7 +27,7 @@ export function createTemplateSection(opts: {
   templateSelect.setAttribute('aria-label', T('导图模板', 'Map template'));
   templateSelect.setAttribute('data-l10n-id', 'mindflow-item-pane-template-select');
   const templates = [
-    { id: 'imrad', name: T('论文结构 (IMRaD)', 'Research paper (IMRaD)') },
+    { id: 'imrad', name: T('论文结构 (IMRaD)', 'Paper (IMRaD)') },
     { id: 'review', name: T('文献对比与综述', 'Literature review') },
     { id: 'critical', name: T('批判性精读', 'Critical reading') },
     { id: 'outline', name: T('极简大纲', 'Minimal outline') },

@@ -28,6 +28,7 @@ test('item pane section resolves parent for literature item and sibling PDF, dis
   f.items.set(pdf.id, pdf);
 
   const mapAtt = f.attachment('MAP992XX', 1, paper.id, '/storage/992.mindflow');
+  mapAtt.dateModified = '2021-07-02 14:15:00';
   mapAtt.title = 'Deep Learning Survey (MindFlow 导图源文件)';
   paper.attachments.push(pdf.id, mapAtt.id);
 
@@ -74,6 +75,12 @@ test('item pane section resolves parent for literature item and sibling PDF, dis
   const card = container.children.flatMap(c => c.children).flatMap(c => c.children).find(c => c.className === 'mf-map-card');
   assert.ok(card, 'Mind map card should be rendered');
   assert.equal(card.title, '打开导图：Deep Learning Survey');
+
+  const timestamp = card.children[0].children.find(node => node.className === 'mf-map-card-meta');
+  assert.equal(timestamp.dateTime, '2021-07-02T14:15:00.000Z');
+  assert.match(timestamp.textContent, /^2021\/07\/0[23]$/);
+  assert.equal(timestamp.attrs['aria-label'], timestamp.title);
+  assert.ok(timestamp.title.includes(timestamp.textContent));
 
   // Verify clicking map card calls openMindflowAttachment
   let openedAttachment = null;

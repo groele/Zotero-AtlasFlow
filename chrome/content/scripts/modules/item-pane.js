@@ -56,102 +56,171 @@
       }
 
       /* One scoped palette and spacing system for the native item pane. */
+      /* Mirror the spacing and host tokens of the BridgeFlow lookup and PDF toolbars. */
       .mf-pane-wrap {
-        --accent: light-dark(#195da6, #99caff);
-        --ink: var(--fill-primary, CanvasText);
-        --quiet: var(--fill-secondary, light-dark(#586475, #b1becd));
-        --line: color-mix(in srgb, var(--ink) 14%, transparent);
-        --surface: light-dark(#ffffffa6, #ffffff0a);
-        --hover: color-mix(in srgb, var(--accent) 10%, transparent);
-        display: flex; flex-direction: column; gap: 8px;
+        --mf-ink: var(--fill-primary, light-dark(#23262b,#eee));
+        --mf-muted: var(--fill-secondary, light-dark(#5b616b,#bbc2cf));
+        --mf-line: color-mix(in srgb, var(--mf-ink) 15%, transparent);
+        --mf-soft: var(--fill-quinary, color-mix(in srgb, currentColor 7%, transparent));
+        --mf-blue: var(--accent-blue, light-dark(#3267d6,#93baff));
+        --mf-action: color-mix(in srgb, var(--mf-blue) 65%, var(--mf-ink));
+        --mf-active: var(--accent-blue10, color-mix(in srgb, var(--mf-blue) 12%, transparent));
+        --mf-outline: var(--accent-blue30, color-mix(in srgb, var(--mf-blue) 32%, transparent));
         container: atlas / inline-size;
-        color: var(--ink); width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box;
-        padding: 5px 2px 10px; font: inherit; line-height: 1.5;
-        overflow-wrap: anywhere;
+        display: flex; flex-direction: column; gap: 7px; contain: inline-size;
+        width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box;
+        font: inherit; line-height: 1.5; color: var(--mf-ink);
+        padding: 5px 6px 7px; overflow-wrap: anywhere;
       }
       .mf-pane-wrap * { box-sizing: border-box; min-width: 0; }
       .mf-pane-wrap :is(button,select) {
-        margin: 0; font: inherit; line-height: 1.4; color: inherit; max-width: 100%;
-        border-radius: 6px; border: 1px solid var(--line); background-color: var(--surface);
-        padding: 6px 8px; min-height: 32px; cursor: pointer; box-shadow: none;
+        margin: 0; min-width: 0; max-width: 100%; padding: 3px 6px;
+        font: inherit; line-height: 1.4; color: inherit; cursor: pointer;
+        box-shadow: none; border-radius: 4px; border: 1px solid transparent;
       }
       .mf-pane-wrap button {
-        appearance: none; display: flex; align-items: center; justify-content: center;
-        gap: 7px; white-space: normal; text-align: center; background-image: none;
+        appearance: none; display: inline-flex; align-items: center; justify-content: center;
+        gap: 5px; min-height: 26px; background: transparent; white-space: normal;
+        user-select: none; text-align: center;
+        transition: background-color .12s ease, color .12s ease, border-color .12s ease;
       }
-      .mf-pane-wrap button:disabled { opacity: .5; cursor: default; }
-      .mf-pane-wrap button:enabled:hover { background-color: var(--hover); color: var(--accent); }
-      .mf-pane-wrap :is(button, select):focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+      .mf-pane-wrap button:disabled { opacity: .45; cursor: default; }
+      .mf-pane-wrap button:enabled:hover { background-color: var(--mf-soft); color: var(--mf-ink); }
+      .mf-pane-wrap button:enabled:active { background-color: color-mix(in srgb,currentColor 14%,transparent); }
+      .mf-pane-wrap :is(button,select):focus-visible { outline: 2px solid var(--mf-blue); outline-offset: -2px; }
       .mf-pane-wrap .mf-header-top, .mf-pane-wrap .mf-maps-header {
-        display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: space-between;
+        display: flex; gap: 6px; flex-wrap: wrap; align-items: center; min-height: 20px;
       }
-      .mf-pane-wrap .mf-caption, .mf-pane-wrap .mf-map-card-meta, .mf-pane-wrap .mf-status-readonly {
-        font-size: 12px; color: var(--quiet);
+      .mf-pane-wrap .mf-header-top > :last-child:not(:first-child),
+      .mf-pane-wrap .mf-btn-refresh { margin-inline-start: auto; }
+      .mf-pane-wrap :is(.mf-caption,.mf-status-readonly,.mf-map-card-meta) {
+        font-size: 12px; color: var(--mf-muted);
       }
-      .mf-pane-wrap .mf-header-top > :first-child, .mf-pane-wrap .mf-maps-title { font-weight: 600; }
+      .mf-pane-wrap .mf-header-top > :first-child, .mf-pane-wrap .mf-maps-title {
+        color: var(--mf-ink); font-size: 13px; font-weight: 600;
+      }
+      .mf-pane-wrap [data-section="paper"] > .mf-caption:first-child {
+        display: inline-flex; align-items: center; gap: 6px; color: var(--mf-muted); font-size: 12px; font-weight: 500;
+      }
+      .mf-pane-wrap [data-section="paper"] > .mf-caption:first-child::before {
+        content: ''; inline-size: 3px; block-size: 12px; border-radius: 2px; background: var(--mf-blue);
+      }
+      .mf-pane-wrap .mf-status-readonly {
+        background: var(--mf-soft); border-radius: 4px; padding-inline: 5px;
+      }
       .mf-pane-wrap .mf-target-title {
-        font-size: 1.06em; line-height: 1.45; font-weight: 500; margin-block: -4px 2px;
-        display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden;
+        font-size: 1.04em; font-weight: 500; line-height: 1.5; user-select: text; margin-top: -4px; overflow: hidden;
+        display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical;
       }
       .mf-pane-wrap .mf-reading, .mf-pane-wrap .mindflow-pane-actions {
-        display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 6px;
+        display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 2px 6px;
       }
-      .mf-pane-wrap .mf-reading, .mf-pane-wrap .mf-maps-section {
-        border-bottom: 1px solid var(--line); padding-bottom: 12px; margin-bottom: 4px;
+      .mf-pane-wrap .mf-reading {
+        border-radius: 6px; background: var(--material-background, light-dark(#ffffff90,#ffffff08));
+        border: 1px solid var(--mf-line); padding: 2px; gap: 4px; position: relative;
       }
-      .mf-pane-wrap .mf-create-section { display: grid; gap: 8px; grid-template-columns: minmax(0,1fr); }
-      .mf-pane-wrap .mf-template-select { width: 100%; text-overflow: ellipsis; }
-      .mf-pane-wrap .mf-btn-primary {
-        background: var(--accent); color: light-dark(white,#102942); border-color: transparent;
-        min-height: 35px; font-weight: 600;
+      .mf-pane-wrap .mf-reading::after {
+        content: ''; position: absolute; inset-block: 7px; inset-inline-start: 50%;
+        width: 1px; background: var(--mf-line); pointer-events: none;
       }
-      .mf-pane-wrap .mf-btn-primary:enabled:hover { background: light-dark(#134e8d,#badcff); color: light-dark(white,#102942); }
-      .mf-pane-wrap .mf-btn-primary:focus-visible { outline-color: currentColor; outline-offset: -4px; }
-      .mf-pane-wrap .mindflow-pane-actions { margin-top: 5px; padding-top: 7px; border-top: 1px solid var(--line); gap: 1px 6px; }
-      .mf-pane-wrap .mindflow-pane-actions button, .mf-pane-wrap .mf-tool-btn-pdf,
-      .mf-pane-wrap .mf-btn-refresh, .mf-pane-wrap .mf-card-btn {
-        background: transparent; border-color: transparent; min-height: 26px; padding: 3px 4px;
+      .mf-pane-wrap .mf-reading button { padding: 3px; }
+      .mf-pane-wrap .mf-tool-btn-pdf, .mf-pane-wrap .mf-btn-refresh {
+        min-height: 22px; font-size: 12px; padding: 2px 4px; color: var(--mf-muted);
       }
-      .mf-pane-wrap .mindflow-pane-actions button { justify-content: start; min-height: 31px; text-align: start; }
-      .mf-pane-wrap [data-mindflow-action="workbench"] { grid-column: 1/-1; font-weight: 600; }
-      .mf-pane-wrap [data-mindflow-action="workbench"]::after {
-        content: ''; width: 6px; height: 6px; border: solid var(--quiet); border-width: 1.5px 1.5px 0 0;
-        transform: rotate(45deg); margin-inline: auto 5px;
-      }
-      .mf-pane-wrap .mf-tool-btn-pdf { color: var(--accent); font-size: 12px; }
+      .mf-pane-wrap .mf-tool-btn-pdf { color: var(--mf-action); }
       .mf-pane-wrap .mf-action-status:empty { display: none; }
       .mf-pane-wrap .mf-action-status { color: light-dark(#a03629,#ffb6ab); }
-      .mf-pane-wrap .mf-maps-list { display: grid; gap: 6px; max-height: 240px; overflow: auto; margin-top: 5px; }
-      .mf-pane-wrap .mf-map-card { padding: 8px; background: var(--surface); border: 1px solid var(--line); border-radius: 7px; cursor: pointer; }
-      .mf-pane-wrap .mf-map-card:hover { border-color: var(--accent); }
-      .mf-pane-wrap .mf-map-name { display: block; text-overflow: ellipsis; white-space: nowrap; overflow: hidden; font-weight: 600; }
-      .mf-pane-wrap .mf-map-card-actions { display: flex; flex-wrap: wrap; justify-content: space-between; margin-top: 4px; font-size: 12px; }
-      .mf-pane-wrap .mf-card-btn-primary { color: var(--accent); font-weight: 600; }
-      .mf-pane-wrap .mf-btn-refresh { font-size: 16px; width: 28px; margin-inline-start: auto; }
-      .mf-pane-wrap .mf-map-count { font-size: 12px; padding: 0 6px; border-radius: 10px; background: var(--hover); color: var(--accent); }
-      .mf-pane-wrap .mf-map-card:focus-within { border-color: var(--accent); }
-      .mf-pane-wrap .mf-map-card-meta { font-variant-numeric: tabular-nums; margin-top: 2px; }
-      .mf-pane-wrap .mf-map-card-actions { gap: 2px; }
-      .mf-pane-wrap .mf-map-card-actions button { min-height: 28px; }
-      @container atlas (max-width: 270px) {
-        .mf-pane-wrap .mf-map-card-actions button { padding-inline: 2px; }
-        .mf-pane-wrap .mf-reading button { gap: 4px; padding-inline: 3px; }
+      .mf-pane-wrap :is(.mf-maps-section,[data-section="create"],.mindflow-pane-actions) {
+        border-top: 1px solid var(--mf-line); padding-top: 10px; margin-top: 5px;
       }
-      .mf-pane-wrap button:is([data-mindflow-action], .mf-btn-primary)::before {
-        content: ''; flex: none; width: 16px; height: 16px; background: currentColor; mask: var(--glyph) center / contain no-repeat;
+      .mf-pane-wrap .mf-map-count {
+        padding: 1px 6px; font: 600 11px/1.35 system-ui,sans-serif; border-radius: 999px;
+        background: var(--mf-active); color: var(--mf-action); font-variant-numeric: tabular-nums;
       }
-      .mf-pane-wrap .mf-reading button::before { background: var(--accent); }
-      @container atlas (max-width: 207px) {
+      .mf-pane-wrap .mf-maps-list {
+        margin-top: 6px; max-height: 252px; overflow: auto; scrollbar-width: thin;
+        border: 1px solid var(--mf-line); border-radius: 6px;
+        background: var(--material-background, light-dark(#ffffff90,#ffffff08));
+      }
+      .mf-pane-wrap .mf-map-card { padding: 8px 9px 5px; cursor: pointer; }
+      .mf-pane-wrap .mf-map-card + .mf-map-card { border-top: 1px solid var(--mf-line); }
+      .mf-pane-wrap .mf-map-card:is(:hover,:focus-within) { background: color-mix(in srgb,var(--mf-blue) 5%,transparent); }
+      .mf-pane-wrap .mf-map-card-top {
+        display: grid; grid-template-columns: 14px minmax(0,1fr) auto; align-items: start; gap: 6px;
+      }
+      .mf-pane-wrap .mf-map-card-top::before { margin-top: 3px; }
+      .mf-pane-wrap .mf-map-name {
+        display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+        font-weight: 500; overflow: hidden; line-height: 1.5;
+      }
+      .mf-pane-wrap .mf-map-card-meta {
+        font-variant-numeric: tabular-nums; font-size: 11.5px; white-space: nowrap; padding-top: 1px;
+      }
+      .mf-pane-wrap .mf-map-card-actions { display: flex; flex-wrap: wrap; gap: 3px; margin-top: 4px; margin-inline-start: 15px; }
+      .mf-pane-wrap .mf-card-btn { color: var(--mf-muted); font-size: 12px; min-height: 24px; padding: 2px 4px; }
+      .mf-pane-wrap .mf-card-btn-primary { margin-inline-end: auto; color: var(--mf-action); font-weight: 500; }
+      .mf-pane-wrap .mf-create-section {
+        display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 6px; align-items: stretch;
+      }
+      .mf-pane-wrap .mf-template-select {
+        width: 100%; min-height: 29px; padding-inline: 6px; text-overflow: ellipsis;
+        border-color: var(--mf-line); background-color: var(--material-background, light-dark(#fff,#242424));
+      }
+      .mf-pane-wrap .mf-template-select:hover { border-color: var(--mf-outline); }
+      .mf-pane-wrap .mf-btn-primary {
+        background: var(--mf-active); color: var(--mf-action); border-color: var(--mf-outline);
+        min-height: 29px; padding-inline: 9px; font-weight: 600;
+      }
+      .mf-pane-wrap .mf-btn-primary:enabled:hover {
+        background: color-mix(in srgb,var(--mf-blue) 19%,transparent); color: var(--mf-action); border-color: var(--mf-blue);
+      }
+      .mf-pane-wrap .mindflow-pane-actions {
+        grid-template-columns: repeat(3,minmax(0,1fr)); gap: 2px; padding-top: 7px;
+      }
+      .mf-pane-wrap .mindflow-pane-actions button {
+        flex-direction: column; gap: 5px; font-size: 12px; line-height: 1.35; color: var(--mf-muted);
+        padding: 6px 1px; border-radius: 5px; text-wrap: balance;
+      }
+      .mf-pane-wrap .mindflow-pane-actions button:hover:enabled { color: var(--mf-action); background: var(--mf-active); }
+      .mf-pane-wrap button:is([data-mindflow-action],.mf-btn-primary,.mf-btn-refresh)::before,
+      .mf-pane-wrap .mf-map-card-top::before {
+        content: ''; flex: none; width: 14px; height: 14px; background-color: currentColor;
+        mask: var(--glyph) center / contain no-repeat;
+      }
+      .mf-pane-wrap .mf-map-card-top::before, .mf-pane-wrap .mf-reading button[data-mindflow-action]::before { background-color: var(--mf-blue); }
+      .mf-pane-wrap .mindflow-pane-actions button[data-mindflow-action]::before { width: 17px; height: 17px; }
+      .mf-pane-wrap .mindflow-pane-actions button[data-mindflow-action="workbench"]::before { background-color: var(--mf-action); }
+      .mf-pane-wrap .mf-reading button[data-mindflow-action="workspace"]::before {
+        background-color: light-dark(#17796f,#65cdbf);
+      }
+      .mf-pane-wrap .mf-reading button:enabled:hover { background-color: var(--mf-active); color: var(--mf-action); }
+      @container atlas (max-width: 260px) {
+        .mf-pane-wrap .mf-create-section { grid-template-columns: minmax(0,1fr); }
+        .mf-pane-wrap .mf-card-btn { padding-inline: 3px; }
+        .mf-pane-wrap .mf-map-card-actions { margin-inline-start: 0; }
+        .mf-pane-wrap .mindflow-pane-actions { grid-template-columns: 1fr .9fr 1.15fr; }
+        .mf-pane-wrap .mf-map-card { padding-inline: 7px; }
+      }
+      @container atlas (max-width: 204px) {
         .mf-pane-wrap .mf-reading, .mf-pane-wrap .mindflow-pane-actions { grid-template-columns: minmax(0,1fr); }
+        .mf-pane-wrap .mf-reading::after { display: none; }
+        .mf-pane-wrap .mindflow-pane-actions button { flex-direction: row; justify-content: start; gap: 8px; padding: 5px; }
+        .mf-pane-wrap .mf-map-card-top { grid-template-columns: 14px minmax(0,1fr); }
+        .mf-pane-wrap .mf-map-card-meta { grid-column: 2; }
       }
-      @media (forced-colors: active) { .mf-pane-wrap button { border: 1px solid ButtonText; } }
+      @media (prefers-reduced-motion: reduce) { .mf-pane-wrap button { transition: none; } }
+      @media (forced-colors: active) {
+        .mf-pane-wrap button { border-color: ButtonText; }
+        .mf-pane-wrap button::before, .mf-pane-wrap .mf-map-card-top::before { forced-color-adjust: none; background-color: ButtonText; }
+      }
+      .mf-pane-wrap .mf-btn-refresh { --glyph: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M20 11a8 8 0 1 0-2 6M20 4v7h-7'/></svg>"); }
       .mf-pane-wrap [data-mindflow-action="ai"] { --glyph: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linejoin='round' stroke-linecap='round'><path d='M10 3Q10 11 2 12Q10 13 10 21Q11 13 19 12Q11 11 10 3Z M19 2V8M16 5H22'/></svg>"); }
       .mf-pane-wrap [data-mindflow-action="workspace"] { --glyph: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linejoin='round' stroke-linecap='round'><path d='M3 4H21V20H3Z M11 4V20 M14 9H18 M14 13H17'/></svg>"); }
       .mf-pane-wrap [data-mindflow-action="workbench"] { --glyph: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linejoin='round' stroke-linecap='round'><path d='M3 4H10V11H3Z M14 4H21V11H14Z M3 15H10V20H3Z M14 15H21V20H14Z'/></svg>"); }
       .mf-pane-wrap [data-mindflow-action="pdf"] { --glyph: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linejoin='round' stroke-linecap='round'><path d='M5 2H14L19 7V22H5Z M14 2V8H19 M9 12H15M9 16H13'/></svg>"); }
       .mf-pane-wrap [data-mindflow-action="import"] { --glyph: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linejoin='round' stroke-linecap='round'><path d='M12 3V15 M7 10L12 15L17 10 M4 15V21H20V15'/></svg>"); }
       .mf-pane-wrap [data-mindflow-action="blank"] { --glyph: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linejoin='round' stroke-linecap='round'><path d='M5 2H14L19 7V22H5Z M12 10V17M8.5 13.5H15.5'/></svg>"); }
-      .mf-pane-wrap .mf-btn-primary { --glyph: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linejoin='round' stroke-linecap='round'><path d='M2 9H8V15H2Z M16 3H22V9H16Z M16 15H22V21H16Z M8 12H12V6H16 M12 12V18H16'/></svg>"); }
+      .mf-pane-wrap .mf-btn-primary, .mf-pane-wrap .mf-map-card-top { --glyph: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linejoin='round' stroke-linecap='round'><path d='M2 9H8V15H2Z M16 3H22V9H16Z M16 15H22V21H16Z M8 12H12V6H16 M12 12V18H16'/></svg>"); }
     `;
       (doc.head || doc.documentElement)?.appendChild(style);
     } catch (e) {
@@ -263,7 +332,7 @@
     templateSelect.setAttribute("aria-label", T("导图模板", "Map template"));
     templateSelect.setAttribute("data-l10n-id", "mindflow-item-pane-template-select");
     const templates = [
-      { id: "imrad", name: T("论文结构 (IMRaD)", "Research paper (IMRaD)") },
+      { id: "imrad", name: T("论文结构 (IMRaD)", "Paper (IMRaD)") },
       { id: "review", name: T("文献对比与综述", "Literature review") },
       { id: "critical", name: T("批判性精读", "Critical reading") },
       { id: "outline", name: T("极简大纲", "Minimal outline") },
@@ -384,6 +453,7 @@
       return node;
     };
     const header = createEl("div", "mf-header-top");
+    header.setAttribute("data-section", "paper");
     header.appendChild(label("current-item", "当前文献", "Current item"));
     if (!isEditable) {
       const badge = label("readonly-badge", "只读文献", "Read-only");
@@ -404,6 +474,7 @@
       state.templateSelect = templateSelect;
     }
     const createHeader = createEl("div", "mf-header-top");
+    createHeader.setAttribute("data-section", "create");
     createHeader.appendChild(templateLabel);
     if (!totalMaps) createHeader.appendChild(label("no-map", "暂无关联导图", "No linked maps"));
     const primaryBtn = createEl("button", "mf-btn-primary", totalMaps ? T("新增导图", "Add map") : T("创建导图", "Create map"));
@@ -529,7 +600,7 @@
       header.appendChild(toolPdf);
       lastPaneActions.push({ id: "pdf", button: toolPdf, hasPDF: true });
     }
-    const toolImport = createEl("button", "mf-tool-btn", T("导入导图", "Import Map"));
+    const toolImport = createEl("button", "mf-tool-btn", T("导入导图", "Import"));
     toolImport.setAttribute("data-l10n-id", "mindflow-item-pane-action-import");
     toolImport.disabled = false;
     toolImport.type = "button";
@@ -541,7 +612,7 @@
       await host.openMindFlow({ mode: "import_file" }, win);
     });
     toolsGrid.appendChild(toolImport);
-    const toolBlank = createEl("button", "mf-tool-btn", T("独立空白导图", "Blank Map"));
+    const toolBlank = createEl("button", "mf-tool-btn", T("独立空白导图", "Blank map"));
     toolBlank.setAttribute("data-l10n-id", "mindflow-item-pane-action-blank");
     toolBlank.disabled = false;
     toolBlank.type = "button";
@@ -560,7 +631,7 @@
       heading.className = "mf-maps-title";
       mapsHeader.appendChild(heading);
       mapsHeader.appendChild(createEl("span", "mf-map-count", String(totalMaps)));
-      const refreshBtn = createEl("button", "mf-btn-refresh", "↻");
+      const refreshBtn = createEl("button", "mf-btn-refresh");
       refreshBtn.type = "button";
       refreshBtn.title = T("刷新列表", "Refresh list");
       refreshBtn.setAttribute("aria-label", refreshBtn.title);
@@ -572,6 +643,7 @@
       mapsHeader.appendChild(refreshBtn);
       mapsSection.appendChild(mapsHeader);
       const mapsList = createEl("div", "mf-maps-list");
+      const now = /* @__PURE__ */ new Date();
       for (const att of maps) {
         const rawTitle = att.getField?.("title") || att.attachmentFilename || T("思维导图", "Mind map");
         const cleanTitle = String(rawTitle).replace(/\s*\((?:MindFlow|AtlasFlow)\s*导图源文件\)$/i, "").replace(/\.mindflow$/i, "").trim() || String(rawTitle);
@@ -591,13 +663,20 @@
         cardTop.appendChild(cardName);
         card.appendChild(cardTop);
         if (att.dateModified) {
-          try {
-            const d = new Date(att.dateModified);
-            if (!Number.isNaN(d.valueOf())) {
-              const metaTime = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")} ${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
-              card.appendChild(createEl("div", "mf-map-card-meta", T(`修改于：${metaTime}`, `Modified ${metaTime}`)));
-            }
-          } catch (_) {
+          const raw = String(att.dateModified);
+          const date = new Date(/^\d{4}-\d\d-\d\d \d\d:\d\d:\d\d$/.test(raw) ? raw.replace(" ", "T") + "Z" : raw);
+          if (Number.isFinite(date.getTime())) {
+            const pad = (n) => String(n).padStart(2, "0");
+            const day = pad(date.getMonth() + 1) + "/" + pad(date.getDate());
+            const time = pad(date.getHours()) + ":" + pad(date.getMinutes());
+            const full = date.getFullYear() + "/" + day + " " + time;
+            const sameYear = date.getFullYear() === now.getFullYear();
+            const shortDate = date.toDateString() === now.toDateString() ? time : sameYear ? day : full.slice(0, 10);
+            const meta = createEl("time", "mf-map-card-meta", shortDate);
+            meta.dateTime = date.toISOString();
+            meta.title = T("修改于 " + full, "Modified " + full);
+            meta.setAttribute("aria-label", meta.title);
+            cardTop.appendChild(meta);
           }
         }
         const cardActions = createEl("div", "mf-map-card-actions");
@@ -615,8 +694,9 @@
             openBtn.disabled = false;
           }
         });
+        openBtn.title = card.title;
         cardActions.appendChild(openBtn);
-        const exportBtn = createEl("button", "mf-card-btn", T("导出大纲", "Export Outline"));
+        const exportBtn = createEl("button", "mf-card-btn", T("导出大纲", "Export"));
         exportBtn.setAttribute("data-l10n-id", "mindflow-item-pane-card-export");
         exportBtn.type = "button";
         if (!isEditable) {
@@ -625,6 +705,7 @@
           exportBtn.title = T("当前文献处于只读库或回收站中，无法导出大纲笔记", "Parent item is read-only or in Trash, cannot export outline note");
         }
         if (!isEditable) exportBtn.setAttribute("aria-label", exportBtn.title);
+        else exportBtn.title = T("将大纲保存为文献子笔记", "Save the outline as a child note");
         onClick(exportBtn, async (e) => {
           e.preventDefault();
           e.stopPropagation();
@@ -642,9 +723,10 @@
         });
         cardActions.appendChild(exportBtn);
         lastPaneActions.push({ id: "export", button: exportBtn });
-        const locateBtn = createEl("button", "mf-card-btn", T("定位附件", "Locate Attachment"));
+        const locateBtn = createEl("button", "mf-card-btn", T("定位附件", "Locate"));
         locateBtn.setAttribute("data-l10n-id", "mindflow-item-pane-card-locate");
         locateBtn.type = "button";
+        locateBtn.title = T("在文献库中选中此附件", "Select this attachment in the library");
         onClick(locateBtn, (e) => {
           e.preventDefault();
           e.stopPropagation();
