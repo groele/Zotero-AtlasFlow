@@ -3,15 +3,15 @@
     "mindflow@groele.org": {
       "updates": [
         {
-          "version": "0.0.11",
-          "update_link": "https://github.com/groele/Zotero-AtlasFlow/releases/download/v0.0.11/zotero-atlasflow-0.0.11.xpi",
+          "version": "0.0.12",
+          "update_link": "https://github.com/groele/Zotero-AtlasFlow/releases/download/v0.0.12/zotero-atlasflow-0.0.12.xpi",
           "applications": {
             "zotero": {
               "strict_min_version": "10.0",
               "strict_max_version": "12.*"
             }
           },
-          "update_hash": "sha512:18cfb8232ce17e78edfcd73da74c5acc3e966fb099128d672f806192bd6999a2f60069cd3b852c60d9d96f4d375417c2b973c7cdc90dee3cd5cf28d590e0b16d"
+          "update_hash": "sha512:926c78fae1d65baf0d1df3ad87e13ee43dc8ff347984e795cf1cd7e63c84361795fc76aae65680b511c90455419ab3eaa2d16b75f9099a0895b0bd39aae1183e"
         }
       ]
     }
