@@ -1,5 +1,5 @@
 .mindflow-app .mindflow-toolbar{background:var(--mf-paper);border-color:var(--mf-line);padding:7px 14px}
-.mf-strip~.mindflow-toolbar [aria-label="MindFlow"],.mf-strip~.mindflow-toolbar [aria-label="MindFlow"]+div{display:none}
+.mf-strip~.mindflow-toolbar [aria-label="AtlasFlow"],.mf-strip~.mindflow-toolbar [aria-label="AtlasFlow"]+div{display:none}
 .mf-strip~.mindflow-toolbar>div:first-child{gap:6px}
 .mindflow-toolbar [data-save=saved]{color:var(--mf-accent)}
 .mindflow-toolbar [data-save=saved]::before{display:inline-block;content:"";width:6px;height:6px;border-radius:50%;background:currentColor;margin:0 5px 2px 0}

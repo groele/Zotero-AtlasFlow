@@ -1,5 +1,4 @@
 import { managed } from '../../services/projects/project';
-import { queueArchive, drain } from '../../services/projects/archive';
 import { useEffect } from 'react';
 import { shouldHandleCanvasShortcut } from '../../core/keyboard/shortcuts';
 import { saveMindMapToZoteroAttachment } from '../../services/zotero/zoteroBridge';
@@ -102,7 +101,11 @@ export const useAppKeyboardShortcuts = (ctx: AppContext): void => {
             setSaveStatus({ state: 'saved', message: 'AI 草稿已保存到本机；审阅后点击“归档到 Zotero”。' });
             return;
           }
-          if (managed(latest)) { queueArchive(latest); await drain(true,latest.id); return; }
+          if (managed(latest) || !latest.metadata?.zoteroItemKey || latest.metadata.mindflowUnlinkedContainer ||
+              latest.metadata.autoSyncToZotero === false) {
+            setSaveStatus({ state: 'saved', message: '已保存到本地工作区' });
+            return;
+          }
           await zoteroSyncQueueRef.current;
           const result = await saveMindMapToZoteroAttachment(latest);
           if (currentDocIdRef.current !== latest.id) return;

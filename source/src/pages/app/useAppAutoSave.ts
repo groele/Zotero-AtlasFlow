@@ -88,7 +88,7 @@ export const useAppAutoSave = (ctx: AppContext): void => {
 
       // Silently sync updated mind map to the Zotero item attachment (.mindflow) and outline note
       const needsZoteroArchive = (isZoteroMode || zoteroHostConnectedRef.current) &&
-        !managed(savedDocument) && !savedDocument.metadata?.aiDraft && !!savedDocument.metadata?.zoteroItemKey &&
+        !managed(savedDocument) && !savedDocument.metadata?.mindflowUnlinkedContainer && !savedDocument.metadata?.aiDraft && !!savedDocument.metadata?.zoteroItemKey &&
         savedDocument.metadata.autoSyncToZotero !== false;
       if (needsZoteroArchive) {
         const archiveTarget = savedDocument.metadata!.zoteroItemKey!;

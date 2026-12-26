@@ -15,6 +15,10 @@
   try {
     const win=await wait(()=>Zotero.getMainWindow()?.Zotero_Tabs&&Zotero.getMainWindow(),'window');
     const tabs=win.Zotero_Tabs;
+    const folder=PathUtils.join(dir,'local-test');
+    await IOUtils.makeDirectory(folder,{ignoreExisting:true});
+    Zotero.Prefs.set('extensions.mindflow.customSavePath',folder,true);
+    Zotero.Prefs.set('extensions.mindflow.projectAutoArchive',false,true);
     const paper=new Zotero.Item('journalArticle');
     paper.setField('title','Source import check');
     await paper.saveTx();
@@ -69,6 +73,14 @@
       await wait(()=>doc.querySelector('.mf-desk'),'overview');
     }
     check(doc.querySelectorAll('.mf-row').length===2,'two maps');
+    check(!Zotero.Prefs.get('extensions.mindflow.unlinkedContainerItemKey',true),'no unsolicited Zotero archive');
+    const mirrors=await IOUtils.getChildren(PathUtils.join(folder,'AtlasFlow'));
+    const copies=await Promise.all(mirrors.filter(p=>p.endsWith('.mindflow')).map(async p=>JSON.parse(await IOUtils.readUTF8(p))));
+    check(copies.filter(d=>d.title==='Identical title').length===2,'same-title local maps have separate stable paths');
+    check(copies.find(d=>d.id.startsWith('topic_'))?.root.children.length===2,'local topic stores both links');
+    check(mirrors.some(p=>p.endsWith('.bak')),'previous mirror retained');
+    await click('.mf-actions .af-archive');
+    await wait(()=>doc.querySelector('.af-report'),'topic explicitly archived');
     const container=await host.ensureUnlinkedMapContainer();
     await wait(()=>host.getMindflowAttachments(container).length===3,'3 archives');
     await wait(()=>!doc.querySelector('.mf-retry'),'archive receipts');
@@ -77,6 +89,9 @@
     check(new Set(archived.map(a=>a.id)).size===3,'separate attachments by document ID');
     check(archived.find(d=>d.id.startsWith('topic_')).root.children.length===2,'both members archived');
     await click('.mf-row input');await click('.mf-tools .mf-batch');
+    await wait(()=>doc.querySelectorAll('.mf-row').length===1,'local membership updated');
+    check((await read()).find(d=>d.id.startsWith('topic_')).root.children.length===2,'no implicit project rearchive');
+    await click('.mf-actions .af-archive');
     await wait(async()=> (await read()).find(d=>d.id.startsWith('topic_')).root.children.length===1,'remove member');
     check(host.getMindflowAttachments(container).length===3,'no duplicate or deleted attachments');
     check(doc.querySelectorAll('.mf-row').length===1,'membership refreshed');

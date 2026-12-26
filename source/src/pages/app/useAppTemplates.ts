@@ -96,12 +96,13 @@ export const useAppTemplates = (ctx: AppContext): void => {
     syncHistoryState();
     setIsTemplateModalOpen(false);
     setIsWelcomeOpen(false);
+    if (!target) setSaveStatus({state:'saved',message:'已保存到本地工作区'});
     setTimeout(() => centerCanvas(), 50);
-    if (archiveInZotero) {
+    if (archiveInZotero && target) {
       setSaveStatus({ state: 'saving', message: '正在将模板导图归档至 Zotero…' });
       try {
         const result = await saveMindMapToZoteroAttachment(savedDoc, target?.zoteroUri, {
-          archiveToUnlinkedContainer: !target,
+          archiveToUnlinkedContainer: false,
         });
         if (token !== activeDocLoadTokenRef.current || currentDocIdRef.current !== savedDoc.id) return;
         if (result.success && !(await persistArchiveAssociation(savedDoc.id, result))) return;

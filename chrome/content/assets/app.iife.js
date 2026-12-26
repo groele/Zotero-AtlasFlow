@@ -11676,7 +11676,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$109 = {
+	var __iconData$114 = {
 		name: "app-window",
 		size: 24,
 		node: [
@@ -11702,8 +11702,40 @@
 			}]
 		]
 	};
-	__iconData$109.node;
-	var AppWindow = createLucideIcon(__iconData$109);
+	__iconData$114.node;
+	var AppWindow = createLucideIcon(__iconData$114);
+	//#endregion
+	//#region source/node_modules/lucide-react/dist/esm/icons/archive.mjs
+	/**
+	* @license lucide-react v1.47.0 - ISC
+	*
+	* This source code is licensed under the ISC license.
+	* See the LICENSE file in the root directory of this source tree.
+	*/
+	var __iconData$113 = {
+		name: "archive",
+		size: 24,
+		node: [
+			["rect", {
+				width: "20",
+				height: "5",
+				x: "2",
+				y: "3",
+				rx: "1",
+				key: "1wp1u1"
+			}],
+			["path", {
+				d: "M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8",
+				key: "1s80jp"
+			}],
+			["path", {
+				d: "M10 12h4",
+				key: "a56b0p"
+			}]
+		]
+	};
+	__iconData$113.node;
+	var Archive = createLucideIcon(__iconData$113);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/arrow-down.mjs
 	/**
@@ -11712,7 +11744,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$108 = {
+	var __iconData$112 = {
 		name: "arrow-down",
 		size: 24,
 		node: [["path", {
@@ -11723,8 +11755,8 @@
 			key: "1idqje"
 		}]]
 	};
-	__iconData$108.node;
-	var ArrowDown = createLucideIcon(__iconData$108);
+	__iconData$112.node;
+	var ArrowDown = createLucideIcon(__iconData$112);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/arrow-left-right.mjs
 	/**
@@ -11733,7 +11765,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$107 = {
+	var __iconData$111 = {
 		name: "arrow-left-right",
 		size: 24,
 		node: [
@@ -11755,8 +11787,8 @@
 			}]
 		]
 	};
-	__iconData$107.node;
-	var ArrowLeftRight = createLucideIcon(__iconData$107);
+	__iconData$111.node;
+	var ArrowLeftRight = createLucideIcon(__iconData$111);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/arrow-left.mjs
 	/**
@@ -11765,7 +11797,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$106 = {
+	var __iconData$110 = {
 		name: "arrow-left",
 		size: 24,
 		node: [["path", {
@@ -11776,8 +11808,8 @@
 			key: "x3x0zl"
 		}]]
 	};
-	__iconData$106.node;
-	var ArrowLeft = createLucideIcon(__iconData$106);
+	__iconData$110.node;
+	var ArrowLeft = createLucideIcon(__iconData$110);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/arrow-right.mjs
 	/**
@@ -11786,7 +11818,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$105 = {
+	var __iconData$109 = {
 		name: "arrow-right",
 		size: 24,
 		node: [["path", {
@@ -11797,8 +11829,8 @@
 			key: "xquz4c"
 		}]]
 	};
-	__iconData$105.node;
-	var ArrowRight = createLucideIcon(__iconData$105);
+	__iconData$109.node;
+	var ArrowRight = createLucideIcon(__iconData$109);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/arrow-up-right.mjs
 	/**
@@ -11807,7 +11839,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$104 = {
+	var __iconData$108 = {
 		name: "arrow-up-right",
 		size: 24,
 		node: [["path", {
@@ -11818,8 +11850,8 @@
 			key: "1vkiza"
 		}]]
 	};
-	__iconData$104.node;
-	var ArrowUpRight = createLucideIcon(__iconData$104);
+	__iconData$108.node;
+	var ArrowUpRight = createLucideIcon(__iconData$108);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/book-open.mjs
 	/**
@@ -11828,7 +11860,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$103 = {
+	var __iconData$107 = {
 		name: "book-open",
 		size: 24,
 		node: [["path", {
@@ -11839,8 +11871,8 @@
 			key: "1fyvmf"
 		}]]
 	};
-	__iconData$103.node;
-	var BookOpen = createLucideIcon(__iconData$103);
+	__iconData$107.node;
+	var BookOpen = createLucideIcon(__iconData$107);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/bookmark.mjs
 	/**
@@ -11849,7 +11881,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$102 = {
+	var __iconData$106 = {
 		name: "bookmark",
 		size: 24,
 		node: [["path", {
@@ -11857,8 +11889,8 @@
 			key: "oz39mx"
 		}]]
 	};
-	__iconData$102.node;
-	var Bookmark = createLucideIcon(__iconData$102);
+	__iconData$106.node;
+	var Bookmark = createLucideIcon(__iconData$106);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/bot.mjs
 	/**
@@ -11867,7 +11899,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$101 = {
+	var __iconData$105 = {
 		name: "bot",
 		size: 24,
 		node: [
@@ -11901,8 +11933,8 @@
 			}]
 		]
 	};
-	__iconData$101.node;
-	var Bot = createLucideIcon(__iconData$101);
+	__iconData$105.node;
+	var Bot = createLucideIcon(__iconData$105);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/braces.mjs
 	/**
@@ -11911,7 +11943,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$100 = {
+	var __iconData$104 = {
 		name: "braces",
 		size: 24,
 		node: [["path", {
@@ -11923,8 +11955,8 @@
 		}]],
 		aliases: ["curly-braces"]
 	};
-	__iconData$100.node;
-	var Braces = createLucideIcon(__iconData$100);
+	__iconData$104.node;
+	var Braces = createLucideIcon(__iconData$104);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/check.mjs
 	/**
@@ -11933,7 +11965,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$99 = {
+	var __iconData$103 = {
 		name: "check",
 		size: 24,
 		node: [["path", {
@@ -11941,8 +11973,8 @@
 			key: "1gmf2c"
 		}]]
 	};
-	__iconData$99.node;
-	var Check = createLucideIcon(__iconData$99);
+	__iconData$103.node;
+	var Check = createLucideIcon(__iconData$103);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/chevron-down.mjs
 	/**
@@ -11951,7 +11983,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$98 = {
+	var __iconData$102 = {
 		name: "chevron-down",
 		size: 24,
 		node: [["path", {
@@ -11959,8 +11991,8 @@
 			key: "qrunsl"
 		}]]
 	};
-	__iconData$98.node;
-	var ChevronDown = createLucideIcon(__iconData$98);
+	__iconData$102.node;
+	var ChevronDown = createLucideIcon(__iconData$102);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/chevron-left.mjs
 	/**
@@ -11969,7 +12001,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$97 = {
+	var __iconData$101 = {
 		name: "chevron-left",
 		size: 24,
 		node: [["path", {
@@ -11977,8 +12009,8 @@
 			key: "1wnfg3"
 		}]]
 	};
-	__iconData$97.node;
-	var ChevronLeft = createLucideIcon(__iconData$97);
+	__iconData$101.node;
+	var ChevronLeft = createLucideIcon(__iconData$101);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/chevron-right.mjs
 	/**
@@ -11987,7 +12019,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$96 = {
+	var __iconData$100 = {
 		name: "chevron-right",
 		size: 24,
 		node: [["path", {
@@ -11995,8 +12027,8 @@
 			key: "mthhwq"
 		}]]
 	};
-	__iconData$96.node;
-	var ChevronRight = createLucideIcon(__iconData$96);
+	__iconData$100.node;
+	var ChevronRight = createLucideIcon(__iconData$100);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/chevron-up.mjs
 	/**
@@ -12005,7 +12037,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$95 = {
+	var __iconData$99 = {
 		name: "chevron-up",
 		size: 24,
 		node: [["path", {
@@ -12013,8 +12045,8 @@
 			key: "153udz"
 		}]]
 	};
-	__iconData$95.node;
-	var ChevronUp = createLucideIcon(__iconData$95);
+	__iconData$99.node;
+	var ChevronUp = createLucideIcon(__iconData$99);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/circle-alert.mjs
 	/**
@@ -12023,7 +12055,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$94 = {
+	var __iconData$98 = {
 		name: "circle-alert",
 		size: 24,
 		node: [
@@ -12050,8 +12082,8 @@
 		],
 		aliases: ["alert-circle"]
 	};
-	__iconData$94.node;
-	var CircleAlert = createLucideIcon(__iconData$94);
+	__iconData$98.node;
+	var CircleAlert = createLucideIcon(__iconData$98);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/circle-check.mjs
 	/**
@@ -12060,7 +12092,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$93 = {
+	var __iconData$97 = {
 		name: "circle-check",
 		size: 24,
 		node: [["circle", {
@@ -12074,8 +12106,8 @@
 		}]],
 		aliases: ["check-circle-2"]
 	};
-	__iconData$93.node;
-	var CircleCheck = createLucideIcon(__iconData$93);
+	__iconData$97.node;
+	var CircleCheck = createLucideIcon(__iconData$97);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/circle-dot.mjs
 	/**
@@ -12084,7 +12116,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$92 = {
+	var __iconData$96 = {
 		name: "circle-dot",
 		size: 24,
 		node: [["circle", {
@@ -12099,8 +12131,8 @@
 			key: "1mglay"
 		}]]
 	};
-	__iconData$92.node;
-	var CircleDot = createLucideIcon(__iconData$92);
+	__iconData$96.node;
+	var CircleDot = createLucideIcon(__iconData$96);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/circle-plus.mjs
 	/**
@@ -12109,7 +12141,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$91 = {
+	var __iconData$95 = {
 		name: "circle-plus",
 		size: 24,
 		node: [
@@ -12130,8 +12162,8 @@
 		],
 		aliases: ["plus-circle"]
 	};
-	__iconData$91.node;
-	var CirclePlus = createLucideIcon(__iconData$91);
+	__iconData$95.node;
+	var CirclePlus = createLucideIcon(__iconData$95);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/circle-question-mark.mjs
 	/**
@@ -12140,7 +12172,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$90 = {
+	var __iconData$94 = {
 		name: "circle-question-mark",
 		size: 24,
 		node: [
@@ -12161,8 +12193,8 @@
 		],
 		aliases: ["help-circle", "circle-help"]
 	};
-	__iconData$90.node;
-	var CircleQuestionMark = createLucideIcon(__iconData$90);
+	__iconData$94.node;
+	var CircleQuestionMark = createLucideIcon(__iconData$94);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/circle.mjs
 	/**
@@ -12171,7 +12203,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$89 = {
+	var __iconData$93 = {
 		name: "circle",
 		size: 24,
 		node: [["circle", {
@@ -12181,8 +12213,8 @@
 			key: "1mglay"
 		}]]
 	};
-	__iconData$89.node;
-	var Circle = createLucideIcon(__iconData$89);
+	__iconData$93.node;
+	var Circle = createLucideIcon(__iconData$93);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/clipboard-paste.mjs
 	/**
@@ -12191,7 +12223,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$88 = {
+	var __iconData$92 = {
 		name: "clipboard-paste",
 		size: 24,
 		node: [
@@ -12221,8 +12253,8 @@
 			}]
 		]
 	};
-	__iconData$88.node;
-	var ClipboardPaste = createLucideIcon(__iconData$88);
+	__iconData$92.node;
+	var ClipboardPaste = createLucideIcon(__iconData$92);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/clock-3.mjs
 	/**
@@ -12231,7 +12263,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$87 = {
+	var __iconData$91 = {
 		name: "clock-3",
 		size: 24,
 		node: [["circle", {
@@ -12244,8 +12276,8 @@
 			key: "135r8i"
 		}]]
 	};
-	__iconData$87.node;
-	var Clock3 = createLucideIcon(__iconData$87);
+	__iconData$91.node;
+	var Clock3 = createLucideIcon(__iconData$91);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/clock.mjs
 	/**
@@ -12254,7 +12286,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$86 = {
+	var __iconData$90 = {
 		name: "clock",
 		size: 24,
 		node: [["circle", {
@@ -12267,8 +12299,8 @@
 			key: "mmk7yg"
 		}]]
 	};
-	__iconData$86.node;
-	var Clock = createLucideIcon(__iconData$86);
+	__iconData$90.node;
+	var Clock = createLucideIcon(__iconData$90);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/cloud.mjs
 	/**
@@ -12277,7 +12309,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$85 = {
+	var __iconData$89 = {
 		name: "cloud",
 		size: 24,
 		node: [["path", {
@@ -12285,8 +12317,8 @@
 			key: "p7xjir"
 		}]]
 	};
-	__iconData$85.node;
-	var Cloud = createLucideIcon(__iconData$85);
+	__iconData$89.node;
+	var Cloud = createLucideIcon(__iconData$89);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/code-xml.mjs
 	/**
@@ -12295,7 +12327,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$84 = {
+	var __iconData$88 = {
 		name: "code-xml",
 		size: 24,
 		node: [
@@ -12314,8 +12346,8 @@
 		],
 		aliases: ["code-2"]
 	};
-	__iconData$84.node;
-	var CodeXml = createLucideIcon(__iconData$84);
+	__iconData$88.node;
+	var CodeXml = createLucideIcon(__iconData$88);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/command.mjs
 	/**
@@ -12324,7 +12356,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$83 = {
+	var __iconData$87 = {
 		name: "command",
 		size: 24,
 		node: [["path", {
@@ -12332,8 +12364,8 @@
 			key: "11bfej"
 		}]]
 	};
-	__iconData$83.node;
-	var Command = createLucideIcon(__iconData$83);
+	__iconData$87.node;
+	var Command = createLucideIcon(__iconData$87);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/copy.mjs
 	/**
@@ -12342,7 +12374,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$82 = {
+	var __iconData$86 = {
 		name: "copy",
 		size: 24,
 		node: [["rect", {
@@ -12358,8 +12390,8 @@
 			key: "zix9uf"
 		}]]
 	};
-	__iconData$82.node;
-	var Copy = createLucideIcon(__iconData$82);
+	__iconData$86.node;
+	var Copy = createLucideIcon(__iconData$86);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/corner-down-right.mjs
 	/**
@@ -12368,7 +12400,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$81 = {
+	var __iconData$85 = {
 		name: "corner-down-right",
 		size: 24,
 		node: [["path", {
@@ -12379,8 +12411,8 @@
 			key: "z08zvw"
 		}]]
 	};
-	__iconData$81.node;
-	var CornerDownRight = createLucideIcon(__iconData$81);
+	__iconData$85.node;
+	var CornerDownRight = createLucideIcon(__iconData$85);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/download.mjs
 	/**
@@ -12389,7 +12421,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$80 = {
+	var __iconData$84 = {
 		name: "download",
 		size: 24,
 		node: [
@@ -12407,8 +12439,8 @@
 			}]
 		]
 	};
-	__iconData$80.node;
-	var Download = createLucideIcon(__iconData$80);
+	__iconData$84.node;
+	var Download = createLucideIcon(__iconData$84);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/ellipsis.mjs
 	/**
@@ -12417,7 +12449,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$79 = {
+	var __iconData$83 = {
 		name: "ellipsis",
 		size: 24,
 		node: [
@@ -12442,8 +12474,8 @@
 		],
 		aliases: ["more-horizontal"]
 	};
-	__iconData$79.node;
-	var Ellipsis = createLucideIcon(__iconData$79);
+	__iconData$83.node;
+	var Ellipsis = createLucideIcon(__iconData$83);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/expand.mjs
 	/**
@@ -12452,7 +12484,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$78 = {
+	var __iconData$82 = {
 		name: "expand",
 		size: 24,
 		node: [
@@ -12490,8 +12522,8 @@
 			}]
 		]
 	};
-	__iconData$78.node;
-	var Expand = createLucideIcon(__iconData$78);
+	__iconData$82.node;
+	var Expand = createLucideIcon(__iconData$82);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/external-link.mjs
 	/**
@@ -12500,7 +12532,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$77 = {
+	var __iconData$81 = {
 		name: "external-link",
 		size: 24,
 		node: [
@@ -12518,8 +12550,8 @@
 			}]
 		]
 	};
-	__iconData$77.node;
-	var ExternalLink = createLucideIcon(__iconData$77);
+	__iconData$81.node;
+	var ExternalLink = createLucideIcon(__iconData$81);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/eye-off.mjs
 	/**
@@ -12528,7 +12560,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$76 = {
+	var __iconData$80 = {
 		name: "eye-off",
 		size: 24,
 		node: [
@@ -12550,8 +12582,8 @@
 			}]
 		]
 	};
-	__iconData$76.node;
-	var EyeOff = createLucideIcon(__iconData$76);
+	__iconData$80.node;
+	var EyeOff = createLucideIcon(__iconData$80);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/eye.mjs
 	/**
@@ -12560,7 +12592,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$75 = {
+	var __iconData$79 = {
 		name: "eye",
 		size: 24,
 		node: [["path", {
@@ -12573,8 +12605,8 @@
 			key: "1v7zrd"
 		}]]
 	};
-	__iconData$75.node;
-	var Eye = createLucideIcon(__iconData$75);
+	__iconData$79.node;
+	var Eye = createLucideIcon(__iconData$79);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/file-text.mjs
 	/**
@@ -12583,7 +12615,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$74 = {
+	var __iconData$78 = {
 		name: "file-text",
 		size: 24,
 		node: [
@@ -12609,8 +12641,8 @@
 			}]
 		]
 	};
-	__iconData$74.node;
-	var FileText = createLucideIcon(__iconData$74);
+	__iconData$78.node;
+	var FileText = createLucideIcon(__iconData$78);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/flag.mjs
 	/**
@@ -12619,7 +12651,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$73 = {
+	var __iconData$77 = {
 		name: "flag",
 		size: 24,
 		node: [["path", {
@@ -12627,8 +12659,8 @@
 			key: "1jaruq"
 		}]]
 	};
-	__iconData$73.node;
-	var Flag = createLucideIcon(__iconData$73);
+	__iconData$77.node;
+	var Flag = createLucideIcon(__iconData$77);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/focus.mjs
 	/**
@@ -12637,7 +12669,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$72 = {
+	var __iconData$76 = {
 		name: "focus",
 		size: 24,
 		node: [
@@ -12665,8 +12697,8 @@
 			}]
 		]
 	};
-	__iconData$72.node;
-	var Focus = createLucideIcon(__iconData$72);
+	__iconData$76.node;
+	var Focus = createLucideIcon(__iconData$76);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/folder-input.mjs
 	/**
@@ -12675,7 +12707,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$71 = {
+	var __iconData$75 = {
 		name: "folder-input",
 		size: 24,
 		node: [
@@ -12693,8 +12725,8 @@
 			}]
 		]
 	};
-	__iconData$71.node;
-	var FolderInput = createLucideIcon(__iconData$71);
+	__iconData$75.node;
+	var FolderInput = createLucideIcon(__iconData$75);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/folder-minus.mjs
 	/**
@@ -12703,7 +12735,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$70 = {
+	var __iconData$74 = {
 		name: "folder-minus",
 		size: 24,
 		node: [["path", {
@@ -12714,8 +12746,8 @@
 			key: "1kt360"
 		}]]
 	};
-	__iconData$70.node;
-	var FolderMinus = createLucideIcon(__iconData$70);
+	__iconData$74.node;
+	var FolderMinus = createLucideIcon(__iconData$74);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/folder-open.mjs
 	/**
@@ -12724,7 +12756,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$69 = {
+	var __iconData$73 = {
 		name: "folder-open",
 		size: 24,
 		node: [["path", {
@@ -12732,8 +12764,8 @@
 			key: "usdka0"
 		}]]
 	};
-	__iconData$69.node;
-	var FolderOpen = createLucideIcon(__iconData$69);
+	__iconData$73.node;
+	var FolderOpen = createLucideIcon(__iconData$73);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/folder-plus.mjs
 	/**
@@ -12742,7 +12774,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$68 = {
+	var __iconData$72 = {
 		name: "folder-plus",
 		size: 24,
 		node: [
@@ -12760,8 +12792,26 @@
 			}]
 		]
 	};
-	__iconData$68.node;
-	var FolderPlus = createLucideIcon(__iconData$68);
+	__iconData$72.node;
+	var FolderPlus = createLucideIcon(__iconData$72);
+	//#endregion
+	//#region source/node_modules/lucide-react/dist/esm/icons/folder.mjs
+	/**
+	* @license lucide-react v1.47.0 - ISC
+	*
+	* This source code is licensed under the ISC license.
+	* See the LICENSE file in the root directory of this source tree.
+	*/
+	var __iconData$71 = {
+		name: "folder",
+		size: 24,
+		node: [["path", {
+			d: "M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z",
+			key: "1kt360"
+		}]]
+	};
+	__iconData$71.node;
+	var Folder = createLucideIcon(__iconData$71);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/funnel.mjs
 	/**
@@ -12770,7 +12820,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$67 = {
+	var __iconData$70 = {
 		name: "funnel",
 		size: 24,
 		node: [["path", {
@@ -12779,8 +12829,8 @@
 		}]],
 		aliases: ["filter"]
 	};
-	__iconData$67.node;
-	var Funnel = createLucideIcon(__iconData$67);
+	__iconData$70.node;
+	var Funnel = createLucideIcon(__iconData$70);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/git-branch.mjs
 	/**
@@ -12789,7 +12839,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$66 = {
+	var __iconData$69 = {
 		name: "git-branch",
 		size: 24,
 		node: [
@@ -12811,8 +12861,8 @@
 			}]
 		]
 	};
-	__iconData$66.node;
-	var GitBranch = createLucideIcon(__iconData$66);
+	__iconData$69.node;
+	var GitBranch = createLucideIcon(__iconData$69);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/git-fork.mjs
 	/**
@@ -12821,7 +12871,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$65 = {
+	var __iconData$68 = {
 		name: "git-fork",
 		size: 24,
 		node: [
@@ -12853,8 +12903,8 @@
 			}]
 		]
 	};
-	__iconData$65.node;
-	var GitFork = createLucideIcon(__iconData$65);
+	__iconData$68.node;
+	var GitFork = createLucideIcon(__iconData$68);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/globe.mjs
 	/**
@@ -12863,7 +12913,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$64 = {
+	var __iconData$67 = {
 		name: "globe",
 		size: 24,
 		node: [
@@ -12883,8 +12933,8 @@
 			}]
 		]
 	};
-	__iconData$64.node;
-	var Globe = createLucideIcon(__iconData$64);
+	__iconData$67.node;
+	var Globe = createLucideIcon(__iconData$67);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/graduation-cap.mjs
 	/**
@@ -12893,7 +12943,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$63 = {
+	var __iconData$66 = {
 		name: "graduation-cap",
 		size: 24,
 		node: [
@@ -12911,8 +12961,8 @@
 			}]
 		]
 	};
-	__iconData$63.node;
-	var GraduationCap = createLucideIcon(__iconData$63);
+	__iconData$66.node;
+	var GraduationCap = createLucideIcon(__iconData$66);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/grid-3x3.mjs
 	/**
@@ -12921,7 +12971,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$62 = {
+	var __iconData$65 = {
 		name: "grid-3x3",
 		size: 24,
 		node: [
@@ -12952,8 +13002,8 @@
 		],
 		aliases: ["grid", "grid-3-x-3"]
 	};
-	__iconData$62.node;
-	var Grid3x3 = createLucideIcon(__iconData$62);
+	__iconData$65.node;
+	var Grid3x3 = createLucideIcon(__iconData$65);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/hard-drive.mjs
 	/**
@@ -12962,7 +13012,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$61 = {
+	var __iconData$64 = {
 		name: "hard-drive",
 		size: 24,
 		node: [
@@ -12984,8 +13034,8 @@
 			}]
 		]
 	};
-	__iconData$61.node;
-	var HardDrive = createLucideIcon(__iconData$61);
+	__iconData$64.node;
+	var HardDrive = createLucideIcon(__iconData$64);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/image-plus.mjs
 	/**
@@ -12994,7 +13044,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$60 = {
+	var __iconData$63 = {
 		name: "image-plus",
 		size: 24,
 		node: [
@@ -13022,8 +13072,8 @@
 			}]
 		]
 	};
-	__iconData$60.node;
-	var ImagePlus = createLucideIcon(__iconData$60);
+	__iconData$63.node;
+	var ImagePlus = createLucideIcon(__iconData$63);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/image.mjs
 	/**
@@ -13032,7 +13082,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$59 = {
+	var __iconData$62 = {
 		name: "image",
 		size: 24,
 		node: [
@@ -13057,8 +13107,8 @@
 			}]
 		]
 	};
-	__iconData$59.node;
-	var Image$1 = createLucideIcon(__iconData$59);
+	__iconData$62.node;
+	var Image$1 = createLucideIcon(__iconData$62);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/import.mjs
 	/**
@@ -13067,7 +13117,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$58 = {
+	var __iconData$61 = {
 		name: "import",
 		size: 24,
 		node: [
@@ -13085,8 +13135,8 @@
 			}]
 		]
 	};
-	__iconData$58.node;
-	var Import = createLucideIcon(__iconData$58);
+	__iconData$61.node;
+	var Import = createLucideIcon(__iconData$61);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/inbox.mjs
 	/**
@@ -13095,7 +13145,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$57 = {
+	var __iconData$60 = {
 		name: "inbox",
 		size: 24,
 		node: [["polyline", {
@@ -13106,8 +13156,8 @@
 			key: "oot6mr"
 		}]]
 	};
-	__iconData$57.node;
-	var Inbox = createLucideIcon(__iconData$57);
+	__iconData$60.node;
+	var Inbox = createLucideIcon(__iconData$60);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/info.mjs
 	/**
@@ -13116,7 +13166,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$56 = {
+	var __iconData$59 = {
 		name: "info",
 		size: 24,
 		node: [
@@ -13136,8 +13186,8 @@
 			}]
 		]
 	};
-	__iconData$56.node;
-	var Info = createLucideIcon(__iconData$56);
+	__iconData$59.node;
+	var Info = createLucideIcon(__iconData$59);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/keyboard.mjs
 	/**
@@ -13146,7 +13196,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$55 = {
+	var __iconData$58 = {
 		name: "keyboard",
 		size: 24,
 		node: [
@@ -13192,8 +13242,8 @@
 			}]
 		]
 	};
-	__iconData$55.node;
-	var Keyboard = createLucideIcon(__iconData$55);
+	__iconData$58.node;
+	var Keyboard = createLucideIcon(__iconData$58);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/layers.mjs
 	/**
@@ -13202,7 +13252,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$54 = {
+	var __iconData$57 = {
 		name: "layers",
 		size: 24,
 		node: [
@@ -13221,8 +13271,8 @@
 		],
 		aliases: ["layers-3"]
 	};
-	__iconData$54.node;
-	var Layers = createLucideIcon(__iconData$54);
+	__iconData$57.node;
+	var Layers = createLucideIcon(__iconData$57);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/layout-grid.mjs
 	/**
@@ -13231,7 +13281,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$53 = {
+	var __iconData$56 = {
 		name: "layout-grid",
 		size: 24,
 		node: [
@@ -13269,8 +13319,8 @@
 			}]
 		]
 	};
-	__iconData$53.node;
-	var LayoutGrid = createLucideIcon(__iconData$53);
+	__iconData$56.node;
+	var LayoutGrid = createLucideIcon(__iconData$56);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/layout-template.mjs
 	/**
@@ -13279,7 +13329,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$52 = {
+	var __iconData$55 = {
 		name: "layout-template",
 		size: 24,
 		node: [
@@ -13309,8 +13359,8 @@
 			}]
 		]
 	};
-	__iconData$52.node;
-	var LayoutTemplate = createLucideIcon(__iconData$52);
+	__iconData$55.node;
+	var LayoutTemplate = createLucideIcon(__iconData$55);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/library-big.mjs
 	/**
@@ -13319,7 +13369,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$51 = {
+	var __iconData$54 = {
 		name: "library-big",
 		size: 24,
 		node: [
@@ -13341,8 +13391,8 @@
 			}]
 		]
 	};
-	__iconData$51.node;
-	var LibraryBig = createLucideIcon(__iconData$51);
+	__iconData$54.node;
+	var LibraryBig = createLucideIcon(__iconData$54);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/library.mjs
 	/**
@@ -13351,7 +13401,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$50 = {
+	var __iconData$53 = {
 		name: "library",
 		size: 24,
 		node: [
@@ -13373,8 +13423,8 @@
 			}]
 		]
 	};
-	__iconData$50.node;
-	var Library = createLucideIcon(__iconData$50);
+	__iconData$53.node;
+	var Library = createLucideIcon(__iconData$53);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/lightbulb.mjs
 	/**
@@ -13383,7 +13433,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$49 = {
+	var __iconData$52 = {
 		name: "lightbulb",
 		size: 24,
 		node: [
@@ -13401,8 +13451,8 @@
 			}]
 		]
 	};
-	__iconData$49.node;
-	var Lightbulb = createLucideIcon(__iconData$49);
+	__iconData$52.node;
+	var Lightbulb = createLucideIcon(__iconData$52);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/link-2.mjs
 	/**
@@ -13411,7 +13461,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$48 = {
+	var __iconData$51 = {
 		name: "link-2",
 		size: 24,
 		node: [
@@ -13432,8 +13482,8 @@
 			}]
 		]
 	};
-	__iconData$48.node;
-	var Link2 = createLucideIcon(__iconData$48);
+	__iconData$51.node;
+	var Link2 = createLucideIcon(__iconData$51);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/link.mjs
 	/**
@@ -13442,7 +13492,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$47 = {
+	var __iconData$50 = {
 		name: "link",
 		size: 24,
 		node: [["path", {
@@ -13453,8 +13503,8 @@
 			key: "19qd67"
 		}]]
 	};
-	__iconData$47.node;
-	var Link = createLucideIcon(__iconData$47);
+	__iconData$50.node;
+	var Link = createLucideIcon(__iconData$50);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/list-tree.mjs
 	/**
@@ -13463,7 +13513,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$46 = {
+	var __iconData$49 = {
 		name: "list-tree",
 		size: 24,
 		node: [
@@ -13489,8 +13539,8 @@
 			}]
 		]
 	};
-	__iconData$46.node;
-	var ListTree = createLucideIcon(__iconData$46);
+	__iconData$49.node;
+	var ListTree = createLucideIcon(__iconData$49);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/list.mjs
 	/**
@@ -13499,7 +13549,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$45 = {
+	var __iconData$48 = {
 		name: "list",
 		size: 24,
 		node: [
@@ -13529,8 +13579,8 @@
 			}]
 		]
 	};
-	__iconData$45.node;
-	var List = createLucideIcon(__iconData$45);
+	__iconData$48.node;
+	var List = createLucideIcon(__iconData$48);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/loader-circle.mjs
 	/**
@@ -13539,7 +13589,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$44 = {
+	var __iconData$47 = {
 		name: "loader-circle",
 		size: 24,
 		node: [["path", {
@@ -13548,8 +13598,8 @@
 		}]],
 		aliases: ["loader-2"]
 	};
-	__iconData$44.node;
-	var LoaderCircle = createLucideIcon(__iconData$44);
+	__iconData$47.node;
+	var LoaderCircle = createLucideIcon(__iconData$47);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/locate-fixed.mjs
 	/**
@@ -13558,7 +13608,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$43 = {
+	var __iconData$46 = {
 		name: "locate-fixed",
 		size: 24,
 		node: [
@@ -13604,8 +13654,8 @@
 			}]
 		]
 	};
-	__iconData$43.node;
-	var LocateFixed = createLucideIcon(__iconData$43);
+	__iconData$46.node;
+	var LocateFixed = createLucideIcon(__iconData$46);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/map-pin.mjs
 	/**
@@ -13614,7 +13664,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$42 = {
+	var __iconData$45 = {
 		name: "map-pin",
 		size: 24,
 		node: [["path", {
@@ -13627,8 +13677,8 @@
 			key: "ilqhr7"
 		}]]
 	};
-	__iconData$42.node;
-	var MapPin = createLucideIcon(__iconData$42);
+	__iconData$45.node;
+	var MapPin = createLucideIcon(__iconData$45);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/maximize-2.mjs
 	/**
@@ -13637,7 +13687,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$41 = {
+	var __iconData$44 = {
 		name: "maximize-2",
 		size: 24,
 		node: [
@@ -13659,8 +13709,8 @@
 			}]
 		]
 	};
-	__iconData$41.node;
-	var Maximize2 = createLucideIcon(__iconData$41);
+	__iconData$44.node;
+	var Maximize2 = createLucideIcon(__iconData$44);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/minimize-2.mjs
 	/**
@@ -13669,7 +13719,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$40 = {
+	var __iconData$43 = {
 		name: "minimize-2",
 		size: 24,
 		node: [
@@ -13691,8 +13741,8 @@
 			}]
 		]
 	};
-	__iconData$40.node;
-	var Minimize2 = createLucideIcon(__iconData$40);
+	__iconData$43.node;
+	var Minimize2 = createLucideIcon(__iconData$43);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/monitor.mjs
 	/**
@@ -13701,7 +13751,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$39 = {
+	var __iconData$42 = {
 		name: "monitor",
 		size: 24,
 		node: [
@@ -13729,8 +13779,8 @@
 			}]
 		]
 	};
-	__iconData$39.node;
-	var Monitor = createLucideIcon(__iconData$39);
+	__iconData$42.node;
+	var Monitor = createLucideIcon(__iconData$42);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/moon.mjs
 	/**
@@ -13739,7 +13789,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$38 = {
+	var __iconData$41 = {
 		name: "moon",
 		size: 24,
 		node: [["path", {
@@ -13747,8 +13797,8 @@
 			key: "kfwtm"
 		}]]
 	};
-	__iconData$38.node;
-	var Moon = createLucideIcon(__iconData$38);
+	__iconData$41.node;
+	var Moon = createLucideIcon(__iconData$41);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/network.mjs
 	/**
@@ -13757,7 +13807,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$37 = {
+	var __iconData$40 = {
 		name: "network",
 		size: 24,
 		node: [
@@ -13795,8 +13845,37 @@
 			}]
 		]
 	};
-	__iconData$37.node;
-	var Network = createLucideIcon(__iconData$37);
+	__iconData$40.node;
+	var Network = createLucideIcon(__iconData$40);
+	//#endregion
+	//#region source/node_modules/lucide-react/dist/esm/icons/octagon-alert.mjs
+	/**
+	* @license lucide-react v1.47.0 - ISC
+	*
+	* This source code is licensed under the ISC license.
+	* See the LICENSE file in the root directory of this source tree.
+	*/
+	var __iconData$39 = {
+		name: "octagon-alert",
+		size: 24,
+		node: [
+			["path", {
+				d: "M12 16h.01",
+				key: "1drbdi"
+			}],
+			["path", {
+				d: "M12 8v4",
+				key: "1got3b"
+			}],
+			["path", {
+				d: "M15.312 2a2 2 0 0 1 1.414.586l4.688 4.688A2 2 0 0 1 22 8.688v6.624a2 2 0 0 1-.586 1.414l-4.688 4.688a2 2 0 0 1-1.414.586H8.688a2 2 0 0 1-1.414-.586l-4.688-4.688A2 2 0 0 1 2 15.312V8.688a2 2 0 0 1 .586-1.414l4.688-4.688A2 2 0 0 1 8.688 2z",
+				key: "1fd625"
+			}]
+		],
+		aliases: ["alert-octagon"]
+	};
+	__iconData$39.node;
+	var OctagonAlert = createLucideIcon(__iconData$39);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/palette.mjs
 	/**
@@ -13805,7 +13884,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$36 = {
+	var __iconData$38 = {
 		name: "palette",
 		size: 24,
 		node: [
@@ -13843,8 +13922,8 @@
 			}]
 		]
 	};
-	__iconData$36.node;
-	var Palette = createLucideIcon(__iconData$36);
+	__iconData$38.node;
+	var Palette = createLucideIcon(__iconData$38);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/panel-left-close.mjs
 	/**
@@ -13853,7 +13932,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$35 = {
+	var __iconData$37 = {
 		name: "panel-left-close",
 		size: 24,
 		node: [
@@ -13876,8 +13955,8 @@
 		],
 		aliases: ["sidebar-close"]
 	};
-	__iconData$35.node;
-	var PanelLeftClose = createLucideIcon(__iconData$35);
+	__iconData$37.node;
+	var PanelLeftClose = createLucideIcon(__iconData$37);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/panel-left-open.mjs
 	/**
@@ -13886,7 +13965,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$34 = {
+	var __iconData$36 = {
 		name: "panel-left-open",
 		size: 24,
 		node: [
@@ -13909,8 +13988,33 @@
 		],
 		aliases: ["sidebar-open"]
 	};
-	__iconData$34.node;
-	var PanelLeftOpen = createLucideIcon(__iconData$34);
+	__iconData$36.node;
+	var PanelLeftOpen = createLucideIcon(__iconData$36);
+	//#endregion
+	//#region source/node_modules/lucide-react/dist/esm/icons/panel-right.mjs
+	/**
+	* @license lucide-react v1.47.0 - ISC
+	*
+	* This source code is licensed under the ISC license.
+	* See the LICENSE file in the root directory of this source tree.
+	*/
+	var __iconData$35 = {
+		name: "panel-right",
+		size: 24,
+		node: [["rect", {
+			width: "18",
+			height: "18",
+			x: "3",
+			y: "3",
+			rx: "2",
+			key: "afitv7"
+		}], ["path", {
+			d: "M15 3v18",
+			key: "14nvp0"
+		}]]
+	};
+	__iconData$35.node;
+	var PanelRight = createLucideIcon(__iconData$35);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/panels-top-left.mjs
 	/**
@@ -13919,7 +14023,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$33 = {
+	var __iconData$34 = {
 		name: "panels-top-left",
 		size: 24,
 		node: [
@@ -13942,8 +14046,8 @@
 		],
 		aliases: ["layout"]
 	};
-	__iconData$33.node;
-	var PanelsTopLeft = createLucideIcon(__iconData$33);
+	__iconData$34.node;
+	var PanelsTopLeft = createLucideIcon(__iconData$34);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/paperclip.mjs
 	/**
@@ -13952,7 +14056,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$32 = {
+	var __iconData$33 = {
 		name: "paperclip",
 		size: 24,
 		node: [["path", {
@@ -13960,8 +14064,8 @@
 			key: "1miecu"
 		}]]
 	};
-	__iconData$32.node;
-	var Paperclip = createLucideIcon(__iconData$32);
+	__iconData$33.node;
+	var Paperclip = createLucideIcon(__iconData$33);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/pen-line.mjs
 	/**
@@ -13970,7 +14074,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$31 = {
+	var __iconData$32 = {
 		name: "pen-line",
 		size: 24,
 		node: [["path", {
@@ -13982,8 +14086,8 @@
 		}]],
 		aliases: ["edit-3"]
 	};
-	__iconData$31.node;
-	var PenLine = createLucideIcon(__iconData$31);
+	__iconData$32.node;
+	var PenLine = createLucideIcon(__iconData$32);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/pin.mjs
 	/**
@@ -13992,7 +14096,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$30 = {
+	var __iconData$31 = {
 		name: "pin",
 		size: 24,
 		node: [["path", {
@@ -14003,8 +14107,8 @@
 			key: "1nkz8b"
 		}]]
 	};
-	__iconData$30.node;
-	var Pin = createLucideIcon(__iconData$30);
+	__iconData$31.node;
+	var Pin = createLucideIcon(__iconData$31);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/plus.mjs
 	/**
@@ -14013,7 +14117,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$29 = {
+	var __iconData$30 = {
 		name: "plus",
 		size: 24,
 		node: [["path", {
@@ -14024,8 +14128,8 @@
 			key: "s699le"
 		}]]
 	};
-	__iconData$29.node;
-	var Plus = createLucideIcon(__iconData$29);
+	__iconData$30.node;
+	var Plus = createLucideIcon(__iconData$30);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/presentation.mjs
 	/**
@@ -14034,7 +14138,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$28 = {
+	var __iconData$29 = {
 		name: "presentation",
 		size: 24,
 		node: [
@@ -14052,8 +14156,8 @@
 			}]
 		]
 	};
-	__iconData$28.node;
-	var Presentation = createLucideIcon(__iconData$28);
+	__iconData$29.node;
+	var Presentation = createLucideIcon(__iconData$29);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/quote.mjs
 	/**
@@ -14062,7 +14166,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$27 = {
+	var __iconData$28 = {
 		name: "quote",
 		size: 24,
 		node: [["path", {
@@ -14073,8 +14177,8 @@
 			key: "1ymkrd"
 		}]]
 	};
-	__iconData$27.node;
-	var Quote = createLucideIcon(__iconData$27);
+	__iconData$28.node;
+	var Quote = createLucideIcon(__iconData$28);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/redo-2.mjs
 	/**
@@ -14083,7 +14187,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$26 = {
+	var __iconData$27 = {
 		name: "redo-2",
 		size: 24,
 		node: [["path", {
@@ -14094,8 +14198,8 @@
 			key: "6uklza"
 		}]]
 	};
-	__iconData$26.node;
-	var Redo2 = createLucideIcon(__iconData$26);
+	__iconData$27.node;
+	var Redo2 = createLucideIcon(__iconData$27);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/refresh-cw.mjs
 	/**
@@ -14104,7 +14208,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$25 = {
+	var __iconData$26 = {
 		name: "refresh-cw",
 		size: 24,
 		node: [
@@ -14126,8 +14230,8 @@
 			}]
 		]
 	};
-	__iconData$25.node;
-	var RefreshCw = createLucideIcon(__iconData$25);
+	__iconData$26.node;
+	var RefreshCw = createLucideIcon(__iconData$26);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/repeat.mjs
 	/**
@@ -14136,7 +14240,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$24 = {
+	var __iconData$25 = {
 		name: "repeat",
 		size: 24,
 		node: [
@@ -14158,8 +14262,8 @@
 			}]
 		]
 	};
-	__iconData$24.node;
-	var Repeat = createLucideIcon(__iconData$24);
+	__iconData$25.node;
+	var Repeat = createLucideIcon(__iconData$25);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/rotate-ccw-clock.mjs
 	/**
@@ -14168,7 +14272,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$23 = {
+	var __iconData$24 = {
 		name: "rotate-ccw-clock",
 		size: 24,
 		node: [
@@ -14187,8 +14291,8 @@
 		],
 		aliases: ["history"]
 	};
-	__iconData$23.node;
-	var RotateCcwClock = createLucideIcon(__iconData$23);
+	__iconData$24.node;
+	var RotateCcwClock = createLucideIcon(__iconData$24);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/rotate-ccw.mjs
 	/**
@@ -14197,7 +14301,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$22 = {
+	var __iconData$23 = {
 		name: "rotate-ccw",
 		size: 24,
 		node: [["path", {
@@ -14208,8 +14312,8 @@
 			key: "1xhq8a"
 		}]]
 	};
-	__iconData$22.node;
-	var RotateCcw = createLucideIcon(__iconData$22);
+	__iconData$23.node;
+	var RotateCcw = createLucideIcon(__iconData$23);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/rotate-cw.mjs
 	/**
@@ -14218,7 +14322,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$21 = {
+	var __iconData$22 = {
 		name: "rotate-cw",
 		size: 24,
 		node: [["path", {
@@ -14229,8 +14333,8 @@
 			key: "1q7to0"
 		}]]
 	};
-	__iconData$21.node;
-	var RotateCw = createLucideIcon(__iconData$21);
+	__iconData$22.node;
+	var RotateCw = createLucideIcon(__iconData$22);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/scan.mjs
 	/**
@@ -14239,7 +14343,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$20 = {
+	var __iconData$21 = {
 		name: "scan",
 		size: 24,
 		node: [
@@ -14261,8 +14365,8 @@
 			}]
 		]
 	};
-	__iconData$20.node;
-	var Scan = createLucideIcon(__iconData$20);
+	__iconData$21.node;
+	var Scan = createLucideIcon(__iconData$21);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/search.mjs
 	/**
@@ -14271,7 +14375,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$19 = {
+	var __iconData$20 = {
 		name: "search",
 		size: 24,
 		node: [["path", {
@@ -14284,8 +14388,8 @@
 			key: "4ej97u"
 		}]]
 	};
-	__iconData$19.node;
-	var Search = createLucideIcon(__iconData$19);
+	__iconData$20.node;
+	var Search = createLucideIcon(__iconData$20);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/settings.mjs
 	/**
@@ -14294,7 +14398,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$18 = {
+	var __iconData$19 = {
 		name: "settings",
 		size: 24,
 		node: [["path", {
@@ -14307,8 +14411,8 @@
 			key: "1v7zrd"
 		}]]
 	};
-	__iconData$18.node;
-	var Settings = createLucideIcon(__iconData$18);
+	__iconData$19.node;
+	var Settings = createLucideIcon(__iconData$19);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/shapes.mjs
 	/**
@@ -14317,7 +14421,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$17 = {
+	var __iconData$18 = {
 		name: "shapes",
 		size: 24,
 		node: [
@@ -14341,8 +14445,44 @@
 			}]
 		]
 	};
+	__iconData$18.node;
+	var Shapes = createLucideIcon(__iconData$18);
+	//#endregion
+	//#region source/node_modules/lucide-react/dist/esm/icons/settings-2.mjs
+	/**
+	* @license lucide-react v1.47.0 - ISC
+	*
+	* This source code is licensed under the ISC license.
+	* See the LICENSE file in the root directory of this source tree.
+	*/
+	var __iconData$17 = {
+		name: "settings-2",
+		size: 24,
+		node: [
+			["path", {
+				d: "M14 17H5",
+				key: "gfn3mx"
+			}],
+			["path", {
+				d: "M19 7h-9",
+				key: "6i9tg"
+			}],
+			["circle", {
+				cx: "17",
+				cy: "17",
+				r: "3",
+				key: "18b49y"
+			}],
+			["circle", {
+				cx: "7",
+				cy: "7",
+				r: "3",
+				key: "dfmy0x"
+			}]
+		]
+	};
 	__iconData$17.node;
-	var Shapes = createLucideIcon(__iconData$17);
+	var Settings2 = createLucideIcon(__iconData$17);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/shield-check.mjs
 	/**
@@ -16344,7 +16484,7 @@
 		rainbowBranches: true,
 		curveStyle: "bezier",
 		soundEffects: true,
-		defaultThemeId: "classic-blue",
+		defaultThemeId: "research",
 		defaultLayout: "mindmap",
 		defaultTaskPriority: 2,
 		autoExpandOnAddChild: true,
@@ -16454,6 +16594,7 @@
 		}
 		const theme = zotero.Prefs.get("extensions.mindflow.theme", true);
 		if (typeof theme === "string" && [
+			"research",
 			"classic-blue",
 			"dark-nebula",
 			"macaron",
@@ -16510,6 +16651,7 @@
 		if (!Number.isFinite(merged.autoSnapshotIntervalMinutes) || merged.autoSnapshotIntervalMinutes < 1 || merged.autoSnapshotIntervalMinutes > 120) merged.autoSnapshotIntervalMinutes = 10;
 		if (!Number.isFinite(merged.aiMaxPdfPages) || merged.aiMaxPdfPages < 10 || merged.aiMaxPdfPages > 500) merged.aiMaxPdfPages = 120;
 		if (![
+			"research",
 			"classic-blue",
 			"dark-nebula",
 			"macaron",
@@ -16676,7 +16818,7 @@
 		const clipboardNodeTextRef = (0, import_react.useRef)(null);
 		const imageImportBusyRef = (0, import_react.useRef)(false);
 		const inboxInsertionsRef = (0, import_react.useRef)(/* @__PURE__ */ new Map());
-		const [documentsVisible, showDocuments] = (0, import_react.useState)(false);
+		const [documentsVisible, showDocuments] = (0, import_react.useState)(() => window.innerWidth >= 980);
 		const [inspectorVisible, showInspector] = (0, import_react.useState)(false);
 		const [compact, setCompact] = (0, import_react.useState)(() => window.innerWidth <= 960);
 		const [frontPanel, setFrontPanel] = (0, import_react.useState)("documents");
@@ -16937,6 +17079,74 @@
 		});
 	};
 	//#endregion
+	//#region source/src/pages/app/useCanvasFraming.ts
+	function fit({ width, height }, b, minimum) {
+		const scale = Math.min(1.15, Math.max(minimum, Math.min((width - Math.min(100, width * .15)) / Math.max(b.maxX - b.minX, 200), (height - Math.min(140, height * .25)) / Math.max(b.maxY - b.minY, 200))));
+		return {
+			x: (width - (b.minX + b.maxX) * scale) / 2,
+			y: (height - (b.minY + b.maxY) * scale) / 2,
+			scale
+		};
+	}
+	function useCanvasFraming(ctx) {
+		const { containerRef, setContainerSize, setViewport } = ctx;
+		const state = (0, import_react.useRef)({});
+		(0, import_react.useLayoutEffect)(() => {
+			state.current.bounds = ctx.layout?.bounds;
+			state.current.view = ctx.viewport;
+		});
+		const frame = (0, import_react.useCallback)((target, minimum = .05, resize = false) => {
+			const el = containerRef.current;
+			if (!el?.clientWidth || !el.clientHeight) return;
+			const size = {
+				width: el.clientWidth,
+				height: el.clientHeight
+			};
+			const current = state.current;
+			const { size: previous, view, fitted } = current;
+			if (resize && previous && previous.width === size.width && previous.height === size.height) return;
+			const bounds = target ?? current.bounds;
+			if (!bounds) return;
+			current.size = size;
+			setContainerSize(size);
+			if (resize && previous && view && view !== fitted) {
+				setViewport({
+					...view,
+					x: view.x + (size.width - previous.width) / 2,
+					y: view.y + (size.height - previous.height) / 2
+				});
+				return;
+			}
+			const next = fit(size, bounds, minimum);
+			current.fitted = !target || target === current.bounds ? next : void 0;
+			setViewport(next);
+		}, [
+			containerRef,
+			setContainerSize,
+			setViewport
+		]);
+		(0, import_react.useLayoutEffect)(() => {
+			const el = containerRef.current;
+			if (!el) return;
+			frame();
+			const update = () => frame(void 0, .05, true);
+			const observer = new ResizeObserver(update);
+			const lifecycle = new AbortController();
+			window.addEventListener("resize", update, { signal: lifecycle.signal });
+			document.addEventListener("visibilitychange", update, { signal: lifecycle.signal });
+			observer.observe(el);
+			return () => {
+				observer.disconnect();
+				lifecycle.abort();
+			};
+		}, [
+			ctx.doc?.id,
+			containerRef,
+			frame
+		]);
+		return frame;
+	}
+	//#endregion
 	//#region source/src/core/model/sampleData.ts
 	function createBlankDocument(title = "新建思维导图") {
 		const now = Date.now();
@@ -17055,7 +17265,7 @@
 			listeners.delete(fn);
 		};
 	}
-	var autoArchiveEnabled = () => getZoteroPref("projectAutoArchive", true);
+	var autoArchiveEnabled = () => getZoteroPref("projectAutoArchive", false);
 	function archiveStatus() {
 		return {
 			paused: !autoArchiveEnabled(),
@@ -17106,18 +17316,18 @@
 		};
 		await zoteroWorkspaceStorage("setMany", { items: { [key]: JSON.stringify(value) } });
 	}
-	async function drain(retry = false, only) {
+	async function drain(retry = false, selection) {
 		if (running) {
 			await running;
-			if (retry) return drain(true, only);
+			if (retry) return drain(true, selection);
 			return;
 		}
 		running = (async () => {
-			const relevant = (id) => !only || id === only || pending.get(only) && members(pending.get(only)).includes(id);
+			const relevant = (id) => !selection || selection.has(id);
 			if (retry) {
 				for (const id of failures.keys()) if (relevant(id)) failures.delete(id);
 				for (const [id, previous] of pending) {
-					if (!relevant(id)) continue;
+					if (!relevant(id) || selection) continue;
 					try {
 						const latest = await local(id);
 						if (latest && managed(latest) && pending.get(id) === previous) pending.set(id, latest);
@@ -17127,7 +17337,7 @@
 				}
 			}
 			while (retry || autoArchiveEnabled()) {
-				const next = [...pending.values()].filter((d) => relevant(d.id) && !failures.has(d.id)).sort((a, b) => Number(isProject(a.id)) - Number(isProject(b.id)))[0];
+				const next = [...pending.values()].filter((d) => relevant(d.id) && !failures.has(d.id) && (!selection || selection.get(d.id) === d)).sort((a, b) => Number(isProject(a.id)) - Number(isProject(b.id)))[0];
 				if (!next) break;
 				try {
 					await send(next);
@@ -17145,6 +17355,22 @@
 		} finally {
 			running = void 0;
 			notify();
+		}
+	}
+	async function archiveNow(doc) {
+		if (!managed(doc) || !isZoteroWorkspace()) throw new Error("无法归档当前导图");
+		const current = await local(doc.id);
+		if (!current || current.revision !== doc.revision || current.updatedAt !== doc.updatedAt) throw new Error("当前专题有更新，请重新打开后再归档");
+		const selected = [current];
+		if (isProject(doc.id)) for (const id of members(current)) {
+			const child = await local(id);
+			if (child && child.id === id && managed(child) && !isProject(id)) selected.push(child);
+		}
+		selected.forEach(queueArchive);
+		await drain(true, new Map(selected.map((item) => [item.id, item])));
+		for (const item of selected) {
+			if (failures.has(item.id)) throw new Error(failures.get(item.id));
+			if (confirmed.get(item.id) !== item.revision) throw new Error("本地版本有变化，请核对后重试");
 		}
 	}
 	async function resumeArchive() {
@@ -17508,13 +17734,13 @@
 				const saved = await zoteroWorkspaceStorage("commitDocument", {
 					doc,
 					expectedRevision,
-					queueProject: !!managed(doc) && !preserveUpdatedAt && !force,
+					queueProject: autoArchiveEnabled() && !!managed(doc) && !preserveUpdatedAt && !force,
 					force: force === true,
 					restoreDeleted: force === "restore-deleted",
 					preserveUpdatedAt
 				});
 				this.knownRevisions.set(doc.id, revisionOf(saved));
-				if (!preserveUpdatedAt && !force) queueArchive(saved);
+				if (!preserveUpdatedAt && !force && autoArchiveEnabled()) queueArchive(saved);
 				return saved;
 			} catch (error) {
 				const message = storageErrorMessage(error);
@@ -17639,7 +17865,7 @@
 	};
 	//#endregion
 	//#region source/src/core/version.ts
-	var APP_VERSION = "0.0.1";
+	var APP_VERSION = "0.0.2";
 	//#endregion
 	//#region source/src/services/storage/inboxService.ts
 	var INBOX_STORAGE_KEY = "mindflow_inbox_items";
@@ -18004,20 +18230,20 @@
 		"research": {
 			id: "research",
 			name: "研究专题 · 纸白",
-			background: "#f8fafb",
+			background: "#f8f9fb",
 			surface: "#ffffff",
 			text: "#223648",
 			nodeBg: "#ffffff",
 			nodeBorder: "#d2dde3",
 			nodeText: "#273d4b",
-			rootBg: "#245e72",
+			rootBg: "#254d78",
 			rootText: "#ffffff",
 			branchColors: [
-				"#43877e",
-				"#657cba",
-				"#b38055",
-				"#9675ab",
-				"#6c8b58"
+				"#21877e",
+				"#526bae",
+				"#bc7a3e",
+				"#8d69a3",
+				"#658953"
 			],
 			lineColor: "#6f949a",
 			isDark: false
@@ -18760,34 +18986,8 @@
 	//#endregion
 	//#region source/src/pages/app/useAppDocumentIO.ts
 	var useAppDocumentIO = (ctx) => {
-		const { workspaceRestoringRef, setDoc, setSelectedId, setSelectedIds, setEditingId, aiArchivingRef, setViewport, setIsWorkbenchOpen, isWorkbenchOpen, setWorkbenchTab, workbenchTab, setIsWelcomeOpen, setIsZenMode, setRelationships, setSaveStatus, cleanDocRef, cleanRelationshipsRef, latestDocRef, latestRelationshipsRef, saveQueueRef, pendingSaveTokenRef, activeDocLoadTokenRef, currentDocIdRef, captureCurrentDrafts, historyRef, containerRef, setContainerSize, syncHistoryState } = ctx;
-		const centerCanvas = (0, import_react.useCallback)((bounds, minimumScale = .05) => {
-			if (!containerRef.current) return;
-			const cw = containerRef.current.clientWidth || 1e3;
-			const ch = containerRef.current.clientHeight || 800;
-			setContainerSize({
-				width: cw,
-				height: ch
-			});
-			if (bounds) {
-				const bw = bounds.maxX - bounds.minX;
-				const bh = bounds.maxY - bounds.minY;
-				const scaleW = (cw - 120) / Math.max(bw, 200);
-				const scaleH = (ch - 120) / Math.max(bh, 200);
-				const fitScale = Math.min(Math.max(Math.min(scaleW, scaleH), minimumScale), 1.15);
-				const midX = (bounds.minX + bounds.maxX) / 2;
-				const midY = (bounds.minY + bounds.maxY) / 2;
-				setViewport({
-					x: cw / 2 - midX * fitScale,
-					y: ch / 2 - midY * fitScale,
-					scale: fitScale
-				});
-			} else setViewport({
-				x: cw / 2,
-				y: ch / 2,
-				scale: 1
-			});
-		}, []);
+		const { workspaceRestoringRef, setDoc, setSelectedId, setSelectedIds, setEditingId, aiArchivingRef, setIsWorkbenchOpen, isWorkbenchOpen, setWorkbenchTab, workbenchTab, setIsWelcomeOpen, setIsZenMode, setRelationships, setSaveStatus, cleanDocRef, cleanRelationshipsRef, latestDocRef, latestRelationshipsRef, saveQueueRef, pendingSaveTokenRef, activeDocLoadTokenRef, currentDocIdRef, captureCurrentDrafts, historyRef, syncHistoryState } = ctx;
+		const centerCanvas = useCanvasFraming(ctx);
 		const flushCurrentDocument = (0, import_react.useCallback)(async (allowDuringAiArchive = false) => {
 			if (workspaceRestoringRef.current) return false;
 			if (aiArchivingRef.current && !allowDuringAiArchive) {
@@ -18946,7 +19146,7 @@
 				zoteroAttachmentKey: result.attachmentKey,
 				zoteroAttachmentLibraryID: result.attachmentLibraryID,
 				mindflowUnlinkedContainer: result.usedUnlinkedContainer === true,
-				autoSyncToZotero: true,
+				autoSyncToZotero: result.usedUnlinkedContainer !== true,
 				...reviewedAiDraft ? { aiDraft: false } : {}
 			};
 			try {
@@ -19068,8 +19268,7 @@
 		const { setDoc, setSelectedId, setSelectedIds, isZoteroMode, zoteroHostConnectedRef, setIsWelcomeOpen, setRelationships, settings, setSaveStatus, cleanDocRef, cleanRelationshipsRef, latestDocRef, latestRelationshipsRef, activeDocLoadTokenRef, currentDocIdRef, createBlankDocRef, historyRef, syncHistoryState, centerCanvas, flushCurrentDocument, persistArchiveAssociation } = ctx;
 		/**
 		* Create a brand-new dedicated mind map document from Zotero literature item(s),
-		* set the root node and document title to the paper, and immediately archive
-		* into Zotero as a child attachment (.mindflow) and outline note.
+		* archive single-paper maps to their parent, and keep multi-source topics local.
 		*/
 		const createMindMapFromZoteroItems = (0, import_react.useCallback)(async (rawItems, fromZoteroHost = false, forceNew = false) => {
 			if (!Array.isArray(rawItems) || rawItems.length === 0) {
@@ -19077,9 +19276,13 @@
 				return;
 			}
 			const parsedItems = [];
+			const sourceUris = /* @__PURE__ */ new Set();
 			for (const raw of rawItems) {
 				const d = extractZoteroItemData(raw);
-				if (d) parsedItems.push(d);
+				if (d && !sourceUris.has(d.zoteroUri)) {
+					sourceUris.add(d.zoteroUri);
+					parsedItems.push(d);
+				}
 			}
 			if (parsedItems.length === 0) {
 				setSaveStatus({
@@ -19154,7 +19357,7 @@
 					}))
 				};
 				newDoc = {
-					id: "doc_" + generateId(),
+					id: "topic_" + crypto.randomUUID(),
 					title,
 					createdAt: Date.now(),
 					updatedAt: Date.now(),
@@ -19164,7 +19367,8 @@
 					metadata: {
 						zoteroItemKeys: parsedItems.map((i) => i.zoteroUri),
 						zoteroLibraryID: primaryItem.libraryID,
-						autoSyncToZotero: false
+						projectArchive: true,
+						mindflowUnlinkedContainer: true
 					}
 				};
 			}
@@ -19194,8 +19398,7 @@
 			syncHistoryState();
 			setIsWelcomeOpen(false);
 			setTimeout(() => centerCanvas(), 60);
-			const archiveInZotero = isZoteroMode || fromZoteroHost || zoteroHostConnectedRef.current;
-			if (archiveInZotero && parsedItems.length === 1) {
+			if ((isZoteroMode || fromZoteroHost || zoteroHostConnectedRef.current) && parsedItems.length === 1) {
 				setSaveStatus({
 					state: "saving",
 					message: "正在自动归档至 Zotero 文献条目…"
@@ -19217,30 +19420,9 @@
 						message: "导图已创建，但归档至条目附件受阻：" + (e?.message || e)
 					});
 				}
-			} else if (archiveInZotero && parsedItems.length > 1) {
-				setSaveStatus({
-					state: "saving",
-					message: "正在将专题导图归档到 AtlasFlow 独立导图位置…"
-				});
-				try {
-					const result = await saveMindMapToZoteroAttachment(savedDoc, { archiveToUnlinkedContainer: true });
-					if (token !== activeDocLoadTokenRef.current || currentDocIdRef.current !== savedDoc.id) return;
-					if (result.success && !await persistArchiveAssociation(savedDoc.id, result)) return;
-					if (token !== activeDocLoadTokenRef.current || currentDocIdRef.current !== savedDoc.id) return;
-					setSaveStatus({
-						state: result.success ? "saved" : "warning",
-						message: result.message
-					});
-				} catch (error) {
-					if (token !== activeDocLoadTokenRef.current || currentDocIdRef.current !== savedDoc.id) return;
-					setSaveStatus({
-						state: "warning",
-						message: `专题导图已保存在本机，Zotero 归档失败：${error?.message || error}`
-					});
-				}
 			} else setSaveStatus({
 				state: "saved",
-				message: "已在当前工作区创建学术文献导图"
+				message: "专题已存入本地，保留全部来源链接。"
 			});
 		}, [
 			centerCanvas,
@@ -19256,9 +19438,13 @@
 		const importZoteroCollection = (0, import_react.useCallback)(async (collectionName, items) => {
 			const token = ++activeDocLoadTokenRef.current;
 			const parsedItems = [];
+			const sourceUris = /* @__PURE__ */ new Set();
 			for (const raw of items) {
 				const d = extractZoteroItemData(raw);
-				if (d) parsedItems.push(d);
+				if (d && !sourceUris.has(d.zoteroUri)) {
+					sourceUris.add(d.zoteroUri);
+					parsedItems.push(d);
+				}
 			}
 			if (!await flushCurrentDocument() || token !== activeDocLoadTokenRef.current) return;
 			const rootNode = {
@@ -19273,7 +19459,7 @@
 				}))
 			};
 			const newDoc = {
-				id: "doc_" + generateId(),
+				id: "topic_" + crypto.randomUUID(),
 				title: `${collectionName || "文献分类"} 知识脉络导图`,
 				createdAt: Date.now(),
 				updatedAt: Date.now(),
@@ -19284,7 +19470,8 @@
 					zoteroCollectionName: collectionName,
 					zoteroItemKeys: parsedItems.map((i) => i.zoteroUri),
 					zoteroLibraryID: parsedItems[0]?.libraryID,
-					autoSyncToZotero: false
+					projectArchive: true,
+					mindflowUnlinkedContainer: true
 				}
 			};
 			let saved;
@@ -19313,30 +19500,9 @@
 			syncHistoryState();
 			setIsWelcomeOpen(false);
 			setTimeout(() => centerCanvas(), 60);
-			if (isZoteroMode || zoteroHostConnectedRef.current) {
-				setSaveStatus({
-					state: "saving",
-					message: "正在将分类导图归档到 AtlasFlow 独立导图位置…"
-				});
-				try {
-					const result = await saveMindMapToZoteroAttachment(saved, { archiveToUnlinkedContainer: true });
-					if (token !== activeDocLoadTokenRef.current || currentDocIdRef.current !== saved.id) return;
-					if (result.success && !await persistArchiveAssociation(saved.id, result)) return;
-					if (token !== activeDocLoadTokenRef.current || currentDocIdRef.current !== saved.id) return;
-					setSaveStatus({
-						state: result.success ? "saved" : "warning",
-						message: result.message
-					});
-				} catch (error) {
-					if (token !== activeDocLoadTokenRef.current || currentDocIdRef.current !== saved.id) return;
-					setSaveStatus({
-						state: "warning",
-						message: `分类导图已保存在本机，Zotero 归档失败：${error?.message || error}`
-					});
-				}
-			} else setSaveStatus({
+			setSaveStatus({
 				state: "saved",
-				message: "分类导图已保存到本机工作区。"
+				message: "分类专题已存入本地，保留全部来源链接。"
 			});
 		}, [
 			centerCanvas,
@@ -19380,7 +19546,7 @@
 	//#endregion
 	//#region source/src/pages/app/useAppHostMessaging.ts
 	var useAppHostMessaging = (ctx) => {
-		const { doc, selectedId, zoteroHostConnectedRef, workspaceBootRef, hostActionQueueRef, executeHostActionRef, initialZoteroActionRef, appMountedRef, analyzeRequestRef, createBlankDocRef, aiAbortRef, aiRequestTokenRef, importFileInputRef, pendingFileImportRef, settings, setSaveStatus, latestDocRef, pendingSaveTokenRef, containerRef, setContainerSize, centerCanvas, flushCurrentDocument, reloadWorkspace, openIncomingZoteroDocument, createMindMapFromZoteroItems, importZoteroCollection } = ctx;
+		const { doc, selectedId, zoteroHostConnectedRef, workspaceBootRef, hostActionQueueRef, executeHostActionRef, initialZoteroActionRef, appMountedRef, analyzeRequestRef, createBlankDocRef, aiAbortRef, aiRequestTokenRef, importFileInputRef, pendingFileImportRef, settings, setSaveStatus, latestDocRef, pendingSaveTokenRef, centerCanvas, flushCurrentDocument, reloadWorkspace, openIncomingZoteroDocument, createMindMapFromZoteroItems, importZoteroCollection } = ctx;
 		(0, import_react.useEffect)(() => {
 			if (!doc || !pendingFileImportRef.current || !importFileInputRef.current) return;
 			pendingFileImportRef.current = false;
@@ -19552,18 +19718,10 @@
 			};
 			window.addEventListener("beforeunload", handleBeforeUnload);
 			window.addEventListener("pagehide", handleBeforeUnload);
-			const handleResize = () => {
-				if (containerRef.current) setContainerSize({
-					width: containerRef.current.clientWidth,
-					height: containerRef.current.clientHeight
-				});
-			};
-			window.addEventListener("resize", handleResize);
 			return () => {
 				disposed = true;
 				window.removeEventListener("beforeunload", handleBeforeUnload);
 				window.removeEventListener("pagehide", handleBeforeUnload);
-				window.removeEventListener("resize", handleResize);
 				window.removeEventListener("message", handleImportMessage);
 				window.removeEventListener("mindflow-import-items", handleImportMessage);
 			};
@@ -20094,7 +20252,7 @@
 						console.error("AtlasFlow recovery snapshot failed", error);
 						warning = `本地导图已保存，但自动版本快照失败：${error?.message || String(error)}`;
 					}
-					const needsZoteroArchive = (isZoteroMode || zoteroHostConnectedRef.current) && !managed(savedDocument) && !savedDocument.metadata?.aiDraft && !!savedDocument.metadata?.zoteroItemKey && savedDocument.metadata.autoSyncToZotero !== false;
+					const needsZoteroArchive = (isZoteroMode || zoteroHostConnectedRef.current) && !managed(savedDocument) && !savedDocument.metadata?.mindflowUnlinkedContainer && !savedDocument.metadata?.aiDraft && !!savedDocument.metadata?.zoteroItemKey && savedDocument.metadata.autoSyncToZotero !== false;
 					if (needsZoteroArchive) {
 						const archiveTarget = savedDocument.metadata.zoteroItemKey;
 						const archive = zoteroSyncQueueRef.current.catch(() => void 0).then(async () => {
@@ -20541,6 +20699,7 @@
 				if (measured.lines && (reading || measured.lines.length > 1)) n.textLines = measured.lines;
 			}
 			n.readingStyle = reading;
+			n.researchStyle = theme.id === "research";
 			if (reading) {
 				n.bgColor = n.level === 0 ? theme.rootBg : n.level === 1 ? "#e2efea" : "transparent";
 				n.borderColor = n.level === 1 ? "#c7ded6" : "transparent";
@@ -20814,7 +20973,6 @@
 				setSelectedId(id);
 				setSelectedIds([]);
 			}
-			if (id && !isZenMode) setIsPropertySidebarOpen(true);
 		}, [
 			selectedId,
 			selectedIds,
@@ -20822,10 +20980,8 @@
 		]);
 		const handleSelectMultipleNodes = (0, import_react.useCallback)((ids) => {
 			setSelectedIds(ids);
-			if (ids.length > 0) {
-				setSelectedId(ids[ids.length - 1]);
-				if (!isZenMode) setIsPropertySidebarOpen(true);
-			} else setSelectedId(null);
+			if (ids.length > 0) setSelectedId(ids[ids.length - 1]);
+			else setSelectedId(null);
 		}, [isZenMode]);
 		const handleAddChild = (0, import_react.useCallback)(() => {
 			if (!doc) return;
@@ -21437,14 +21593,18 @@
 			syncHistoryState();
 			setIsTemplateModalOpen(false);
 			setIsWelcomeOpen(false);
+			if (!target) setSaveStatus({
+				state: "saved",
+				message: "已保存到本地工作区"
+			});
 			setTimeout(() => centerCanvas(), 50);
-			if (archiveInZotero) {
+			if (archiveInZotero && target) {
 				setSaveStatus({
 					state: "saving",
 					message: "正在将模板导图归档至 Zotero…"
 				});
 				try {
-					const result = await saveMindMapToZoteroAttachment(savedDoc, target?.zoteroUri, { archiveToUnlinkedContainer: !target });
+					const result = await saveMindMapToZoteroAttachment(savedDoc, target?.zoteroUri, { archiveToUnlinkedContainer: false });
 					if (token !== activeDocLoadTokenRef.current || currentDocIdRef.current !== savedDoc.id) return;
 					if (result.success && !await persistArchiveAssociation(savedDoc.id, result)) return;
 					if (token !== activeDocLoadTokenRef.current || currentDocIdRef.current !== savedDoc.id) return;
@@ -21624,9 +21784,11 @@
 							});
 							return;
 						}
-						if (managed(latest)) {
-							queueArchive(latest);
-							await drain(true, latest.id);
+						if (managed(latest) || !latest.metadata?.zoteroItemKey || latest.metadata.mindflowUnlinkedContainer || latest.metadata.autoSyncToZotero === false) {
+							setSaveStatus({
+								state: "saved",
+								message: "已保存到本地工作区"
+							});
 							return;
 						}
 						await zoteroSyncQueueRef.current;
@@ -23552,14 +23714,27 @@ ${renderOutline(root, "    ")}  </body>
 				return;
 			}
 			if (managed(current)) {
-				queueArchive(current);
-				await drain(true, current.id);
+				try {
+					await archiveNow(current);
+					if (currentDocIdRef.current === current.id) setSaveStatus({
+						state: "saved",
+						message: "已归档到 Zotero 统一条目"
+					});
+				} catch (e) {
+					if (currentDocIdRef.current === current.id) setSaveStatus({
+						state: "warning",
+						message: String(e)
+					});
+				}
 				return;
 			}
 			const archiveDoc = current;
 			const parentKey = current.metadata?.zoteroItemKey;
 			await zoteroSyncQueueRef.current;
-			const res = await saveMindMapToZoteroAttachment(archiveDoc, parentKey, { silent: false });
+			const res = await saveMindMapToZoteroAttachment(archiveDoc, parentKey, {
+				silent: false,
+				archiveToUnlinkedContainer: !parentKey
+			});
 			if (currentDocIdRef.current !== current.id) return;
 			if (res?.success) {
 				if (res.parentItemUri && (current.metadata?.zoteroAttachmentKey !== res.attachmentKey || current.metadata?.zoteroItemKey !== res.parentItemUri || Boolean(current.metadata?.mindflowUnlinkedContainer) !== Boolean(res.usedUnlinkedContainer)) && !await persistArchiveAssociation(current.id, res)) return;
@@ -23921,7 +24096,28 @@ ${renderOutline(root, "    ")}  </body>
 				"select-all": "全选当前结果",
 				"clear-selection": "取消全选",
 				"read-failed": "未能完整读取文献、笔记或批注，本次未导入。请稍后重试。",
-				"pending": "手动归档全部待处理项"
+				"pending": "手动归档全部待处理项",
+				"archive-now": "归档专题",
+				"archive-current": "归档当前导图",
+				"paper-file": "文献附件",
+				"local-file": "本地工作区",
+				"folder-file": "本地副本",
+				"copy-failed": "副本未更新",
+				"storage-options": "保存位置",
+				"open-settings": "存储设置",
+				"all-docs": "全部",
+				"library-docs": "文献",
+				"project-docs": "专题",
+				"free-docs": "独立",
+				"new-blank": "空白导图",
+				"new-template": "从模板新建",
+				"filter-hint": "搜索标题或文献",
+				"empty-filter": "没有匹配的导图",
+				"details": "证据与属性",
+				"map-library": "切换导图",
+				"source-link": "定位文献",
+				"archive-note": "只归档当前专题和自建导图，原文献附件保持不变。",
+				"delete-map": "删除导图"
 			},
 			"en-US": {
 				"overview": "Overview",
@@ -24009,7 +24205,28 @@ ${renderOutline(root, "    ")}  </body>
 				"select-all": "Select results",
 				"clear-selection": "Clear selection",
 				"read-failed": "Unable to read the full selection, notes or annotations. Nothing was imported. Try again.",
-				"pending": "Archive all pending changes"
+				"pending": "Archive all pending changes",
+				"archive-now": "Archive topic",
+				"archive-current": "Archive map",
+				"paper-file": "Paper attachment",
+				"local-file": "Local workspace",
+				"folder-file": "Local copy",
+				"copy-failed": "Copy failed",
+				"storage-options": "Save location",
+				"open-settings": "Storage settings",
+				"all-docs": "All",
+				"library-docs": "Papers",
+				"project-docs": "Topics",
+				"free-docs": "Local",
+				"new-blank": "Blank map",
+				"new-template": "From template",
+				"filter-hint": "Search maps or papers",
+				"empty-filter": "No matching maps",
+				"details": "Evidence and properties",
+				"map-library": "Switch map",
+				"source-link": "Reveal paper",
+				"archive-note": "Archive only this topic and its managed maps. Linked papers keep their own attachments.",
+				"delete-map": "Delete map"
 			}
 		}[uiText("zh-CN", "en-US")][key] || key;
 	}
@@ -24116,6 +24333,13 @@ ${renderOutline(root, "    ")}  </body>
 				} catch {}
 			}
 			if (!ref.current || map.corrupt) return;
+			const box = ref.current.getBoundingClientRect();
+			if (box.width && box.bottom >= 0 && box.top < window.innerHeight) {
+				read();
+				return () => {
+					active = false;
+				};
+			}
 			const observer = new IntersectionObserver((entries) => {
 				if (entries.some((e) => e.isIntersecting)) {
 					observer.disconnect();
@@ -24515,6 +24739,152 @@ ${renderOutline(root, "    ")}  </body>
 		};
 	}
 	//#endregion
+	//#region source/src/pages/app/SaveLocation.tsx
+	function SaveLocation({ ctx }) {
+		const doc = ctx.doc;
+		const [info, setInfo] = (0, import_react.useState)({});
+		const [open, setOpen] = (0, import_react.useState)(false);
+		const [busy, setBusy] = (0, import_react.useState)(false);
+		const popover = (0, import_react.useRef)(null);
+		const toggle = (0, import_react.useRef)(null);
+		const meta = doc.metadata;
+		const paper = meta?.zoteroItemKey && !meta.mindflowUnlinkedContainer && !meta.aiDraft;
+		(0, import_react.useEffect)(() => {
+			setOpen(false);
+			setInfo({});
+		}, [doc.id]);
+		(0, import_react.useEffect)(() => {
+			if (!isZoteroWorkspace()) return;
+			const controller = new AbortController();
+			const read = () => void zoteroWorkspaceStorage("localCopyInfo", { id: doc.id }).then((value) => {
+				if (!controller.signal.aborted) setInfo(value || {});
+			}).catch(() => {
+				if (!controller.signal.aborted) setInfo({});
+			});
+			read();
+			window.addEventListener("focus", read, { signal: controller.signal });
+			return () => controller.abort();
+		}, [
+			doc.id,
+			doc.revision,
+			open
+		]);
+		(0, import_react.useEffect)(() => {
+			if (!open) return;
+			const controller = new AbortController();
+			document.addEventListener("pointerdown", (e) => {
+				if (!popover.current?.contains(e.target) && !toggle.current?.contains(e.target)) setOpen(false);
+			}, { signal: controller.signal });
+			document.addEventListener("keydown", (e) => {
+				if (e.key === "Escape") {
+					e.stopPropagation();
+					setOpen(false);
+					toggle.current?.focus();
+				}
+			}, {
+				signal: controller.signal,
+				capture: true
+			});
+			return () => controller.abort();
+		}, [open]);
+		const confirmed = info.file && info.revision === doc.revision;
+		const Icon = info.error ? OctagonAlert : paper ? BookOpen : confirmed ? Folder : HardDrive;
+		const label = msg(info.error ? "copy-failed" : paper ? "paper-file" : confirmed ? "folder-file" : "local-file");
+		const archive = async () => {
+			if (busy) return;
+			setBusy(true);
+			try {
+				await ctx.handleSaveToZoteroAttachment();
+				setOpen(false);
+			} catch (e) {
+				ctx.setSaveStatus({
+					state: "warning",
+					message: String(e)
+				});
+			} finally {
+				setBusy(false);
+			}
+		};
+		return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+				ref: toggle,
+				className: "af-location",
+				"data-warning": !!info.error,
+				title: info.error || label,
+				"aria-label": msg("storage-options") + " · " + label,
+				"aria-expanded": open,
+				onClick: () => setOpen(!open),
+				children: [
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon, { size: 15 }),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: label }),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChevronDown, { size: 12 })
+				]
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+				className: "af-details",
+				"aria-pressed": ctx.isPropertySidebarOpen,
+				title: msg("details"),
+				"aria-label": msg("details"),
+				onClick: () => {
+					if (!ctx.selectedNode) ctx.setSelectedId(doc.root.id);
+					ctx.setIsPropertySidebarOpen(!ctx.isPropertySidebarOpen);
+				},
+				children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(PanelRight, { size: 16 })
+			}),
+			open && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				ref: popover,
+				className: "af-location-pop",
+				role: "dialog",
+				"aria-label": msg("storage-options"),
+				children: [
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("b", { children: msg("storage-options") }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+						onClick: () => setOpen(false),
+						"aria-label": msg("back"),
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(X, { size: 15 })
+					})] }),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("strong", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(HardDrive, { size: 15 }), msg("local-file")] }),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+						className: "af-path",
+						title: info.workspace,
+						children: info.workspace || doc.title
+					}),
+					info.error && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+						role: "alert",
+						children: [
+							msg("copy-failed"),
+							" · ",
+							info.error
+						]
+					}),
+					confirmed && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("strong", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Check, { size: 15 }), msg("folder-file")] }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+						className: "af-path",
+						title: info.file,
+						children: info.file
+					})] }),
+					paper && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+						className: "af-paper",
+						title: msg("source-link"),
+						onClick: () => void locateItemInZotero(meta.zoteroItemKey, meta.zoteroItemTitle),
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(BookOpen, { size: 15 }), meta.zoteroItemTitle || meta.zoteroItemKey]
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+						onClick: () => {
+							setOpen(false);
+							ctx.handleOpenSettings();
+						},
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Settings2, { size: 15 }), msg("open-settings")]
+					}),
+					ctx.isZoteroMode && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+						className: "af-archive",
+						disabled: busy,
+						onClick: () => void archive(),
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Archive, { size: 15 }), msg(busy ? "saving" : isProject(doc.id) ? "archive-now" : "archive-current")]
+					})
+				]
+			})
+		] });
+	}
+	//#endregion
 	//#region source/src/pages/app/ResearchDesk.tsx
 	var tabs = [
 		[
@@ -24733,10 +25103,8 @@ ${renderOutline(root, "    ")}  </body>
 				state: "saved",
 				message: msg("local")
 			});
-			if (window.innerWidth >= 1080) {
-				ctx.setIsWorkbenchOpen(true);
-				ctx.setIsPropertySidebarOpen(true);
-			}
+			if (window.innerWidth >= 1080) ctx.setIsWorkbenchOpen(true);
+			if (!nodeId) ctx.setIsPropertySidebarOpen(false);
 			if (nodeId) ctx.setIsPropertySidebarOpen(true);
 			if (!nodeId) window.requestAnimationFrame(() => {
 				if (ctx.currentDocIdRef.current === id) ctx.centerCanvas();
@@ -24807,7 +25175,7 @@ ${renderOutline(root, "    ")}  </body>
 						onClick: () => void run(() => show("overview")),
 						children: [
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(MindFlowMark, { className: "mf-mark" }),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("b", { children: topic?.title || msg("topics") }),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("b", { children: topic && topic.id !== current.id && view === "map" && membership.has(current.id) ? topic.title : msg("topics") }),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChevronRight, { size: 14 })
 						]
 					}),
@@ -24839,6 +25207,7 @@ ${renderOutline(root, "    ")}  </body>
 							status.count
 						]
 					}),
+					!panel && !ctx.isGraphOpen && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SaveLocation, { ctx }),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 						title: msg("zen"),
 						"aria-label": msg("zen"),
@@ -24980,12 +25349,29 @@ ${renderOutline(root, "    ")}  </body>
 											data.sources
 										]
 									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+										className: "af-archive",
+										disabled: busy,
+										title: msg("archive-note"),
+										onClick: () => void run(async () => {
+											setReport("");
+											await archiveNow(topic);
+											setReport(msg("archived"));
+											await refresh();
+										}),
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Archive, { size: 15 }), msg("archive-now")]
+									}),
 									position && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 										className: "mf-resume",
 										onClick: () => void run(position),
 										children: [msg("continue"), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowRight, { size: 15 })]
 									})
 								]
+							}),
+							report && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "af-report",
+								role: "status",
+								children: report
 							}),
 							topic && mode === "members" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 								className: "mf-summary",
@@ -26507,68 +26893,83 @@ ${renderOutline(root, "    ")}  </body>
 	};
 	//#endregion
 	//#region source/src/components/sidebar/LeftWorkbenchDocs.tsx
+	var filters = [
+		"all",
+		"library",
+		"project",
+		"free"
+	];
+	var kind = (d) => isProject(d.id) ? "project" : d.zoteroItemKey ? "library" : "free";
 	var LeftWorkbenchDocs = ({ ctx }) => {
 		const { activeTab, onNewDoc, docSearch, setDocSearch, docList, currentDoc, onSelectDoc, handleDeleteDoc } = ctx;
-		return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_jsx_runtime.Fragment, { children: activeTab === "docs" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-			className: "flex flex-col h-full overflow-hidden",
-			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: "p-3 border-b border-slate-200 dark:border-slate-800 space-y-2",
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-					onClick: onNewDoc,
-					className: "mf-create-map w-full py-1.5 px-3 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 shadow-sm transition-all",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Plus, { className: "w-3.5 h-3.5" }), " 新建导图 (选择模板)"]
-				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "relative",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Search, { className: "w-3 h-3 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
-						type: "text",
-						placeholder: "搜索导图文档...",
+		const [filter, setFilter] = (0, import_react.useState)("all");
+		if (activeTab !== "docs") return null;
+		const query = docSearch.toLocaleLowerCase().trim();
+		const matches = docList.filter((d) => (filter === "all" || kind(d) === filter) && [d.title, d.zoteroItemTitle].some((text) => text?.toLocaleLowerCase().includes(query)));
+		return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+			className: "af-library",
+			children: [
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+					className: "af-filters",
+					children: filters.map((key) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+						"aria-pressed": filter === key,
+						onClick: () => setFilter(key),
+						children: msg(key + "-docs")
+					}, key))
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "af-find",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Search, { size: 14 }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
 						value: docSearch,
+						type: "search",
 						onChange: (e) => setDocSearch(e.target.value),
-						className: "w-full pl-7 pr-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs outline-none focus:border-blue-400"
+						"aria-label": msg("filter-hint"),
+						placeholder: msg("filter-hint")
 					})]
-				})]
-			}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-				className: "flex-1 min-h-0 overflow-y-auto p-2 space-y-1",
-				children: docList.filter((d) => d.title.toLowerCase().includes(docSearch.toLowerCase())).map((d) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					"data-document": d.id === currentDoc.id ? "active" : "idle",
-					onClick: () => onSelectDoc(d.id),
-					className: `group flex items-center justify-between p-2 rounded-xl cursor-pointer transition-all ${d.id === currentDoc.id ? "bg-blue-50 dark:bg-blue-900/30 border border-blue-200 dark:border-blue-800/50" : "hover:bg-slate-50 dark:hover:bg-slate-800 border border-transparent"}`,
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "flex items-center gap-2 min-w-0 flex-1",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FileText, { className: `w-3.5 h-3.5 ${d.id === currentDoc.id ? "text-blue-600" : "text-slate-400"}` }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "min-w-0 flex-1",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "flex items-center gap-1.5 min-w-0",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-									className: `text-xs truncate ${d.id === currentDoc.id ? "text-blue-700 dark:text-blue-300 font-semibold" : "text-slate-800 dark:text-slate-200 font-medium"}`,
-									children: d.title
-								}), d.zoteroItemKey && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-									type: "button",
-									onClick: (e) => {
-										e.stopPropagation();
-										locateItemInZotero(d.zoteroItemKey, d.zoteroItemTitle);
-									},
-									className: "shrink-0 inline-flex items-center text-[9px] px-1.5 py-0.5 rounded-full bg-sky-100 hover:bg-sky-200 dark:bg-sky-900/60 dark:hover:bg-sky-800 text-sky-700 dark:text-sky-300 font-medium leading-none transition-colors cursor-pointer",
-									title: d.zoteroItemTitle ? `已关联 Zotero 文献: ${d.zoteroItemTitle} (点击在文库中定位)` : "已关联 Zotero 文献 (点击在文库中定位)",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(GraduationCap, { className: "mr-0.5 h-2.5 w-2.5" }), "Zotero"]
-								})]
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "text-[10px] text-slate-400 flex items-center gap-2 mt-0.5",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: formatDate(d.updatedAt) }), d.id === currentDoc.id && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-									className: "text-blue-600 dark:text-blue-400 font-semibold",
-									children: "● 当前"
-								})]
-							})]
-						})]
-					}), docList.length > 1 && d.id !== currentDoc.id && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-						onClick: (e) => handleDeleteDoc(d.id, e),
-						title: "删除导图",
-						className: "p-1 rounded text-slate-400 hover:text-red-500 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity",
-						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Trash, { className: "w-3 h-3" })
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "af-list",
+					children: [matches.length === 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: msg("empty-filter") }), matches.map((d) => {
+						const Icon = kind(d) === "project" ? FolderOpen : d.zoteroItemKey ? BookOpen : FileText;
+						return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "af-entry",
+							"data-document": d.id === currentDoc.id ? "active" : "idle",
+							children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+									className: "af-main",
+									"aria-current": d.id === currentDoc.id ? "page" : void 0,
+									title: d.title,
+									onClick: () => onSelectDoc(d.id),
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon, { size: 16 }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("b", { children: d.title }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("small", { children: [
+										msg(kind(d) + "-docs"),
+										" · ",
+										formatDate(d.updatedAt)
+									] })] })]
+								}),
+								d.zoteroItemKey && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+									title: msg("source-link"),
+									"aria-label": msg("source-link"),
+									onClick: () => void locateItemInZotero(d.zoteroItemKey, d.zoteroItemTitle),
+									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LocateFixed, { size: 14 })
+								}),
+								docList.length > 1 && d.id !== currentDoc.id && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+									className: "af-delete",
+									title: msg("delete-map"),
+									"aria-label": msg("delete-map") + " " + d.title,
+									onClick: (e) => handleDeleteDoc(d.id, e),
+									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Trash, { size: 14 })
+								})
+							]
+						}, d.id);
 					})]
-				}, d.id))
-			})]
-		}) });
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+					className: "mf-create-map",
+					onClick: onNewDoc,
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Plus, { size: 15 }), msg("new-template")]
+				})
+			]
+		});
 	};
 	//#endregion
 	//#region source/src/components/sidebar/LeftWorkbenchOutline.tsx
@@ -26897,7 +27298,11 @@ ${renderOutline(root, "    ")}  </body>
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
 						className: "text-xs font-bold text-slate-800 dark:text-slate-100 flex items-center gap-1.5 ",
 						children: [
-							activeTab === "docs" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FolderOpen, { className: "w-4 h-4 text-slate-500" }), " 我的导图文档"] }),
+							activeTab === "docs" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FolderOpen, { className: "w-4 h-4 text-slate-500" }),
+								" ",
+								msg("maps")
+							] }),
 							activeTab === "outline" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ListTree, { className: "w-4 h-4 text-slate-500" }), " 结构化大纲"] }),
 							activeTab === "tags" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Tag, { className: "w-4 h-4 text-slate-500" }), " 标签聚焦"] }),
 							activeTab === "inbox" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Inbox, { className: "w-4 h-4 text-slate-500" }), " 灵感与收集箱"] }),
@@ -27555,6 +27960,7 @@ ${renderOutline(root, "    ")}  </body>
 				worldViewport,
 				pinnedIds
 			]),
+			containerSize,
 			connections,
 			visibleConnections: (0, import_react.useMemo)(() => cullViewportConnections(connections, nodes, worldViewport), [
 				connections,
@@ -27963,12 +28369,19 @@ ${renderOutline(root, "    ")}  </body>
 			nodeStyle.backgroundColor = layoutNode.bgColor;
 			nodeStyle.color = layoutNode.textColor;
 		} else if (shape === "underline") {
+			nodeStyle.borderWidth = 0;
+			nodeStyle.borderBottomWidth = layoutNode.researchStyle ? 1 : 2;
 			nodeStyle.borderBottomColor = color;
 			nodeStyle.color = layoutNode.textColor;
 		} else {
 			nodeStyle.backgroundColor = layoutNode.bgColor;
 			nodeStyle.borderColor = isSelected ? "#3b82f6" : isLevel1 ? color : "#e2e8f0";
 			nodeStyle.color = layoutNode.textColor;
+		}
+		if (layoutNode.researchStyle) {
+			if (isLevel1) nodeStyle.fontWeight = 600;
+			if (shape === "underline") nodeStyle.fontWeight = 400;
+			if (isLevel1 && !isSelected) nodeStyle.borderColor = "color-mix(in srgb, " + color + " 62%, transparent)";
 		}
 		if (reading) {
 			nodeStyle.backgroundColor = layoutNode.bgColor;
@@ -28133,8 +28546,8 @@ ${renderOutline(root, "    ")}  </body>
 					"aria-label": isCollapsed ? `展开 ${node.children.length} 个子主题` : `收起 ${node.children.length} 个子主题`,
 					title: isCollapsed ? `展开 ${node.children.length} 个子主题` : `收起 ${node.children.length} 个子主题`,
 					className: `
-            absolute -right-3.5 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full flex items-center justify-center
-            border shadow-md transition-all duration-150 z-30 touch-manipulation
+            absolute ${layoutNode.side === "left" ? "-left-3" : "-right-3"} top-1/2 -translate-y-1/2 w-6 h-6 rounded-full flex items-center justify-center
+            border shadow-sm transition-all duration-150 z-30 touch-manipulation
             focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2
             hover:scale-110 active:scale-95
             ${isCollapsed ? "bg-blue-600 border-blue-700 text-white hover:bg-blue-700" : "bg-white border-slate-300 text-slate-600 hover:bg-blue-50 hover:border-blue-400 hover:text-blue-700 dark:bg-slate-800 dark:border-slate-600 dark:text-slate-200 dark:hover:bg-slate-700"}
@@ -28158,7 +28571,7 @@ ${renderOutline(root, "    ")}  </body>
 	//#endregion
 	//#region source/src/components/canvas/CanvasNodes.tsx
 	var CanvasNodes = ({ ctx }) => {
-		const { curves, onEditRelationshipLabel, onDeleteRelationship, visibleNodes, activeSelectedSet, editingId, searchMatchedIds, focusedTag, selectedId, onSelectNode, connectingFromId, onCreateRelationship, setConnectingFromId, onContextMenuNode, onStartEditNode, onCommitEditNode, onCancelEditNode, onToggleCollapse, onCycleTaskStatus, onOpenInternalLink, handleNodeDragStart, setDraggedNodeId, handleNodeDragOver, handleNodeDrop, activeMicroNode, onAddChildNode, onAddSiblingNode, showQuickColors, setShowQuickColors, onQuickColorNode, onDeleteSelectedNode, imageTargetIdRef, nodeImageInputRef } = ctx;
+		const { curves, onEditRelationshipLabel, onDeleteRelationship, visibleNodes, activeSelectedSet, editingId, searchMatchedIds, focusedTag, selectedId, onSelectNode, connectingFromId, onCreateRelationship, setConnectingFromId, onContextMenuNode, onStartEditNode, onCommitEditNode, onCancelEditNode, onToggleCollapse, onCycleTaskStatus, onOpenInternalLink, handleNodeDragStart, setDraggedNodeId, handleNodeDragOver, handleNodeDrop } = ctx;
 		const connectingFromRef = (0, import_react.useRef)(connectingFromId);
 		connectingFromRef.current = connectingFromId;
 		const handleNodeSelect = (0, import_react.useCallback)((id, e) => {
@@ -28181,145 +28594,148 @@ ${renderOutline(root, "    ")}  </body>
 		const handleNodeDragEnd = (0, import_react.useCallback)(() => setDraggedNodeId(null), [setDraggedNodeId]);
 		return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 			className: "absolute inset-0 pointer-events-auto",
-			children: [
-				curves.map(({ link: rel, labelX, labelY }) => {
-					return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						style: {
-							left: `${labelX}px`,
-							top: `${labelY}px`,
-							transform: "translate(-50%, -50%)"
-						},
-						className: "absolute group flex items-center gap-1 bg-white/95 dark:bg-slate-900/95 border border-purple-300 dark:border-purple-800 text-purple-700 dark:text-purple-300 text-[10px] px-2 py-0.5 rounded-full shadow-md backdrop-blur-xs cursor-pointer hover:scale-105 transition-transform z-30 select-none",
-						onClick: (e) => {
-							e.stopPropagation();
-							const nextLabel = window.prompt(uiText("编辑关联线描述文本:", "Edit relationship label:"), rel.label || "");
-							if (nextLabel !== null) onEditRelationshipLabel?.(rel.id, nextLabel.trim());
-						},
-						children: [
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Link2, { className: "w-2.5 h-2.5 opacity-70" }),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: rel.label || uiText("关联", "Link") }),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-								type: "button",
-								onClick: (e) => {
-									e.stopPropagation();
-									onDeleteRelationship?.(rel.id);
-								},
-								title: uiText("删除此关联线", "Delete relationship"),
-								"aria-label": uiText("删除此关联线", "Delete relationship"),
-								className: "opacity-0 group-hover:opacity-100 hover:text-red-500 transition-opacity ml-0.5",
-								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(X, { className: "w-2.5 h-2.5" })
-							})
-						]
-					}, `label-${rel.id}`);
-				}),
-				visibleNodes.map((layoutNode) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(NodeCard, {
-					layoutNode,
-					isSelected: activeSelectedSet.has(layoutNode.id),
-					isEditing: editingId === layoutNode.id,
-					isSearchMatched: searchMatchedIds.includes(layoutNode.id),
-					isTagMatched: Boolean(focusedTag && layoutNode.node.tags?.includes(focusedTag)),
-					isTagDimmed: Boolean(focusedTag && !layoutNode.node.tags?.includes(focusedTag) && selectedId !== layoutNode.id),
-					onSelect: handleNodeSelect,
-					onContextMenu: handleNodeContextMenu,
-					onStartEdit: onStartEditNode,
-					onCommitEdit: onCommitEditNode,
-					onCancelEdit: onCancelEditNode,
-					onToggleCollapse,
-					onCycleTaskStatus,
-					onOpenInternalLink,
-					onDragStart: handleNodeDragStart,
-					onDragEnd: handleNodeDragEnd,
-					onDragOver: handleNodeDragOver,
-					onDrop: handleNodeDrop
-				}, layoutNode.id)),
-				activeMicroNode && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "absolute -translate-x-1/2 -translate-y-full mb-2.5 flex items-center gap-0.5 p-1 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md rounded-2xl shadow-xl border border-slate-200 dark:border-slate-700/80 z-40 pointer-events-auto transition-all animate-in fade-in zoom-in-95 duration-150",
+			children: [curves.map(({ link: rel, labelX, labelY }) => {
+				return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 					style: {
-						left: `${activeMicroNode.x + activeMicroNode.width / 2}px`,
-						top: `${activeMicroNode.y - 6}px`
+						left: `${labelX}px`,
+						top: `${labelY}px`,
+						transform: "translate(-50%, -50%)"
 					},
-					onClick: (e) => e.stopPropagation(),
+					className: "absolute group flex items-center gap-1 bg-white/95 dark:bg-slate-900/95 border border-purple-300 dark:border-purple-800 text-purple-700 dark:text-purple-300 text-[10px] px-2 py-0.5 rounded-full shadow-md backdrop-blur-xs cursor-pointer hover:scale-105 transition-transform z-30 select-none",
+					onClick: (e) => {
+						e.stopPropagation();
+						const nextLabel = window.prompt(uiText("编辑关联线描述文本:", "Edit relationship label:"), rel.label || "");
+						if (nextLabel !== null) onEditRelationshipLabel?.(rel.id, nextLabel.trim());
+					},
 					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Link2, { className: "w-2.5 h-2.5 opacity-70" }),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: rel.label || uiText("关联", "Link") }),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 							type: "button",
-							onClick: () => onAddChildNode?.(activeMicroNode.id),
-							title: "添加子节点 (Tab)",
-							className: "p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 transition-colors",
-							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Plus, { className: "w-3.5 h-3.5 text-blue-600" })
-						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-							type: "button",
-							onClick: () => onAddSiblingNode?.(),
-							title: "添加同级节点 (Enter)",
-							className: "p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 transition-colors",
-							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowDown, { className: "w-3.5 h-3.5 text-slate-600 dark:text-slate-300" })
-						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-							type: "button",
-							onClick: () => onStartEditNode(activeMicroNode.id),
-							title: "编辑文字 (Space / 双击)",
-							className: "p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 transition-colors",
-							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(PenLine, { className: "w-3.5 h-3.5 text-slate-600 dark:text-slate-300" })
-						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-							type: "button",
-							onClick: () => {
-								imageTargetIdRef.current = activeMicroNode.id;
-								nodeImageInputRef.current?.click();
+							onClick: (e) => {
+								e.stopPropagation();
+								onDeleteRelationship?.(rel.id);
 							},
-							title: activeMicroNode.node.image ? "替换当前节点图片" : "插入图片到当前节点",
-							"aria-label": activeMicroNode.node.image ? "替换当前节点图片" : "插入图片到当前节点",
-							className: "p-1.5 rounded-lg hover:bg-violet-50 dark:hover:bg-violet-950/40 text-violet-600 transition-colors",
-							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ImagePlus, { className: "w-3.5 h-3.5" })
-						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-							type: "button",
-							onClick: () => setConnectingFromId(activeMicroNode.id),
-							title: "建立跨分支关联线",
-							className: "p-1.5 rounded-lg hover:bg-purple-50 dark:hover:bg-purple-950/40 text-purple-600 transition-colors",
-							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Link2, { className: "w-3.5 h-3.5" })
-						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "relative",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-								type: "button",
-								onClick: () => setShowQuickColors(!showQuickColors),
-								title: "节点快捷换色",
-								className: "p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition-colors",
-								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Palette, { className: "w-3.5 h-3.5" })
-							}), showQuickColors && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-								className: "absolute left-1/2 -translate-x-1/2 bottom-full mb-1.5 p-1.5 bg-white dark:bg-slate-900 rounded-xl shadow-xl border border-slate-200 dark:border-slate-800 flex items-center gap-1.5 z-50",
-								children: [
-									"#ef4444",
-									"#f59e0b",
-									"#10b981",
-									"#3b82f6",
-									"#8b5cf6",
-									"#64748b"
-								].map((c) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-									type: "button",
-									onClick: () => {
-										onQuickColorNode?.(activeMicroNode.id, c);
-										setShowQuickColors(false);
-									},
-									className: "w-4 h-4 rounded-full border border-white dark:border-slate-800 shadow-sm hover:scale-125 transition-transform",
-									style: { backgroundColor: c }
-								}, c))
-							})]
-						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "w-px h-3.5 bg-slate-200 dark:bg-slate-700" }),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-							type: "button",
-							onClick: () => onDeleteSelectedNode?.(activeMicroNode.id),
-							title: "删除节点 (Delete)",
-							className: "p-1.5 rounded-lg hover:bg-red-50 dark:hover:bg-red-950/40 text-red-500 transition-colors",
-							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Trash, { className: "w-3.5 h-3.5" })
+							title: uiText("删除此关联线", "Delete relationship"),
+							"aria-label": uiText("删除此关联线", "Delete relationship"),
+							className: "opacity-0 group-hover:opacity-100 hover:text-red-500 transition-opacity ml-0.5",
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(X, { className: "w-2.5 h-2.5" })
 						})
 					]
+				}, `label-${rel.id}`);
+			}), visibleNodes.map((layoutNode) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(NodeCard, {
+				layoutNode,
+				isSelected: activeSelectedSet.has(layoutNode.id),
+				isEditing: editingId === layoutNode.id,
+				isSearchMatched: searchMatchedIds.includes(layoutNode.id),
+				isTagMatched: Boolean(focusedTag && layoutNode.node.tags?.includes(focusedTag)),
+				isTagDimmed: Boolean(focusedTag && !layoutNode.node.tags?.includes(focusedTag) && selectedId !== layoutNode.id),
+				onSelect: handleNodeSelect,
+				onContextMenu: handleNodeContextMenu,
+				onStartEdit: onStartEditNode,
+				onCommitEdit: onCommitEditNode,
+				onCancelEdit: onCancelEditNode,
+				onToggleCollapse,
+				onCycleTaskStatus,
+				onOpenInternalLink,
+				onDragStart: handleNodeDragStart,
+				onDragEnd: handleNodeDragEnd,
+				onDragOver: handleNodeDragOver,
+				onDrop: handleNodeDrop
+			}, layoutNode.id))]
+		});
+	};
+	function NodeTools({ ctx }) {
+		const { activeMicroNode, onAddChildNode, onAddSiblingNode, onStartEditNode, showQuickColors, setShowQuickColors, onQuickColorNode, setConnectingFromId, onDeleteSelectedNode, imageTargetIdRef, nodeImageInputRef, viewport, containerSize } = ctx;
+		if (!activeMicroNode) return null;
+		const dockTop = viewport.y + (activeMicroNode.y + activeMicroNode.height) * viewport.scale > containerSize.height - 86;
+		return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+			className: "af-node-tools",
+			"data-dock": dockTop ? "top" : "bottom",
+			role: "group",
+			"aria-label": uiText("节点操作", "Node actions"),
+			onMouseDown: (e) => e.stopPropagation(),
+			onClick: (e) => e.stopPropagation(),
+			children: [
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+					type: "button",
+					onClick: () => onAddChildNode?.(activeMicroNode.id),
+					title: "添加子节点 (Tab)",
+					className: "p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 transition-colors",
+					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Plus, { className: "w-3.5 h-3.5 text-blue-600" })
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+					type: "button",
+					onClick: () => onAddSiblingNode?.(),
+					title: "添加同级节点 (Enter)",
+					className: "p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 transition-colors",
+					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowDown, { className: "w-3.5 h-3.5 text-slate-600 dark:text-slate-300" })
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+					type: "button",
+					onClick: () => onStartEditNode(activeMicroNode.id),
+					title: "编辑文字 (Space / 双击)",
+					className: "p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 transition-colors",
+					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(PenLine, { className: "w-3.5 h-3.5 text-slate-600 dark:text-slate-300" })
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+					type: "button",
+					onClick: () => {
+						imageTargetIdRef.current = activeMicroNode.id;
+						nodeImageInputRef.current?.click();
+					},
+					title: activeMicroNode.node.image ? "替换当前节点图片" : "插入图片到当前节点",
+					"aria-label": activeMicroNode.node.image ? "替换当前节点图片" : "插入图片到当前节点",
+					className: "p-1.5 rounded-lg hover:bg-violet-50 dark:hover:bg-violet-950/40 text-violet-600 transition-colors",
+					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ImagePlus, { className: "w-3.5 h-3.5" })
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+					type: "button",
+					onClick: () => setConnectingFromId(activeMicroNode.id),
+					title: "建立跨分支关联线",
+					className: "p-1.5 rounded-lg hover:bg-purple-50 dark:hover:bg-purple-950/40 text-purple-600 transition-colors",
+					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Link2, { className: "w-3.5 h-3.5" })
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "relative",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+						type: "button",
+						onClick: () => setShowQuickColors(!showQuickColors),
+						title: "节点快捷换色",
+						className: "p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition-colors",
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Palette, { className: "w-3.5 h-3.5" })
+					}), showQuickColors && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						className: "af-quick-colors absolute left-1/2 -translate-x-1/2 bottom-full mb-1.5 p-1.5 bg-white dark:bg-slate-900 rounded-xl shadow-xl border border-slate-200 dark:border-slate-800 flex items-center gap-1.5 z-50",
+						children: [
+							"#ef4444",
+							"#f59e0b",
+							"#10b981",
+							"#3b82f6",
+							"#8b5cf6",
+							"#64748b"
+						].map((c) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							type: "button",
+							onClick: () => {
+								onQuickColorNode?.(activeMicroNode.id, c);
+								setShowQuickColors(false);
+							},
+							className: "w-4 h-4 rounded-full border border-white dark:border-slate-800 shadow-sm hover:scale-125 transition-transform",
+							"aria-label": uiText("节点颜色 ", "Node color ") + c,
+							style: { backgroundColor: c }
+						}, c))
+					})]
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "w-px h-3.5 bg-slate-200 dark:bg-slate-700" }),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+					type: "button",
+					onClick: () => onDeleteSelectedNode?.(activeMicroNode.id),
+					title: "删除节点 (Delete)",
+					className: "p-1.5 rounded-lg hover:bg-red-50 dark:hover:bg-red-950/40 text-red-500 transition-colors",
+					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Trash, { className: "w-3.5 h-3.5" })
 				})
 			]
 		});
-	};
+	}
 	//#endregion
 	//#region source/src/components/canvas/Canvas.tsx
 	var Canvas = (props) => {
@@ -28379,6 +28795,7 @@ ${renderOutline(root, "    ")}  </body>
 					style: { transform: `translate(${viewport.x}px, ${viewport.y}px) scale(${viewport.scale})` },
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CanvasRelationships, { ctx }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CanvasNodes, { ctx })]
 				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(NodeTools, { ctx }),
 				isSelectingBox && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 					className: "absolute pointer-events-none border-2 border-blue-500 bg-blue-500/15 rounded-md shadow-sm z-30",
 					style: {
@@ -30731,7 +31148,7 @@ ${renderOutline(root, "    ")}  </body>
 				}, "workbench-" + doc.id),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 					ref: containerRef,
-					className: "flex-1 h-full relative overflow-hidden",
+					className: "af-canvas flex-1 h-full relative overflow-hidden",
 					onInputCapture: (event) => {
 						const input = event.target;
 						const id = input.dataset?.mindflowNodeDraft;
@@ -30814,7 +31231,7 @@ ${renderOutline(root, "    ")}  </body>
 							onReplaceAll: handleReplaceAllNodeText
 						}, "search-" + doc.id),
 						!isSidepanelMode && !isZenMode && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-							className: `absolute bottom-4 z-20 ${dockPosition === "left" ? "right-4" : "left-4"}`,
+							className: `af-minimap absolute bottom-4 z-20 ${dockPosition === "left" ? "right-4" : "left-4"}`,
 							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Minimap, {
 								nodes: layout.nodes,
 								bounds: layout.bounds,

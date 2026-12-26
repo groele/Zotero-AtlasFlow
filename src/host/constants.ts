@@ -2,6 +2,7 @@
  * Zotero AtlasFlow - Host Constants & Validation Module
  */
 
+import { saveLocalCopy, localCopyInfo } from './localCopy.js';
 import {
   ALL_AI_SECTION_KEYS,
   extractPaperSections,
@@ -247,6 +248,7 @@ export const listWorkspaceDocs = async ({ keys, directory, Zotero, PathUtils, IO
 };
 
 export const MindFlowConstants = {
+  saveLocalCopy, localCopyInfo,
   ADDON_ID,
   CHROME_ROOT,
   PREF_PREFIX,

@@ -51,7 +51,7 @@ export const DEFAULTS: Record<string, any> = {
   rainbowBranches: true,
   curveStyle: 'bezier',
   soundEffects: true,
-  defaultThemeId: 'classic-blue',
+  defaultThemeId: 'research',
   defaultLayout: 'mindmap',
   defaultTaskPriority: 2,
   autoExpandOnAddChild: true,
@@ -91,7 +91,7 @@ export const LEGACY: Record<string, string> = {
 };
 
 export const NATIVE_DEFAULTS: Record<string, any> = {
-  projectAutoArchive: true,
+  projectAutoArchive: false,
   projectResume: true,
   autoArchiveToItem: true,
   autoOpenAfterExport: true,
@@ -100,6 +100,7 @@ export const NATIVE_DEFAULTS: Record<string, any> = {
 };
 
 export const THEMES: Array<[string, string]> = [
+  ['research', T('研究专题 · 纸白', 'Research · Paper')],
   ['classic-blue', T('经典商务蓝', 'Classic Blue')],
   ['dark-nebula', T('极夜星云', 'Dark Nebula')],
   ['macaron', T('马卡龙缤纷', 'Macaron')],

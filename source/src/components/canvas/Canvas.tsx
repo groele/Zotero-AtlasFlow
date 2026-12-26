@@ -3,7 +3,7 @@ import { Link2, Trash2 } from 'lucide-react';
 import type { CanvasProps } from './CanvasTypes';
 import { useCanvasInteractions } from './CanvasInteractions';
 import { CanvasRelationships } from './CanvasRelationships';
-import { CanvasNodes } from './CanvasNodes';
+import { CanvasNodes, NodeTools } from './CanvasNodes';
 
 export const Canvas: React.FC<CanvasProps> = (props) => {
   const ctx = useCanvasInteractions(props);
@@ -91,6 +91,7 @@ export const Canvas: React.FC<CanvasProps> = (props) => {
         <CanvasNodes ctx={ctx} />
       </div>
 
+      <NodeTools ctx={ctx} />
       {/* Marquee Selection Box Overlay */}
       {isSelectingBox && (
         <div

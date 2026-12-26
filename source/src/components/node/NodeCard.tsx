@@ -151,12 +151,19 @@ const NodeCardComponent: React.FC<NodeCardProps> = ({
     nodeStyle.backgroundColor = layoutNode.bgColor;
     nodeStyle.color = layoutNode.textColor;
   } else if (shape === 'underline') {
+    nodeStyle.borderWidth = 0;
+    nodeStyle.borderBottomWidth = layoutNode.researchStyle ? 1 : 2;
     nodeStyle.borderBottomColor = color;
     nodeStyle.color = layoutNode.textColor;
   } else {
     nodeStyle.backgroundColor = layoutNode.bgColor;
     nodeStyle.borderColor = isSelected ? '#3b82f6' : (isLevel1 ? color : '#e2e8f0');
     nodeStyle.color = layoutNode.textColor;
+  }
+  if (layoutNode.researchStyle) {
+    if (isLevel1) nodeStyle.fontWeight = 600;
+    if (shape === 'underline') nodeStyle.fontWeight = 400;
+    if (isLevel1 && !isSelected) nodeStyle.borderColor = 'color-mix(in srgb, ' + color + ' 62%, transparent)';
   }
   if (reading) {
     nodeStyle.backgroundColor = layoutNode.bgColor;
@@ -277,8 +284,8 @@ const NodeCardComponent: React.FC<NodeCardProps> = ({
           aria-label={isCollapsed ? `展开 ${node.children.length} 个子主题` : `收起 ${node.children.length} 个子主题`}
           title={isCollapsed ? `展开 ${node.children.length} 个子主题` : `收起 ${node.children.length} 个子主题`}
           className={`
-            absolute -right-3.5 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full flex items-center justify-center
-            border shadow-md transition-all duration-150 z-30 touch-manipulation
+            absolute ${layoutNode.side === 'left' ? '-left-3' : '-right-3'} top-1/2 -translate-y-1/2 w-6 h-6 rounded-full flex items-center justify-center
+            border shadow-sm transition-all duration-150 z-30 touch-manipulation
             focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2
             hover:scale-110 active:scale-95
             ${isCollapsed

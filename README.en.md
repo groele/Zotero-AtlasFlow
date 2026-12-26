@@ -2,9 +2,15 @@
 
 # Zotero AtlasFlow
 
-**v0.0.1** · Local build · [简体中文](README.md) · [Repository](https://github.com/groele/Zotero-AtlasFlow)
+**v0.0.2** · Local build · [简体中文](README.md) · [Repository](https://github.com/groele/Zotero-AtlasFlow)
 
 Organize papers, PDF annotations and ideas by research topic. Each excerpt retains its source link and an independent copy for later comparison.
+
+## Saving maps
+
+Maps created from one paper use a local working copy and a child attachment on that paper. Multiple papers create a local topic with references to each source. Archive the topic explicitly from the save menu or the overview. New installations leave automatic topic archiving off. Existing preferences are retained.
+
+Without a selected paper, maps stay local. To keep an additional copy, select a directory under **Settings → Zotero AtlasFlow**. On the next save, local maps and topics write to its `AtlasFlow` subfolder using stable IDs. A conflicting file is preserved and reported.
 
 ## Working with research topics
 
@@ -15,7 +21,7 @@ Organize papers, PDF annotations and ideas by research topic. Each excerpt retai
 
 ## Installation and migration
 
-Save your work and back up your maps. Choose **Tools → Plugins → gear menu → Install Plugin From File** and select `zotero-atlasflow-0.0.1.xpi`. Restart Zotero and check your maps, preferences and annotation links.
+Save your work and back up your maps. Choose **Tools → Plugins → gear menu → Install Plugin From File** and select `zotero-atlasflow-0.0.2.xpi`. Restart Zotero and check your maps, preferences and annotation links.
 
 AtlasFlow shares its add-on ID with [Zotero MindFlow](https://github.com/groele/Zotero-MindFlow). Install it over MindFlow once. Both versions use the same local data, preferences and `.mindflow` attachments, so only one can be installed at a time. Existing collections and archive items retain their names.
 
@@ -23,14 +29,14 @@ This build has not been published. Zotero can check for later releases once the 
 
 ## Development
 
-The manifest declares Zotero 10.0 through 12.*. See the [migration notes](docs/releases/v0.0.1.md) for validation scope and [release policy](docs/release-tag-policy.md) for packaging.
+The manifest declares Zotero 10.0 through 12.*. See the [migration notes](docs/releases/v0.0.2.md) for validation scope and [release policy](docs/release-tag-policy.md) for packaging.
 
 ```powershell
 npm ci
 npm --prefix source ci
 npm test
-python scripts/package-xpi.py --candidate --output tests/zotero-atlasflow-0.0.1.xpi --report tests/package.json
-python scripts/package-xpi.py --candidate --verify-only --output tests/zotero-atlasflow-0.0.1.xpi
+python scripts/package-xpi.py --candidate --output tests/zotero-atlasflow-0.0.2.xpi --report tests/package.json
+python scripts/package-xpi.py --candidate --verify-only --output tests/zotero-atlasflow-0.0.2.xpi
 ```
 
 AtlasFlow is independently maintained. See [LICENSE](LICENSE) and [THIRD_PARTY.md](THIRD_PARTY.md).

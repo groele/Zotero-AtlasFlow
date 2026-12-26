@@ -49,7 +49,7 @@ export const useAppFoundation = (ctx: AppContext): void => {
   const inboxInsertionsRef = useRef(new Map<string, { documentId: string; nodeId: string }>());
 
   // Workbench & Sidebar Layout (Ergonomic left-right docking)
-  const [documentsVisible, showDocuments] = useState(false);
+  const [documentsVisible, showDocuments] = useState(() => window.innerWidth >= 980);
   const [inspectorVisible, showInspector] = useState(false);
   const [compact, setCompact] = useState(() => window.innerWidth <= 960);
   const [frontPanel, setFrontPanel] = useState<'documents' | 'inspector'>('documents');

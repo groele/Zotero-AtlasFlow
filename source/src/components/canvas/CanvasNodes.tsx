@@ -13,9 +13,7 @@ export const CanvasNodes = ({ ctx }: { ctx: CanvasCtx }) => {
     connectingFromId, onCreateRelationship, setConnectingFromId, onContextMenuNode,
     onStartEditNode, onCommitEditNode, onCancelEditNode, onToggleCollapse,
     onCycleTaskStatus, onOpenInternalLink, handleNodeDragStart, setDraggedNodeId,
-    handleNodeDragOver, handleNodeDrop, activeMicroNode, onAddChildNode,
-    onAddSiblingNode, showQuickColors, setShowQuickColors, onQuickColorNode,
-    onDeleteSelectedNode, imageTargetIdRef, nodeImageInputRef,
+    handleNodeDragOver, handleNodeDrop,
   } = ctx;
   const connectingFromRef = useRef(connectingFromId);
   connectingFromRef.current = connectingFromId;
@@ -100,14 +98,25 @@ export const CanvasNodes = ({ ctx }: { ctx: CanvasCtx }) => {
         />
       ))}
 
-      {/* Floating Micro-Toolbar above Selected Node */}
-      {activeMicroNode && (
+    </div>
+  );
+};
+
+// Keep the controls at a constant, legible size regardless of map scale.
+export function NodeTools({ctx}:{ctx: CanvasCtx}) {
+  const {activeMicroNode, onAddChildNode, onAddSiblingNode, onStartEditNode,
+    showQuickColors, setShowQuickColors, onQuickColorNode, setConnectingFromId,
+    onDeleteSelectedNode, imageTargetIdRef, nodeImageInputRef, viewport, containerSize} = ctx;
+  if (!activeMicroNode) return null;
+  const bottom = viewport.y + (activeMicroNode.y + activeMicroNode.height) * viewport.scale;
+  const dockTop = bottom > containerSize.height - 86;
+  return (
         <div
-          className="absolute -translate-x-1/2 -translate-y-full mb-2.5 flex items-center gap-0.5 p-1 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md rounded-2xl shadow-xl border border-slate-200 dark:border-slate-700/80 z-40 pointer-events-auto transition-all animate-in fade-in zoom-in-95 duration-150"
-          style={{
-            left: `${activeMicroNode.x + activeMicroNode.width / 2}px`,
-            top: `${activeMicroNode.y - 6}px`,
-          }}
+          className="af-node-tools"
+          data-dock={dockTop ? 'top' : 'bottom'}
+          role="group"
+          aria-label={uiText('节点操作', 'Node actions')}
+          onMouseDown={(e) => e.stopPropagation()}
           onClick={(e) => e.stopPropagation()}
         >
           <button
@@ -164,7 +173,7 @@ export const CanvasNodes = ({ ctx }: { ctx: CanvasCtx }) => {
               <Palette className="w-3.5 h-3.5" />
             </button>
             {showQuickColors && (
-              <div className="absolute left-1/2 -translate-x-1/2 bottom-full mb-1.5 p-1.5 bg-white dark:bg-slate-900 rounded-xl shadow-xl border border-slate-200 dark:border-slate-800 flex items-center gap-1.5 z-50">
+              <div className="af-quick-colors absolute left-1/2 -translate-x-1/2 bottom-full mb-1.5 p-1.5 bg-white dark:bg-slate-900 rounded-xl shadow-xl border border-slate-200 dark:border-slate-800 flex items-center gap-1.5 z-50">
                 {['#ef4444', '#f59e0b', '#10b981', '#3b82f6', '#8b5cf6', '#64748b'].map((c) => (
                   <button
                     key={c}
@@ -174,6 +183,7 @@ export const CanvasNodes = ({ ctx }: { ctx: CanvasCtx }) => {
                       setShowQuickColors(false);
                     }}
                     className="w-4 h-4 rounded-full border border-white dark:border-slate-800 shadow-sm hover:scale-125 transition-transform"
+                    aria-label={uiText("节点颜色 ", "Node color ") + c}
                     style={{ backgroundColor: c }}
                   />
                 ))}
@@ -190,7 +200,5 @@ export const CanvasNodes = ({ ctx }: { ctx: CanvasCtx }) => {
             <Trash2 className="w-3.5 h-3.5" />
           </button>
         </div>
-      )}
-    </div>
   );
-};
+}

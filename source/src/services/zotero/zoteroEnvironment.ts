@@ -44,7 +44,7 @@ export function getHostWindow(): Window | null {
 }
 
 export async function zoteroWorkspaceStorage(
-  action: 'get' | 'setMany' | 'remove' | 'getAll' | 'keys' | 'listDocs' | 'commitDocument' | 'deleteDocument' | 'mutateSnapshots' | 'mutateInbox',
+  action: 'get' | 'setMany' | 'remove' | 'getAll' | 'keys' | 'listDocs' | 'localCopyInfo' | 'commitDocument' | 'deleteDocument' | 'mutateSnapshots' | 'mutateInbox',
   payload: { queueProject?: boolean; key?: string; items?: Record<string, string>; doc?: MindMapDocument; id?: string; expectedRevision?: number; force?: boolean; restoreDeleted?: boolean; preserveUpdatedAt?: boolean;
     docId?: string; snapshots?: unknown[]; removeSnapshotId?: string; limit?: number;
     additions?: InboxItem[]; removeId?: string; processedId?: string; isProcessed?: boolean; clearProcessed?: boolean } = {},

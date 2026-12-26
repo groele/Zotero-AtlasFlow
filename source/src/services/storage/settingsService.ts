@@ -48,7 +48,7 @@ function legacyZoteroSettings(): Partial<AppSettings> {
   }
   const theme = zotero.Prefs.get('extensions.mindflow.theme', true);
   if (typeof theme === 'string' && [
-    'classic-blue', 'dark-nebula', 'macaron', 'forest-green', 'minimal-ink',
+    'research', 'classic-blue', 'dark-nebula', 'macaron', 'forest-green', 'minimal-ink',
     'warm-amber', 'cyberpunk-neon', 'nordic-frost', 'academic-paper', 'lavender-dream',
   ].includes(theme)) migrated.defaultThemeId = theme;
   return migrated;
@@ -125,7 +125,7 @@ export function sanitizeSettings(settings: Partial<AppSettings>): AppSettings {
 
   // Theme ID validation
   const validThemes = [
-    'classic-blue', 'dark-nebula', 'macaron', 'forest-green', 'minimal-ink',
+    'research', 'classic-blue', 'dark-nebula', 'macaron', 'forest-green', 'minimal-ink',
     'warm-amber', 'cyberpunk-neon', 'nordic-frost', 'academic-paper', 'lavender-dream',
   ];
   if (!validThemes.includes(merged.defaultThemeId)) {

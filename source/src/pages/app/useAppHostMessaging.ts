@@ -7,7 +7,7 @@ export const useAppHostMessaging = (ctx: AppContext): void => {
   const { doc, selectedId, zoteroHostConnectedRef, workspaceBootRef, hostActionQueueRef,
          executeHostActionRef, initialZoteroActionRef, appMountedRef, analyzeRequestRef, createBlankDocRef,
          aiAbortRef, aiRequestTokenRef, importFileInputRef, pendingFileImportRef, settings,
-         setSaveStatus, latestDocRef, pendingSaveTokenRef, containerRef, setContainerSize,
+         setSaveStatus, latestDocRef, pendingSaveTokenRef,
          centerCanvas, flushCurrentDocument, reloadWorkspace, openIncomingZoteroDocument, createMindMapFromZoteroItems,
          importZoteroCollection } = ctx;
   // The file input mounts with the document. A cold import request must wait
@@ -230,21 +230,10 @@ export const useAppHostMessaging = (ctx: AppContext): void => {
     window.addEventListener('beforeunload', handleBeforeUnload);
     window.addEventListener('pagehide', handleBeforeUnload);
 
-    const handleResize = () => {
-      if (containerRef.current) {
-        setContainerSize({
-          width: containerRef.current.clientWidth,
-          height: containerRef.current.clientHeight,
-        });
-      }
-    };
-    window.addEventListener('resize', handleResize);
-
     return () => {
       disposed = true;
       window.removeEventListener('beforeunload', handleBeforeUnload);
       window.removeEventListener('pagehide', handleBeforeUnload);
-      window.removeEventListener('resize', handleResize);
       window.removeEventListener('message', handleImportMessage);
       window.removeEventListener('mindflow-import-items', handleImportMessage);
     };

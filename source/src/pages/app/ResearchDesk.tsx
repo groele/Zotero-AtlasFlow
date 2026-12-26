@@ -10,7 +10,7 @@ import { BookOpen, ChevronRight, FileText, FolderOpen, Library, Maximize2, Netwo
 import { StorageService as store, type DocumentSummary } from '../../services/storage/storageService';
 import { safeStorage } from '../../services/storage/safeStorage';
 import { createResearchDocument, isProject, linkMaps, members, outline } from '../../services/projects/project';
-import { archivedRevision, archiveStatus, drain, resumeArchive, watchArchive } from '../../services/projects/archive';
+import { archiveNow, archivedRevision, archiveStatus, drain, resumeArchive, watchArchive } from '../../services/projects/archive';
 import { convertZoteroItemToNode, getZoteroInstance, getZoteroSelectionSnapshot, openZoteroUri } from '../../services/zotero/zoteroBridge';
 import type { MindMapDocument, MindMapNode } from '../../core/model/types';
 import { generateId } from '../../core/model/treeOps';
@@ -20,6 +20,9 @@ import './research.css';
 import './catalog.css';
 import './editor.css';
 import './workspace.css';
+import './canvas-workspace.css';
+import { SaveLocation } from './SaveLocation';
+import { Archive } from 'lucide-react';
 
 type View = 'overview'|'papers'|'map'|'writing';
 const tabs = [['overview',msg('overview'),Library],['papers',msg('papers'),BookOpen],['map',msg('map'),Workflow],['writing',msg('writing'),FileText]] as const;
@@ -159,7 +162,8 @@ export function ResearchDesk({ctx}:{ctx:AppContext}) {
     if(ctx.currentDocIdRef.current!==id)throw new Error(msg('invalid'));
     setView('map');ctx.setIsWelcomeOpen(false);
     ctx.setSaveStatus({state:'saved',message:msg('local')});
-    if(window.innerWidth>=1080){ctx.setIsWorkbenchOpen(true);ctx.setIsPropertySidebarOpen(true);}
+    if(window.innerWidth>=1080)ctx.setIsWorkbenchOpen(true);
+    if(!nodeId)ctx.setIsPropertySidebarOpen(false);
     if(nodeId)ctx.setIsPropertySidebarOpen(true);
     if(!nodeId) window.requestAnimationFrame(()=>{if(ctx.currentDocIdRef.current===id)ctx.centerCanvas();});
   }
@@ -203,7 +207,7 @@ export function ResearchDesk({ctx}:{ctx:AppContext}) {
   if(ctx.isZenMode)return null;
   return <>
     <nav className="mf-strip" aria-label={msg('desk')}>
-      <button className="mf-brand" disabled={busy} onClick={()=>void run(()=>show('overview'))}><MindFlowMark className="mf-mark"/><b>{topic?.title||msg('topics')}</b><ChevronRight size={14}/></button>
+      <button className="mf-brand" disabled={busy} onClick={()=>void run(()=>show('overview'))}><MindFlowMark className="mf-mark"/><b>{topic && topic.id!==current.id && view==='map' && membership.has(current.id) ? topic.title : msg('topics')}</b><ChevronRight size={14}/></button>
       {tabs.map(([key,label,Icon])=><button key={key} aria-pressed={!ctx.isGraphOpen&&view===key}
         onClick={()=>void run(()=>show(key))}><Icon size={15}/>{label}</button>)}
       <button aria-pressed={ctx.isGraphOpen} onClick={()=>void run(async()=>{setView('map');ctx.setIsGraphOpen(!ctx.isGraphOpen);})}><Network size={16}/>{msg('graph')}</button>
@@ -211,6 +215,7 @@ export function ResearchDesk({ctx}:{ctx:AppContext}) {
       {current.revision && archivedRevision(current.id)===current.revision && ctx.cleanDocRef.current===current && status.count===0&&<small role="status">{msg('archived')}</small>}
       {status.count>0 && <button className="mf-retry" title={status.failure} onClick={()=>void drain(true)}>
         {status.failure?msg('retry'):status.paused?msg('pending'):msg('saving')} · {status.count}</button>}
+      {!panel&&!ctx.isGraphOpen&&<SaveLocation ctx={ctx}/>}
       <button title={msg('zen')} aria-label={msg('zen')} onClick={()=>{setView('map');ctx.setIsGraphOpen(false);void ctx.toggleZen();}}><Maximize2 size={16}/></button>
     </nav>
     {error && <div className="mf-alert" role="alert">{error}<button onClick={()=>setError('')}><X size={15}/></button></div>}
@@ -238,8 +243,12 @@ export function ResearchDesk({ctx}:{ctx:AppContext}) {
             <button className="mf-primary" onClick={()=>{setName('');setCreating('map');}}><Plus size={15}/>{msg('new-map')}</button>
             <button onClick={()=>void run(()=>open(topic.id))}><Workflow size={15}/>{msg('links')}</button>
             <button onClick={()=>{setReview(false);setView('papers');}}><LibraryBig size={15}/>{msg('resources')} · {data.sources}</button>
+            <button className="af-archive" disabled={busy} title={msg('archive-note')} onClick={()=>void run(async()=>{
+              setReport('');await archiveNow(topic);setReport(msg('archived'));await refresh();
+            })}><Archive size={15}/>{msg('archive-now')}</button>
             {position&&<button className="mf-resume" onClick={()=>void run(position)}>{msg('continue')}<ArrowRight size={15}/></button>}
           </div>}
+          {report&&<div className="af-report" role="status">{report}</div>}
           {topic&&mode==='members'&&<div className="mf-summary">
             <span><Workflow size={15}/><b>{ids.length}</b> {msg('count')}</span><span><Quote size={15}/><b>{data.total}</b> {msg('excerpts')}</span>
             <button data-changed={data.changed>0} onClick={()=>{setReview(true);setView('papers');}}><RefreshCw size={14}/><b>{data.changed}</b> {msg('changes')}</button>

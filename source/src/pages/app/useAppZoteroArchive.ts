@@ -1,5 +1,5 @@
 import { managed } from '../../services/projects/project';
-import { queueArchive, drain } from '../../services/projects/archive';
+import { archiveNow } from '../../services/projects/archive';
 import { useEffect, useRef, useCallback } from 'react';
 import { convertZoteroItemToNode, extractZoteroItemData, getSelectedZoteroItems, getZoteroInstance, saveMindMapToZoteroAttachment, saveMindMapToZoteroNote } from '../../services/zotero/zoteroBridge';
 import { addChildNode, generateId, updateNode } from '../../core/model/treeOps';
@@ -75,11 +75,19 @@ export const useAppZoteroArchive = (ctx: AppContext): void => {
       await handleArchiveAiDraft();
       return;
     }
-    if (managed(current)) { queueArchive(current); await drain(true,current.id); return; }
+    if (managed(current)) {
+      try {
+        await archiveNow(current);
+        if (currentDocIdRef.current === current.id) setSaveStatus({state:'saved',message:'已归档到 Zotero 统一条目'});
+      } catch (e) {
+        if (currentDocIdRef.current === current.id) setSaveStatus({state:'warning',message:String(e)});
+      }
+      return;
+    }
     const archiveDoc = current;
     const parentKey = current.metadata?.zoteroItemKey;
     await zoteroSyncQueueRef.current;
-    const res = await saveMindMapToZoteroAttachment(archiveDoc, parentKey, { silent: false });
+    const res = await saveMindMapToZoteroAttachment(archiveDoc, parentKey, { silent: false, archiveToUnlinkedContainer: !parentKey });
     if (currentDocIdRef.current !== current.id) return;
     if (res?.success) {
       if (res.parentItemUri &&

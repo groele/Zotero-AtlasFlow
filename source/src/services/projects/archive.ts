@@ -16,7 +16,7 @@ export function watchArchive(fn:()=>void) {
   listeners.add(fn);
   return () => { listeners.delete(fn); };
 }
-export const autoArchiveEnabled = () => getZoteroPref('projectAutoArchive',true);
+export const autoArchiveEnabled = () => getZoteroPref('projectAutoArchive',false);
 export function archiveStatus() {
   return {paused:!autoArchiveEnabled(),count:pending.size, failure:failures.values().next().value, busy:!!running};
 }
@@ -53,14 +53,14 @@ async function send(doc:MindMapDocument) {
     revision:doc.revision!, updatedAt:doc.updatedAt };
   await zoteroWorkspaceStorage('setMany',{items:{[key]:JSON.stringify(value)}});
 }
-export async function drain(retry=false, only?:string):Promise<void> {
-  if (running) { await running; if (retry) return drain(true,only); return; }
+export async function drain(retry=false, selection?:ReadonlyMap<string,MindMapDocument>):Promise<void> {
+  if (running) { await running; if (retry) return drain(true,selection); return; }
   running = (async()=>{
-    const relevant=(id:string)=>!only || id===only || (pending.get(only) && members(pending.get(only)!).includes(id));
+    const relevant=(id:string)=>!selection || selection.has(id);
     if (retry) {
       for(const id of failures.keys()) if(relevant(id))failures.delete(id);
       for(const [id,previous] of pending) {
-        if(!relevant(id))continue;
+        if(!relevant(id) || selection)continue;
         try {
           const latest=await local(id);
           if (latest && managed(latest) && pending.get(id)===previous) pending.set(id,latest);
@@ -68,7 +68,7 @@ export async function drain(retry=false, only?:string):Promise<void> {
       }
     }
     while (retry || autoArchiveEnabled()) {
-      const next = [...pending.values()].filter(d=>relevant(d.id)&&!failures.has(d.id))
+      const next = [...pending.values()].filter(d=>relevant(d.id)&&!failures.has(d.id)&&(!selection||selection.get(d.id)===d))
         .sort((a,b)=>Number(isProject(a.id))-Number(isProject(b.id)))[0];
       if (!next) break;
       try {
@@ -84,6 +84,28 @@ export async function drain(retry=false, only?:string):Promise<void> {
   })();
   try { await running; } finally { running=undefined; notify(); }
 }
+// A manual request is scoped to the displayed topic and its managed maps.
+// A linked paper or a legacy map keeps its existing attachment ownership.
+export async function archiveNow(doc:MindMapDocument) {
+  if (!managed(doc) || !isZoteroWorkspace()) throw new Error('无法归档当前导图');
+  const current = await local(doc.id);
+  if (!current || current.revision !== doc.revision || current.updatedAt !== doc.updatedAt)
+    throw new Error('当前专题有更新，请重新打开后再归档');
+  const selected = [current];
+  if (isProject(doc.id)) {
+    for (const id of members(current)) {
+      const child = await local(id);
+      if (child && child.id === id && managed(child) && !isProject(id)) selected.push(child);
+    }
+  }
+  selected.forEach(queueArchive);
+  await drain(true,new Map(selected.map(item=>[item.id,item])));
+  for (const item of selected) {
+    if (failures.has(item.id)) throw new Error(failures.get(item.id));
+    if (confirmed.get(item.id) !== item.revision) throw new Error('本地版本有变化，请核对后重试');
+  }
+}
+
 export async function resumeArchive() {
   if (!isZoteroWorkspace()) return;
   const keys:string[] = await zoteroWorkspaceStorage('keys');

@@ -177,12 +177,12 @@
     await show('archive');
     check(Array.from(root.querySelectorAll('.mindflow-check-label,.mindflow-form-label')).every(n=>n.textContent.trim()),'Every setting has a visible label');
     const auto=get('projectAutoArchive');
-    check(auto.checked,'Auto archive enabled by default');
+    check(!auto.checked,'Topics are local by default');
     auto.click();await delay(150);
-    check(Zotero.Prefs.get('extensions.mindflow.projectAutoArchive',true)===false,'Archive switch saved');
-    Zotero.Prefs.set('extensions.mindflow.projectAutoArchive',true,true);
+    check(Zotero.Prefs.get('extensions.mindflow.projectAutoArchive',true)===true,'Archive switch saved');
+    Zotero.Prefs.set('extensions.mindflow.projectAutoArchive',false,true);
     await delay(200);
-    check(auto.checked&&shortcut('projectAutoArchive').checked,'External archive change reflected');
+    check(!auto.checked&&!shortcut('projectAutoArchive').checked,'External archive change reflected');
     await show('snapshots');
     const interval=get('autoSnapshotIntervalMinutes');
     get('autoSnapshotEnabled').click();await delay(100);
@@ -222,7 +222,7 @@
       doc.getElementById('mindflow-btn-reset-defaults').click();
     } finally {w.confirm=confirm;}
     await delay(300);
-    check(get('webdav-serverUrl').disabled&&!get('autoSnapshotIntervalMinutes').disabled&&get('projectAutoArchive').checked,'Reset restores dependencies');
+    check(get('webdav-serverUrl').disabled&&!get('autoSnapshotIntervalMinutes').disabled&&!get('projectAutoArchive').checked,'Reset restores dependencies');
     check(get('projectResume').checked,'Resume reset');
     check(get('status').getAttribute('data-l10n-id')==='mindflow-pref-status-reset','Reset confirmed');
     check(active()===5&&shortcut('projectResume').checked&&!shortcut('webdav-enabled').checked,'Reset preserves current tab and refreshes shortcuts');

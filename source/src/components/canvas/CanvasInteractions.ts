@@ -276,6 +276,7 @@ export const useCanvasInteractions = ({
     // props (defaults applied)
     nodes,
     visibleNodes,
+    containerSize,
     connections,
     visibleConnections,
     relationships,

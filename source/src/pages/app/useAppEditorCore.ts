@@ -64,18 +64,14 @@ export const useAppEditorCore = (ctx: AppContext): void => {
       setSelectedId(id);
       setSelectedIds([]);
     }
-    if (id && !isZenMode) {
-      setIsPropertySidebarOpen(true);
-    }
+    // Selection leaves the canvas stable. The inspector stays open only on request.
   }, [selectedId, selectedIds, isZenMode]);
 
   const handleSelectMultipleNodes = useCallback((ids: string[]) => {
     setSelectedIds(ids);
     if (ids.length > 0) {
       setSelectedId(ids[ids.length - 1]);
-      if (!isZenMode) {
-        setIsPropertySidebarOpen(true);
-      }
+
     } else {
       setSelectedId(null);
     }

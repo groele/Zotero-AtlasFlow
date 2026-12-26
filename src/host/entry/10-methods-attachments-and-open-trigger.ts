@@ -172,7 +172,7 @@
               if (item && typeof item.isAttachment === 'function' && item.isAttachment() && item.parentItemID) {
                 parentItem = Zotero.Items.get(item.parentItemID) || item;
               }
-              if (parentItem?.isRegularItem?.()) {
+              if (!parentItem?.isRegularItem?.() || parentItem.deleted) { this.openMindFlow({ mode: 'create_blank', forceNew: true }, win); return; } else {
                 const existingMaps = this.getMindflowAttachments(parentItem);
                 if (existingMaps.length > 1) {
                   showMindFlowNotice('找到多份 AtlasFlow 导图', '请在该文献的右键菜单中选择要打开的导图。');

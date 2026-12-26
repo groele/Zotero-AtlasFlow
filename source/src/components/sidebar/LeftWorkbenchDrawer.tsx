@@ -1,3 +1,4 @@
+import { msg } from '../../services/projects/messages';
 import { FolderOpen, ListTree, Tag, Inbox, ShieldCheck, X } from 'lucide-react';
 import type { LeftWorkbenchGroupProps } from './LeftWorkbenchTypes';
 import { LeftWorkbenchDocs } from './LeftWorkbenchDocs';
@@ -17,7 +18,7 @@ export const LeftWorkbenchDrawer = ({ ctx }: LeftWorkbenchGroupProps) => {
           {/* Header */}
           <div className="h-12 shrink-0 px-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
             <span className="text-xs font-bold text-slate-800 dark:text-slate-100 flex items-center gap-1.5 ">
-              {activeTab === 'docs' && <><FolderOpen className="w-4 h-4 text-slate-500" /> 我的导图文档</>}
+              {activeTab === 'docs' && <><FolderOpen className="w-4 h-4 text-slate-500" /> {msg('maps')}</>}
               {activeTab === 'outline' && <><ListTree className="w-4 h-4 text-slate-500" /> 结构化大纲</>}
               {activeTab === 'tags' && <><Tag className="w-4 h-4 text-slate-500" /> 标签聚焦</>}
               {activeTab === 'inbox' && <><Inbox className="w-4 h-4 text-slate-500" /> 灵感与收集箱</>}

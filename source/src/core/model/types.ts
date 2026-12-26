@@ -107,6 +107,7 @@ export interface LayoutNode {
   textLines?: string[];
   /** Theme-specific styling, independent of multiline text measurement. */
   readingStyle?: boolean;
+  researchStyle?: boolean;
   id: string;
   node: MindMapNode;
   x: number;

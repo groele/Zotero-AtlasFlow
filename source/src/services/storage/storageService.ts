@@ -2,7 +2,7 @@ import { MindMapDocument } from '../../core/model/types';
 import { createDefaultDocument } from '../../core/model/sampleData';
 import { isZoteroWorkspace, zoteroWorkspaceStorage } from '../zotero/zoteroBridge';
 
-import { queueArchive } from '../projects/archive';
+import { autoArchiveEnabled, queueArchive } from '../projects/archive';
 import { managed } from '../projects/project';
 const STORAGE_KEYS = {
   DOC_PREFIX: 'mindflow_doc_',
@@ -186,10 +186,10 @@ export class StorageService {
     if (isZoteroWorkspace()) {
       try {
         const saved = await zoteroWorkspaceStorage('commitDocument', {
-          doc, expectedRevision, queueProject: !!managed(doc) && !preserveUpdatedAt && !force, force: force === true, restoreDeleted: force === 'restore-deleted', preserveUpdatedAt,
+          doc, expectedRevision, queueProject: autoArchiveEnabled() && !!managed(doc) && !preserveUpdatedAt && !force, force: force === true, restoreDeleted: force === 'restore-deleted', preserveUpdatedAt,
         }) as MindMapDocument;
         this.knownRevisions.set(doc.id, revisionOf(saved));
-        if (!preserveUpdatedAt && !force) queueArchive(saved);
+        if (!preserveUpdatedAt && !force && autoArchiveEnabled()) queueArchive(saved);
         return saved;
       } catch (error) {
         const message = storageErrorMessage(error);

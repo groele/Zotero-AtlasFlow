@@ -132,6 +132,8 @@
       const frame = frameFor(tabA), document = frame.contentDocument, view = frame.contentWindow;
       const label = await waitFor(() => document.querySelector('span[title="Native Map A"]'), 'node selection label');
       label.click();
+      check(!document.querySelector('.mindflow-inspector'),'selection opened inspector without a request');
+      document.querySelector('.af-details').click();
       const inspector = await waitFor(() => document.querySelector('.mindflow-inspector'), 'node inspector');
       const section = inspector.querySelector('details'), summary = section.querySelector('summary');
       check(!section.open, 'unused image tools should be collapsed');
@@ -458,8 +460,8 @@
     await run('rapid workspace B→A selection cannot finish on stale B', async () => {
       tabs.select(tabA);
       const frame=frameFor(tabA),document=frame.contentDocument;
-      document.querySelector('button[title="文档库 (Documents)"]').click();
-      const row = title => [...document.querySelectorAll('span')].find(n=>n.textContent===title)?.closest('div.group');
+      if (!document.querySelector('.af-library')) document.querySelector('button[title="文档库 (Documents)"]').click();
+      const row = title => [...document.querySelectorAll('.af-entry .af-main')].find(n=>n.title===title);
       await waitFor(()=>row('Native Map B') && row('Native A Immediate Close'),'document rows');
       const original=host.workspaceStorage;
       const bId=tabs._tabs.find(t=>t.id===tabB).data.docId;
@@ -644,7 +646,7 @@
       Object.getOwnPropertyDescriptor(frame.contentWindow.HTMLInputElement.prototype, 'value').set.call(input, 'Audit Pending Switch');
       input.dispatchEvent(new frame.contentWindow.Event('input', { bubbles: true })); await Zotero.Promise.delay(50);
       auditButton('文档库 (Documents)');
-      const row = await waitFor(() => [...document.querySelectorAll('span')].find(n => n.textContent === other.title)?.closest('div.group'), 'switch target row');
+      const row = await waitFor(() => [...document.querySelectorAll('.af-entry .af-main')].find(n => n.title === other.title), 'switch target row');
       row.click(); await waitFor(() => titleFor(auditTab) === other.title, 'switch completed');
       const saved = JSON.parse(await host.workspaceStorage('get', { key: 'mindflow_doc_logic_audit' }));
       check(saved.root.text === 'Audit Pending Switch', 'switch lost uncommitted node draft');

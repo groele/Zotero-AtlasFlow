@@ -71,7 +71,7 @@ export const AppWorkspace = ({ ctx }: { ctx: AppContext }) => {
         )}
 
         {/* Central Infinite Canvas */}
-        <div ref={containerRef} className="flex-1 h-full relative overflow-hidden" onInputCapture={(event) => {
+        <div ref={containerRef} className="af-canvas flex-1 h-full relative overflow-hidden" onInputCapture={(event) => {
           const input = event.target as HTMLInputElement;
           const id = input.dataset?.mindflowNodeDraft;
           if (id && currentDocIdRef.current) {
@@ -145,7 +145,7 @@ export const AppWorkspace = ({ ctx }: { ctx: AppContext }) => {
 
           {/* Minimap Widget (Hidden in Zen or Sidepanel mode) */}
           {!isSidepanelMode && !isZenMode && (
-            <div className={`absolute bottom-4 z-20 ${dockPosition === 'left' ? 'right-4' : 'left-4'}`}>
+            <div className={`af-minimap absolute bottom-4 z-20 ${dockPosition === 'left' ? 'right-4' : 'left-4'}`}>
               <Minimap
                 nodes={layout.nodes}
                 bounds={layout.bounds}

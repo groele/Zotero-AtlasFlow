@@ -42,7 +42,7 @@ export const FIELDS: Record<string, PreferenceField[]> = {
     },
   ],
   archive: [
-    { path:'projectAutoArchive', type:'check', native:true, desc:T('先本地保存，再归档到 Zotero','Save locally before archiving to Zotero') },
+    { path:'projectAutoArchive', type:'check', native:true, desc:T('默认手动归档。开启后自动同步专题和新建的专题导图。','Off by default. Enable to archive topics and new project maps automatically.') },
     {
       path: 'autoArchiveToItem',
       title: T('归档导图附件时自动更新大纲子笔记', 'Auto-update outline child note on map archive'),
@@ -218,8 +218,8 @@ export const FIELDS: Record<string, PreferenceField[]> = {
   backup: [
     {
       path: 'customSavePath',
-      title: T('额外镜像备份目录', 'Extra Mirror Backup Folder'),
-      desc: T('除文献附件库外，每次保存可额外备份一份 .mindflow 副本至指定本地文件夹（留空则不开启）', 'Save an additional .mindflow copy to a local directory alongside item attachments'),
+      title: T('本地导图副本目录', 'Local map copies'),
+      desc: T('选择文件夹后，专题和独立导图将额外保存到 AtlasFlow 子目录。留空使用内置工作区。', 'Keep copies of local maps and topics in an AtlasFlow subfolder. Leave blank to use the built-in workspace.'),
       type: 'text',
       native: true,
     },

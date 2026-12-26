@@ -37,7 +37,7 @@
     rainbowBranches: true,
     curveStyle: "bezier",
     soundEffects: true,
-    defaultThemeId: "classic-blue",
+    defaultThemeId: "research",
     defaultLayout: "mindmap",
     defaultTaskPriority: 2,
     autoExpandOnAddChild: true,
@@ -79,7 +79,7 @@
     "webdav.autoSyncOnSave": "webdavAutoSync"
   };
   var NATIVE_DEFAULTS = {
-    projectAutoArchive: true,
+    projectAutoArchive: false,
     projectResume: true,
     autoArchiveToItem: true,
     autoOpenAfterExport: true,
@@ -87,6 +87,7 @@
     aiMaxPdfPages: 120
   };
   var THEMES = [
+    ["research", T("研究专题 · 纸白", "Research · Paper")],
     ["classic-blue", T("经典商务蓝", "Classic Blue")],
     ["dark-nebula", T("极夜星云", "Dark Nebula")],
     ["macaron", T("马卡龙缤纷", "Macaron")],
@@ -104,15 +105,15 @@
     "research": {
       id: "research",
       name: "研究专题 · 纸白",
-      background: "#f8fafb",
+      background: "#f8f9fb",
       surface: "#ffffff",
       text: "#223648",
       nodeBg: "#ffffff",
       nodeBorder: "#d2dde3",
       nodeText: "#273d4b",
-      rootBg: "#245e72",
+      rootBg: "#254d78",
       rootText: "#ffffff",
-      branchColors: ["#43877e", "#657cba", "#b38055", "#9675ab", "#6c8b58"],
+      branchColors: ["#21877e", "#526bae", "#bc7a3e", "#8d69a3", "#658953"],
       lineColor: "#6f949a",
       isDark: false
     },
@@ -706,7 +707,7 @@
       }
     ],
     archive: [
-      { path: "projectAutoArchive", type: "check", native: true, desc: T("先本地保存，再归档到 Zotero", "Save locally before archiving to Zotero") },
+      { path: "projectAutoArchive", type: "check", native: true, desc: T("默认手动归档。开启后自动同步专题和新建的专题导图。", "Off by default. Enable to archive topics and new project maps automatically.") },
       {
         path: "autoArchiveToItem",
         title: T("归档导图附件时自动更新大纲子笔记", "Auto-update outline child note on map archive"),
@@ -882,8 +883,8 @@
     backup: [
       {
         path: "customSavePath",
-        title: T("额外镜像备份目录", "Extra Mirror Backup Folder"),
-        desc: T("除文献附件库外，每次保存可额外备份一份 .mindflow 副本至指定本地文件夹（留空则不开启）", "Save an additional .mindflow copy to a local directory alongside item attachments"),
+        title: T("本地导图副本目录", "Local map copies"),
+        desc: T("选择文件夹后，专题和独立导图将额外保存到 AtlasFlow 子目录。留空使用内置工作区。", "Keep copies of local maps and topics in an AtlasFlow subfolder. Leave blank to use the built-in workspace."),
         type: "text",
         native: true
       }

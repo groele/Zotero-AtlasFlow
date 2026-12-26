@@ -90,7 +90,7 @@ export const DEFAULT_SETTINGS: AppSettings = {
   curveStyle: 'bezier',
   soundEffects: true,
 
-  defaultThemeId: 'classic-blue',
+  defaultThemeId: 'research',
   defaultLayout: 'mindmap',
   defaultTaskPriority: 2,
   autoExpandOnAddChild: true,

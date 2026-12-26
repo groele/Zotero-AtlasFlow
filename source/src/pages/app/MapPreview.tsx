@@ -48,6 +48,12 @@ export const MapPreview=memo(function MapPreview({map}:{map:DocumentSummary}){
       }catch { /* Keep a neutral icon when the original is unavailable. */ }
     }
     if(!ref.current||map.corrupt)return;
+    // Zotero can throttle observer callbacks while an embedded tab is opening.
+    const box=ref.current.getBoundingClientRect();
+    if(box.width && box.bottom>=0 && box.top<window.innerHeight) {
+      void read();
+      return ()=>{active=false;};
+    }
     const observer=new IntersectionObserver(entries=>{
       if(entries.some(e=>e.isIntersecting)){observer.disconnect();void read();}
     },{rootMargin:'100px'});

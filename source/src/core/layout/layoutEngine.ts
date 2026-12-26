@@ -60,6 +60,7 @@ export function computeLayout(
       if (measured.lines && (reading || measured.lines.length > 1)) n.textLines = measured.lines;
     }
     n.readingStyle = reading;
+    n.researchStyle = theme.id === 'research';
     if (reading) {
       n.bgColor = n.level === 0 ? theme.rootBg : n.level === 1 ? '#e2efea' : 'transparent';
       n.borderColor = n.level === 1 ? '#c7ded6' : 'transparent';

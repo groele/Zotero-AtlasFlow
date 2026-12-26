@@ -96,7 +96,7 @@ assert.deepEqual((await store.getDocument(legacy.id))?.metadata,legacy.metadata)
 console.log('Project membership, evidence isolation, conflicts and backup round trip passed');
 
 // Reconstruct a pending host queue after restart. No networking or live profile.
-const {resumeArchive,archiveStatus,drain,queueArchive}=await import('../src/services/projects/archive');
+const {resumeArchive,archiveStatus,drain,queueArchive,archiveNow}=await import('../src/services/projects/archive');
 const disk:Record<string,string>={};
 const writes:string[]=[];
 let readOnly=true;
@@ -154,7 +154,8 @@ for(const d of [x,y]){
   disk['mindflow_doc_'+d.id]=JSON.stringify(d);
   queueArchive(d);
 }
-await drain(true,x.id);
+await assert.rejects(()=>archiveNow({...x,revision:4}),/更新/);
+await archiveNow(x);
 assert.equal(archiveStatus().count,1);
 assert.equal(writes.at(-1),x.id);
 await drain(true);

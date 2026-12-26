@@ -1,3 +1,4 @@
+import { useCanvasFraming } from './useCanvasFraming';
 import { useEffect, useCallback } from 'react';
 import { DocumentConflictError, StorageService } from '../../services/storage/storageService';
 import { generateId } from '../../core/model/treeOps';
@@ -11,41 +12,12 @@ import type { AppContext } from './appContext';
 
 export const useAppDocumentIO = (ctx: AppContext): void => {
   const { workspaceRestoringRef, setDoc, setSelectedId, setSelectedIds,
-         setEditingId, aiArchivingRef, setViewport, setIsWorkbenchOpen, isWorkbenchOpen,
+         setEditingId, aiArchivingRef, setIsWorkbenchOpen, isWorkbenchOpen,
          setWorkbenchTab, workbenchTab, setIsWelcomeOpen, setIsZenMode,
          setRelationships, setSaveStatus, cleanDocRef, cleanRelationshipsRef, latestDocRef,
          latestRelationshipsRef, saveQueueRef, pendingSaveTokenRef, activeDocLoadTokenRef, currentDocIdRef,
-         captureCurrentDrafts, historyRef, containerRef, setContainerSize, syncHistoryState } = ctx;
-  // Center canvas on root or specific node
-  const centerCanvas = useCallback((bounds?: { minX: number; maxX: number; minY: number; maxY: number }, minimumScale = 0.05) => {
-    if (!containerRef.current) return;
-    const cw = containerRef.current.clientWidth || 1000;
-    const ch = containerRef.current.clientHeight || 800;
-    setContainerSize({ width: cw, height: ch });
-
-    if (bounds) {
-      const bw = bounds.maxX - bounds.minX;
-      const bh = bounds.maxY - bounds.minY;
-      const scaleW = (cw - 120) / Math.max(bw, 200);
-      const scaleH = (ch - 120) / Math.max(bh, 200);
-      const fitScale = Math.min(Math.max(Math.min(scaleW, scaleH), minimumScale), 1.15);
-
-      const midX = (bounds.minX + bounds.maxX) / 2;
-      const midY = (bounds.minY + bounds.maxY) / 2;
-
-      setViewport({
-        x: cw / 2 - midX * fitScale,
-        y: ch / 2 - midY * fitScale,
-        scale: fitScale,
-      });
-    } else {
-      setViewport({
-        x: cw / 2,
-        y: ch / 2,
-        scale: 1,
-      });
-    }
-  }, []);
+         captureCurrentDrafts, historyRef, syncHistoryState } = ctx;
+  const centerCanvas = useCanvasFraming(ctx);
 
   // Document changes cancel the debounced save. Flush the latest editor state
   // first so switching maps cannot silently discard recent typing.
@@ -180,7 +152,7 @@ export const useAppDocumentIO = (ctx: AppContext): void => {
       zoteroAttachmentKey: result.attachmentKey,
       zoteroAttachmentLibraryID: result.attachmentLibraryID,
       mindflowUnlinkedContainer: result.usedUnlinkedContainer === true,
-      autoSyncToZotero: true,
+      autoSyncToZotero: result.usedUnlinkedContainer !== true,
       ...(reviewedAiDraft ? { aiDraft: false } : {}),
     };
     try {

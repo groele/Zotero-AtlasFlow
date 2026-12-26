@@ -12,8 +12,7 @@ export const useAppZoteroCreation = (ctx: AppContext): void => {
          createBlankDocRef, historyRef, syncHistoryState, centerCanvas, flushCurrentDocument, persistArchiveAssociation } = ctx;
   /**
    * Create a brand-new dedicated mind map document from Zotero literature item(s),
-   * set the root node and document title to the paper, and immediately archive
-   * into Zotero as a child attachment (.mindflow) and outline note.
+   * archive single-paper maps to their parent, and keep multi-source topics local.
    */
   const createMindMapFromZoteroItems = useCallback(
     async (rawItems: any[] | ZoteroItemData[], fromZoteroHost = false, forceNew = false) => {
@@ -22,9 +21,10 @@ export const useAppZoteroCreation = (ctx: AppContext): void => {
         return;
       }
       const parsedItems: ZoteroItemData[] = [];
+      const sourceUris = new Set<string>();
       for (const raw of rawItems) {
         const d = extractZoteroItemData(raw);
-        if (d) parsedItems.push(d);
+        if (d && !sourceUris.has(d.zoteroUri)) { sourceUris.add(d.zoteroUri); parsedItems.push(d); }
       }
       if (parsedItems.length === 0) {
         setSaveStatus({ state: 'warning', message: '所选项目不包含有效的科研文献元数据，已为您创建空白思维导图。' });
@@ -102,7 +102,7 @@ export const useAppZoteroCreation = (ctx: AppContext): void => {
         };
 
         newDoc = {
-          id: 'doc_' + generateId(),
+          id: 'topic_' + crypto.randomUUID(),
           title,
           createdAt: Date.now(),
           updatedAt: Date.now(),
@@ -115,7 +115,7 @@ export const useAppZoteroCreation = (ctx: AppContext): void => {
             // A multi-paper map has no single Zotero parent item. Linking it
             // to the first paper would archive the entire topic under an
             // unrelated child attachment on every subsequent save.
-            autoSyncToZotero: false,
+            projectArchive: true, mindflowUnlinkedContainer: true,
           },
         };
       }
@@ -160,23 +160,7 @@ export const useAppZoteroCreation = (ctx: AppContext): void => {
           setSaveStatus({ state: 'warning', message: '导图已创建，但归档至条目附件受阻：' + (e?.message || e) });
         }
       } else {
-        if (archiveInZotero && parsedItems.length > 1) {
-          setSaveStatus({ state: 'saving', message: '正在将专题导图归档到 AtlasFlow 独立导图位置…' });
-          try {
-            const result = await saveMindMapToZoteroAttachment(savedDoc, {
-              archiveToUnlinkedContainer: true,
-            });
-            if (token !== activeDocLoadTokenRef.current || currentDocIdRef.current !== savedDoc.id) return;
-            if (result.success && !(await persistArchiveAssociation(savedDoc.id, result))) return;
-            if (token !== activeDocLoadTokenRef.current || currentDocIdRef.current !== savedDoc.id) return;
-            setSaveStatus({ state: result.success ? 'saved' : 'warning', message: result.message });
-          } catch (error: any) {
-            if (token !== activeDocLoadTokenRef.current || currentDocIdRef.current !== savedDoc.id) return;
-            setSaveStatus({ state: 'warning', message: `专题导图已保存在本机，Zotero 归档失败：${error?.message || error}` });
-          }
-        } else {
-          setSaveStatus({ state: 'saved', message: '已在当前工作区创建学术文献导图' });
-        }
+        setSaveStatus({ state: 'saved', message: '专题已存入本地，保留全部来源链接。' });
       }
     },
     [centerCanvas, flushCurrentDocument, isZoteroMode, persistArchiveAssociation, settings, syncHistoryState]
@@ -189,9 +173,10 @@ export const useAppZoteroCreation = (ctx: AppContext): void => {
     async (collectionName: string, items: any[]) => {
       const token = ++activeDocLoadTokenRef.current;
       const parsedItems: ZoteroItemData[] = [];
+      const sourceUris = new Set<string>();
       for (const raw of items) {
         const d = extractZoteroItemData(raw);
-        if (d) parsedItems.push(d);
+        if (d && !sourceUris.has(d.zoteroUri)) { sourceUris.add(d.zoteroUri); parsedItems.push(d); }
       }
 
       if (!(await flushCurrentDocument()) || token !== activeDocLoadTokenRef.current) return;
@@ -209,7 +194,7 @@ export const useAppZoteroCreation = (ctx: AppContext): void => {
       };
 
       const newDoc: MindMapDocument = {
-        id: 'doc_' + generateId(),
+        id: 'topic_' + crypto.randomUUID(),
         title: `${collectionName || '文献分类'} 知识脉络导图`,
         createdAt: Date.now(),
         updatedAt: Date.now(),
@@ -222,7 +207,7 @@ export const useAppZoteroCreation = (ctx: AppContext): void => {
           zoteroLibraryID: parsedItems[0]?.libraryID,
           // Zotero collections cannot own child attachments. Keep the
           // collection map in the workspace until a deliberate target is set.
-          autoSyncToZotero: false,
+          projectArchive: true, mindflowUnlinkedContainer: true,
         },
       };
 
@@ -250,23 +235,7 @@ export const useAppZoteroCreation = (ctx: AppContext): void => {
       setIsWelcomeOpen(false);
       setTimeout(() => centerCanvas(), 60);
 
-      if (isZoteroMode || zoteroHostConnectedRef.current) {
-        setSaveStatus({ state: 'saving', message: '正在将分类导图归档到 AtlasFlow 独立导图位置…' });
-        try {
-          const result = await saveMindMapToZoteroAttachment(saved, {
-            archiveToUnlinkedContainer: true,
-          });
-          if (token !== activeDocLoadTokenRef.current || currentDocIdRef.current !== saved.id) return;
-          if (result.success && !(await persistArchiveAssociation(saved.id, result))) return;
-          if (token !== activeDocLoadTokenRef.current || currentDocIdRef.current !== saved.id) return;
-          setSaveStatus({ state: result.success ? 'saved' : 'warning', message: result.message });
-        } catch (error: any) {
-          if (token !== activeDocLoadTokenRef.current || currentDocIdRef.current !== saved.id) return;
-          setSaveStatus({ state: 'warning', message: `分类导图已保存在本机，Zotero 归档失败：${error?.message || error}` });
-        }
-      } else {
-        setSaveStatus({ state: 'saved', message: '分类导图已保存到本机工作区。' });
-      }
+      setSaveStatus({ state: 'saved', message: '分类专题已存入本地，保留全部来源链接。' });
     },
     [centerCanvas, createBlankDocRef, flushCurrentDocument, isZoteroMode, persistArchiveAssociation, settings, syncHistoryState]
   );

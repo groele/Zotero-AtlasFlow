@@ -107,6 +107,7 @@ export function createStorageModule(deps: any = {}) {
     const validateHostDoc = constants.validateHostDocument;
     const directory = getWorkspaceDir();
 
+    if (action === 'localCopyInfo') return constants.localCopyInfo?.(Zotero, directory, payload.id);
     if (action === 'get') return readFile(checkedKey(payload.key));
 
     if (action === 'mutateInbox') {
@@ -188,12 +189,14 @@ export function createStorageModule(deps: any = {}) {
       const operation = (_workspaceWriteQueue || Promise.resolve()).catch(() => {}).then(async () => {
         await IOUtils.makeDirectory(directory, { createAncestors: true, ignoreExisting: true });
         let savedDocument: any = null;
+        let baseText: string | null = null;
         let preserve = false;
         let priorUpdatedAt = Number(commitSnapshot?.updatedAt) || 0;
         if (committing) {
           validateHostDoc(commitSnapshot);
           const key = checkedKey(`mindflow_doc_${commitSnapshot?.id}`);
           const currentRaw = await readFile(key);
+          baseText = currentRaw || null;
           const prev = currentRaw ? JSON.parse(currentRaw) : null;
           const currentRevision = prev ? Number(prev.revision) || 0 : 0;
           if (prev && Number.isFinite(prev.updatedAt)) priorUpdatedAt = prev.updatedAt;
@@ -203,7 +206,7 @@ export function createStorageModule(deps: any = {}) {
           preserve = payload.preserveUpdatedAt === true && Number.isFinite(commitSnapshot?.updatedAt);
           savedDocument = { ...commitSnapshot, revision: currentRevision + 1, updatedAt: preserve ? commitSnapshot.updatedAt : Date.now() };
           entries = [[key, JSON.stringify(savedDocument)]];
-          if (payload.queueProject === true && /^(topic|research)_[a-z0-9-]{1,100}$/i.test(savedDocument.id) &&
+          if (payload.queueProject === true && Zotero.Prefs?.get?.("extensions.mindflow.projectAutoArchive", true) === true && /^(topic|research)_[a-z0-9-]{1,100}$/i.test(savedDocument.id) &&
               savedDocument.metadata?.projectArchive === true && savedDocument.metadata.autoSyncToZotero !== false && !savedDocument.metadata.aiDraft) {
             entries.unshift(['mindflow_pending_' + savedDocument.id, savedDocument.revision + '@' + savedDocument.updatedAt]);
           }
@@ -256,6 +259,7 @@ export function createStorageModule(deps: any = {}) {
           if (await IOUtils.exists(markerPath)) await IOUtils.remove(markerPath);
           try { Zotero?.Prefs?.clear?.(`mindflow.${markerKey}`, true); } catch (_) {}
         }
+        if (savedDocument && !payload.force && !preserve) await constants.saveLocalCopy?.(Zotero, PathUtils, IOUtils, savedDocument, baseText);
         return savedDocument || true;
       });
       _workspaceWriteQueue = operation.catch(() => {});

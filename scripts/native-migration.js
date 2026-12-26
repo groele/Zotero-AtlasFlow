@@ -51,7 +51,7 @@ async function runMigration() {
     const installed=await wait(()=>booted(expected),'AtlasFlow '+expected);
     report.version=installed.version;
     report.brand=installed.name;
-    check(installed.name===(phase==='seed'?'Zotero MindFlow':'Zotero AtlasFlow'),'Expected add-on name active');
+    check(installed.name===(phase==='seed'&&!previous.startsWith('0.')?'Zotero MindFlow':'Zotero AtlasFlow'),'Expected add-on name active');
     report.feed=installed.updateURL;
     check(installed.id===identity && installed.isActive,'Original add-on ID active');
     if (expected!==previous) check(installed.updateURL===config.feed,'Workbench feed selected');

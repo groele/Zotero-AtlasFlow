@@ -84,7 +84,7 @@
           }
         } catch (_) {}
 
-        if (customSavePath && typeof customSavePath === 'string') {
+        if (!usedUnlinkedContainer && customSavePath && typeof customSavePath === 'string') {
           customSavePath = customSavePath.trim();
           if (customSavePath) {
             try {

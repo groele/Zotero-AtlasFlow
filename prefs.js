@@ -1,8 +1,8 @@
-pref("extensions.mindflow.projectAutoArchive", true);
+pref("extensions.mindflow.projectAutoArchive", false);
 pref("extensions.mindflow.projectResume", true);
 pref("extensions.mindflow.windowMode", "tab");
 pref("extensions.mindflow.showWelcomeOnStartup", true);
-pref("extensions.mindflow.theme", "classic-blue");
+pref("extensions.mindflow.theme", "research");
 pref("extensions.mindflow.defaultLayout", "mindmap");
 pref("extensions.mindflow.canvasBackground", "dots");
 pref("extensions.mindflow.curveStyle", "bezier");

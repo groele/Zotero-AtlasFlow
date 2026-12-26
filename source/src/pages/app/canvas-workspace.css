@@ -1,0 +1,139 @@
+.mindflow-app{
+  --mf-paper:#fff;--mf-rail:#f6f8fa;--mf-text:#203041;--mf-sub:#53677b;
+  --mf-accent:#285bb2;--mf-tint:#e9f1ff;--mf-line:#dce3eb;--af-green:#0b7767;
+  --af-soft:color-mix(in srgb,var(--mf-line) 63%,transparent);
+  --af-hover:color-mix(in srgb,var(--mf-paper),var(--mf-tint) 56%);
+  font-family:system-ui,"Microsoft YaHei UI","Microsoft YaHei",sans-serif;
+  color:var(--mf-text);background:var(--mf-rail);isolation:isolate
+}
+.mindflow-app.dark{
+  --mf-rail:#202328;--mf-paper:#292d33;--mf-text:#edf1f6;--mf-sub:#b2bdcc;
+  --mf-line:#404650;--mf-accent:#9ec0ff;--mf-tint:#243e61;--af-green:#79dbc6;--mf-warn:#ffd090
+}
+.mindflow-app :is(button,input,select,textarea):focus-visible{outline:2px solid var(--mf-accent);outline-offset:1px}
+.mindflow-app .mf-strip{
+  padding:0 12px;gap:4px;background:var(--mf-rail);border-bottom:1px solid var(--mf-line);
+  height:46px;scrollbar-width:thin
+}
+.mf-strip .mf-brand{width:auto;min-width:0;max-width:clamp(128px,21vw,290px);padding:0 12px 0 2px;
+  margin-inline-end:5px;color:var(--mf-text);gap:8px}
+.mf-strip .mf-mark{width:25px;height:25px}
+.mf-strip .mf-brand b{font-weight:600}
+.mf-strip button[aria-pressed]{height:30px;padding:0 11px;gap:6px;font-weight:500;border:1px solid transparent;border-radius:7px}
+.mf-strip button[aria-pressed=true]{color:var(--mf-accent);font-weight:600;border-color:var(--mf-line);
+  background:var(--mf-paper);box-shadow:0 1px 3px #1429400b}
+.mf-strip button[aria-pressed=true]::after{display:none}
+.mf-strip button:enabled:hover,.af-library button:enabled:hover,.af-location-pop button:enabled:hover{background:var(--af-hover)}
+.mf-strip .af-location{color:var(--af-green);padding:0 6px;font-size:13px}
+.af-location[data-warning=true],.af-location-pop [role=alert]{color:var(--mf-warn)}
+.mf-strip .af-location-pop{position:absolute;inset-block-start:42px;inset-inline-end:14px;z-index:82;
+  background:var(--mf-paper);width:min(328px,calc(100% - 28px));border:1px solid var(--mf-line);border-radius:12px;
+  box-shadow:0 12px 40px #071a3330;padding:12px;max-height:calc(100% - 60px);overflow:auto;white-space:normal}
+.mf-strip .af-location-pop>div,.mf-strip .af-location-pop strong{display:flex;align-items:center;gap:7px}
+.af-location-pop>div{justify-content:space-between;padding:0 4px 7px;border-bottom:1px solid var(--mf-line)}
+.af-location-pop strong{margin:12px 4px 4px;font-size:13px;font-weight:600;color:var(--af-green)}
+.af-location-pop p{font:13px/1.5 system-ui;color:var(--mf-sub);margin:0 4px 10px;overflow-wrap:anywhere;user-select:text}
+.mf-strip .af-location-pop>button{width:100%;justify-content:flex-start;white-space:normal;text-align:left;min-height:32px}
+.mf-desk .mf-actions .af-archive,.mf-strip .af-location-pop>.af-archive{background:var(--mf-tint);color:var(--mf-accent);font-weight:600}
+.mf-strip .af-location-pop>.af-archive{justify-content:center;margin-top:6px}
+.mindflow-app .mindflow-toolbar{background:var(--mf-paper);padding:6px 12px;gap:6px!important;min-height:43px!important}
+.mindflow-toolbar>div:first-child{min-width:0}
+.mindflow-toolbar input[aria-label="思维导图标题"]{color:var(--mf-text);font-size:14px;font-weight:600;
+  padding:5px 6px;max-width:clamp(135px,16vw,260px);border-radius:5px}
+.mindflow-toolbar [data-save]{max-width:124px;font-size:12px}
+.mindflow-toolbar [data-save=saved]{color:var(--af-green)}
+.mindflow-toolbar [data-save] summary{line-height:22px}
+.mindflow-toolbar button{transition:background .12s;color:var(--mf-sub)}
+.mindflow-toolbar button:enabled:hover{background:var(--mf-tint);color:var(--mf-accent)}
+.mindflow-toolbar>div.w-max{background:transparent;border-color:transparent;border-inline:1px solid var(--mf-line);border-radius:0}
+.mindflow-toolbar>div:last-child{gap:3px;justify-content:flex-end}
+.mindflow-workbench>aside{padding:9px 4px;width:41px;background:var(--mf-rail);border-color:var(--mf-line)}
+.mindflow-workbench>aside>div{gap:4px}
+.mindflow-workbench>aside button{color:var(--mf-sub)}
+.mindflow-workbench>aside button[aria-pressed=true]{background:var(--mf-tint);color:var(--mf-accent)}
+.mindflow-workbench>div.w-72{width:clamp(218px,19vw,282px);max-width:calc(100vw - 74px);border-color:var(--mf-line)}
+.mindflow-workbench>div.w-72>div:first-child,.mindflow-inspector>div:first-child{height:42px;padding:0 13px}
+.af-library{display:flex;flex-direction:column;min-height:0;height:100%;padding:10px;gap:10px;color:var(--mf-text)}
+.af-library button{background:transparent;color:inherit;border:none;cursor:pointer;font:inherit}
+.af-filters{display:flex;padding:3px;background:var(--mf-rail);border-radius:7px;gap:1px;border:1px solid var(--af-soft)}
+.af-filters button{flex:1;min-width:0;border-radius:5px;padding:4px 1px;color:var(--mf-sub);font-size:13px;white-space:nowrap}
+.af-filters button[aria-pressed=true]{font-weight:600;background:var(--mf-paper);color:var(--mf-accent);box-shadow:0 1px 3px #1429401c}
+.af-find{display:flex;align-items:center;gap:7px;border-radius:7px;padding:0 8px;border:1px solid var(--mf-line);color:var(--mf-sub)}
+.af-find:focus-within{border-color:var(--mf-accent)}
+.af-find input[type=search]{border:none;background:transparent;outline:none;padding:6px 0;min-width:0;flex:1;font-family:inherit;line-height:1.5;color:var(--mf-text);font-size:13px}
+.af-list{min-height:0;overflow:auto;scrollbar-width:thin;flex:1}
+.af-list p{text-align:center;color:var(--mf-sub);font-size:13px;margin-top:22px}
+.af-library .af-entry{display:flex;align-items:center;gap:1px;padding:0 5px;border-radius:7px;min-width:0;margin-bottom:3px}
+.af-location-pop .af-path{direction:rtl;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;unicode-bidi:isolate;cursor:text}
+.af-location-pop .af-path:hover{white-space:normal;direction:ltr}
+.af-entry:hover{background:var(--mf-rail)}
+.af-entry[data-document=active]{background:var(--mf-tint);color:var(--mf-accent)}
+.af-entry button{border-radius:5px;padding:4px;flex:none;display:flex;align-items:center}
+.af-entry .af-main{flex:1;min-width:0;text-align:left;gap:8px;min-height:53px}
+.af-entry .af-main svg{flex:none;color:var(--mf-sub)}
+.af-entry[data-document=active] .af-main svg{color:inherit}
+.af-entry .af-main span,.af-entry b,.af-entry small{min-width:0;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.af-entry b{font-size:13px;line-height:20px;font-weight:550}
+.af-entry small{color:var(--mf-sub);font-size:12px;line-height:18px}
+.af-entry .af-delete{color:#bc5147;display:none}
+.af-entry:is(:hover,:focus-within) .af-delete{display:flex}
+.af-library .mf-create-map{display:flex;justify-content:center;align-items:center;gap:6px;border:1px solid var(--mf-line);
+  min-height:34px;background:var(--mf-rail);color:var(--mf-accent);font-size:13px;font-weight:600}
+.mindflow-app .mf-desk{inset:46px 0 0;background:var(--mf-paper);grid-template-columns:clamp(202px,20vw,264px) minmax(0,1fr)}
+.mf-desk aside{padding:16px 12px;background:var(--mf-rail)}
+.mf-desk aside h3{font-size:13px;color:var(--mf-sub);letter-spacing:0;margin:23px 8px 8px}
+.mf-desk .mf-heading h2{font-size:21px;font-weight:620;letter-spacing:0}
+.mf-desk .mf-summary{background:var(--mf-rail);border:1px solid var(--af-soft);border-radius:9px}
+.mf-desk main{padding:clamp(16px,2.3vw,36px)}
+.mf-desk .mf-preview{background:var(--mf-rail)}
+.mf-desk .is-grid .mf-row{border-radius:10px;box-shadow:none}
+.mf-desk .is-grid .mf-row:hover{box-shadow:0 3px 12px #14294012}
+.af-report{color:var(--af-green);font-size:13px;margin:8px 0}
+.mindflow-inspector{background:var(--mf-paper);color:var(--mf-text);border-color:var(--mf-line)}
+.mindflow-inspector details{border-color:var(--mf-line);border-radius:8px}
+.mindflow-inspector summary{font-size:13px;font-weight:550}
+.mf-editor .rounded-2xl.shadow-xl{border-radius:9px;box-shadow:0 3px 13px #14294018}
+.mf-editor .af-minimap{opacity:.7;transition:opacity .15s}
+.mf-editor .af-minimap:hover,.mf-editor .af-minimap:focus-within{opacity:1}
+@media(max-width:1090px){
+  .mindflow-toolbar>div:last-child{flex-basis:100%!important;justify-content:center}
+  .mindflow-toolbar>div:first-child{flex-grow:1!important}
+  .mindflow-toolbar input[aria-label="思维导图标题"]{max-width:min(43vw,340px)}
+  .mf-strip button[aria-pressed]{padding-inline:8px}
+  .mf-strip .mf-brand{max-width:160px}
+}
+@media(max-width:840px){
+  .mf-strip .af-location span,.mf-strip .af-location svg:last-child,.mf-strip .mf-brand>svg{display:none}
+  .mf-strip .mf-brand{max-width:118px}
+  .mf-strip button[aria-pressed]{padding-inline:6px;gap:4px}
+  .mindflow-app .mf-desk{grid-template-columns:170px minmax(0,1fr)}
+  .mf-editor .af-minimap{display:none}
+}
+@media(max-width:630px){
+  .mf-strip .mf-brand b,.mf-strip button[aria-pressed] svg:not(.af-details svg){display:none}
+  .mindflow-app .mf-strip{padding-inline:5px;gap:1px}
+  .mindflow-app .mf-desk{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}
+  .mf-desk aside{display:flex;overflow:auto;padding:8px;align-items:center;gap:4px}
+  .mf-desk aside h3{display:none}
+  .mf-desk aside button{min-width:max-content}
+  .mindflow-toolbar>div:first-child{max-width:100%;overflow:visible}
+  .mf-strip button[aria-pressed]{padding-inline:5px;font-size:13px}
+  .mf-strip .af-details svg{display:block}
+}
+@media(prefers-reduced-motion:reduce){
+  .mindflow-app *{transition-duration:0s!important;animation-duration:0s!important}
+}
+
+.af-node-tools{position:absolute;z-index:34;left:50%;transform:translateX(-50%);
+  display:flex;align-items:center;gap:2px;padding:5px;border-radius:11px;
+  background:var(--mf-paper);border:1px solid var(--mf-line);box-shadow:0 3px 14px #18355014,0 1px 2px #18355008}
+.af-node-tools[data-dock=bottom]{bottom:20px}
+.af-node-tools[data-dock=top]{top:16px}
+.af-node-tools[data-dock=top] .af-quick-colors{bottom:auto;top:calc(100% + 10px)}
+.af-node-tools button[title]{display:grid;place-items:center;width:30px;height:30px;padding:0;border-radius:6px;color:var(--mf-sub)}
+.af-node-tools button[title] svg{width:16px;height:16px;color:inherit}
+.af-node-tools button[title]:hover{background:var(--mf-tint);color:var(--mf-accent)}
+.af-node-tools>button:last-child:hover{color:#c04747;background:#d7444412}
+.af-canvas{container-type:inline-size}
+@container(max-width:660px){.af-canvas .af-minimap{display:none}}
+@container(max-width:280px){.af-node-tools button[title]{width:23px}.af-node-tools{gap:0;padding:3px}}
