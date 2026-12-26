@@ -1,6 +1,6 @@
 import React, { useRef, useState, useEffect, useMemo } from 'react';
 import { relationshipCurves } from '../../core/layout/relationshipGeometry';
-import { computeWorldViewport, createConnectionCuller, cullViewportNodes } from '../../core/layout/viewportCull';
+import { computeWorldViewport, createConnectionCuller, createNodeCuller } from '../../core/layout/viewportCull';
 import type { CanvasProps } from './CanvasTypes';
 import { useCanvasTouch } from './CanvasTouch';
 
@@ -243,7 +243,8 @@ export const useCanvasInteractions = ({
     if (connectingFromId) set.add(connectingFromId);
     return set;
   }, [selectedIds, selectedId, editingId, connectingFromId]);
-  const visibleNodes = useMemo(() => cullViewportNodes(nodes, worldViewport, { pinnedIds }), [nodes, worldViewport, pinnedIds]);
+  const cullNodes = useMemo(() => createNodeCuller(nodes), [nodes]);
+  const visibleNodes = useMemo(() => cullNodes(worldViewport, pinnedIds), [cullNodes, worldViewport, pinnedIds]);
   const cullConnections = useMemo(() => createConnectionCuller(connections, nodes), [connections, nodes]);
   const visibleConnections = useMemo(() => cullConnections(worldViewport), [cullConnections, worldViewport]);
 

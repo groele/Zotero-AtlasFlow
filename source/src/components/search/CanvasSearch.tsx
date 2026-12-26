@@ -1,4 +1,5 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useMemo, useRef } from 'react';
+import { indexNodeText } from '../../core/layout/nodeSearch';
 import { Search, ChevronUp, ChevronDown, X, Repeat, Check } from 'lucide-react';
 import { MindMapNode } from '../../core/model/types';
 
@@ -59,35 +60,11 @@ export const CanvasSearch: React.FC<CanvasSearchProps> = ({
     onHighlightMatches([]);
   }, [isOpen]);
 
-  // Search through all nodes
+  const searching = isOpen && Boolean(query.trim());
+  const search = useMemo(() => searching ? indexNodeText(rootNode) : null, [searching, rootNode]);
   useEffect(() => {
-    if (!query.trim()) {
-      setMatches([]);
-      setCurrentIndex(0);
-      onHighlightMatches([]);
-      return;
-    }
-
-    const q = query.toLowerCase();
-    const found: string[] = [];
-
-    const traverse = (node: MindMapNode) => {
-      const matchText = node.text.toLowerCase().includes(q);
-      const matchNote = node.note?.toLowerCase().includes(q);
-      const matchTag = node.tags?.some((t) => t.toLowerCase().includes(q));
-
-      if (matchText || matchNote || matchTag) {
-        found.push(node.id);
-      }
-
-      if (node.children) {
-        for (const child of node.children) {
-          traverse(child);
-        }
-      }
-    };
-
-    traverse(rootNode);
+    if (!isOpen) return;
+    const found = search?.(query) ?? [];
     setMatches(found);
     setCurrentIndex(0);
     onHighlightMatches(found);
@@ -95,7 +72,7 @@ export const CanvasSearch: React.FC<CanvasSearchProps> = ({
     if (found.length > 0) {
       onJumpToNode(found[0]);
     }
-  }, [query, rootNode]);
+  }, [isOpen, query, search]);
 
   const handleNext = () => {
     if (matches.length === 0) return;

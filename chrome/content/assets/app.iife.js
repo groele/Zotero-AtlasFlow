@@ -17979,7 +17979,7 @@
 	};
 	//#endregion
 	//#region source/src/core/version.ts
-	var APP_VERSION = "0.0.15";
+	var APP_VERSION = "0.0.17";
 	//#endregion
 	//#region source/src/services/storage/inboxService.ts
 	var INBOX_STORAGE_KEY = "mindflow_inbox_items";
@@ -28456,6 +28456,28 @@ ${renderOutline(root, "    ")}  </body>
 		const pinned = options.pinnedIds;
 		return nodes.filter((n) => Boolean(pinned?.has(n.id)) || rectsIntersect(n.x, n.y, n.x + n.width, n.y + n.height, worldBounds));
 	}
+	var blockSize = 32;
+	function blockBounds(count, read) {
+		const blocks = [];
+		for (let start = 0; start < count; start += blockSize) {
+			const box = {
+				minX: Infinity,
+				minY: Infinity,
+				maxX: -Infinity,
+				maxY: -Infinity
+			};
+			for (let i = start; i < Math.min(start + blockSize, count); i++) {
+				const r = read(i);
+				if (Number.isNaN(r.minX) || Number.isNaN(r.minY) || Number.isNaN(r.maxX) || Number.isNaN(r.maxY)) continue;
+				box.minX = Math.min(box.minX, r.minX);
+				box.minY = Math.min(box.minY, r.minY);
+				box.maxX = Math.max(box.maxX, r.maxX);
+				box.maxY = Math.max(box.maxY, r.maxY);
+			}
+			blocks.push(box);
+		}
+		return blocks;
+	}
 	function createConnectionCuller(connections, nodes, threshold = 120) {
 		if (nodes.length <= threshold || !connections.length) return () => connections;
 		const byId = /* @__PURE__ */ new Map();
@@ -28473,10 +28495,55 @@ ${renderOutline(root, "    ")}  </body>
 				maxY: Math.max(from.y + from.height, to.y + to.height)
 			});
 		}
+		const blocks = edges.length >= 512 ? blockBounds(edges.length, (i) => edges[i]) : null;
 		return (bounds) => {
 			if (!bounds) return connections;
 			const visible = [];
-			for (const edge of edges) if (rectsIntersect(edge.minX, edge.minY, edge.maxX, edge.maxY, bounds)) visible.push(edge.connection);
+			for (let start = 0; start < edges.length; start += blockSize) {
+				const box = blocks?.[start / blockSize];
+				if (box && !rectsIntersect(box.minX, box.minY, box.maxX, box.maxY, bounds)) continue;
+				const end = Math.min(start + blockSize, edges.length);
+				for (let i = start; i < end; i++) {
+					const edge = edges[i];
+					if (rectsIntersect(edge.minX, edge.minY, edge.maxX, edge.maxY, bounds)) visible.push(edge.connection);
+				}
+			}
+			return visible;
+		};
+	}
+	/** Most layouts place siblings next to each other. Skip whole offscreen runs
+	* without changing paint order or dropping selected and edited nodes. */
+	function createNodeCuller(nodes) {
+		if (nodes.length < 512) return (bounds, pinnedIds) => cullViewportNodes(nodes, bounds, { pinnedIds });
+		const blockForId = /* @__PURE__ */ new Map();
+		const blocks = blockBounds(nodes.length, (i) => {
+			const n = nodes[i];
+			blockForId.set(n.id, Math.floor(i / blockSize));
+			return {
+				minX: n.x,
+				minY: n.y,
+				maxX: n.x + n.width,
+				maxY: n.y + n.height
+			};
+		});
+		return (bounds, pinnedIds) => {
+			if (!bounds) return nodes;
+			if (pinnedIds && pinnedIds.size > blocks.length || blockForId.size !== nodes.length) return cullViewportNodes(nodes, bounds, { pinnedIds });
+			const pinned = /* @__PURE__ */ new Set();
+			pinnedIds?.forEach((id) => {
+				const index = blockForId.get(id);
+				if (index !== void 0) pinned.add(index);
+			});
+			const visible = [];
+			for (let b = 0; b < blocks.length; b++) {
+				const box = blocks[b];
+				if (!pinned.has(b) && !rectsIntersect(box.minX, box.minY, box.maxX, box.maxY, bounds)) continue;
+				const end = Math.min((b + 1) * blockSize, nodes.length);
+				for (let i = b * blockSize; i < end; i++) {
+					const n = nodes[i];
+					if (pinnedIds?.has(n.id) || rectsIntersect(n.x, n.y, n.x + n.width, n.y + n.height, bounds)) visible.push(n);
+				}
+			}
 			return visible;
 		};
 	}
@@ -28797,8 +28864,9 @@ ${renderOutline(root, "    ")}  </body>
 			editingId,
 			connectingFromId
 		]);
-		const visibleNodes = (0, import_react.useMemo)(() => cullViewportNodes(nodes, worldViewport, { pinnedIds }), [
-			nodes,
+		const cullNodes = (0, import_react.useMemo)(() => createNodeCuller(nodes), [nodes]);
+		const visibleNodes = (0, import_react.useMemo)(() => cullNodes(worldViewport, pinnedIds), [
+			cullNodes,
 			worldViewport,
 			pinnedIds
 		]);
@@ -29691,6 +29759,37 @@ ${renderOutline(root, "    ")}  </body>
 		});
 	};
 	//#endregion
+	//#region source/src/core/layout/nodeSearch.ts
+	/** Reuse normalized strings across queries. Preserve preorder, including collapsed children. */
+	function indexNodeText(root) {
+		const stack = [root];
+		const rows = [];
+		while (stack.length) {
+			const node = stack.pop();
+			const fields = [
+				node.text,
+				node.note || "",
+				...node.tags || []
+			].map((value) => value.toLowerCase());
+			rows.push({
+				id: node.id,
+				fields
+			});
+			for (let i = (node.children?.length ?? 0) - 1; i >= 0; i--) stack.push(node.children[i]);
+		}
+		return (query) => {
+			const key = query.toLowerCase();
+			const ids = [];
+			if (key.trim()) {
+				for (const row of rows) for (const field of row.fields) if (field.includes(key)) {
+					ids.push(row.id);
+					break;
+				}
+			}
+			return ids;
+		};
+	}
+	//#endregion
 	//#region source/src/components/search/CanvasSearch.tsx
 	var CanvasSearch = ({ isOpen, onClose, rootNode, onJumpToNode, onHighlightMatches, onReplaceCurrent, onReplaceAll }) => {
 		const [query, setQuery] = (0, import_react.useState)("");
@@ -29727,28 +29826,20 @@ ${renderOutline(root, "    ")}  </body>
 			setReplaceNotice(null);
 			onHighlightMatches([]);
 		}, [isOpen]);
+		const searching = isOpen && Boolean(query.trim());
+		const search = (0, import_react.useMemo)(() => searching ? indexNodeText(rootNode) : null, [searching, rootNode]);
 		(0, import_react.useEffect)(() => {
-			if (!query.trim()) {
-				setMatches([]);
-				setCurrentIndex(0);
-				onHighlightMatches([]);
-				return;
-			}
-			const q = query.toLowerCase();
-			const found = [];
-			const traverse = (node) => {
-				const matchText = node.text.toLowerCase().includes(q);
-				const matchNote = node.note?.toLowerCase().includes(q);
-				const matchTag = node.tags?.some((t) => t.toLowerCase().includes(q));
-				if (matchText || matchNote || matchTag) found.push(node.id);
-				if (node.children) for (const child of node.children) traverse(child);
-			};
-			traverse(rootNode);
+			if (!isOpen) return;
+			const found = search?.(query) ?? [];
 			setMatches(found);
 			setCurrentIndex(0);
 			onHighlightMatches(found);
 			if (found.length > 0) onJumpToNode(found[0]);
-		}, [query, rootNode]);
+		}, [
+			isOpen,
+			query,
+			search
+		]);
 		const handleNext = () => {
 			if (matches.length === 0) return;
 			const nextIdx = (currentIndex + 1) % matches.length;

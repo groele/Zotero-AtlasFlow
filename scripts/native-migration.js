@@ -132,7 +132,7 @@ async function runMigration() {
       const maps=await backups.verify(id);
       check(maps.some(m=>m.id===seed.mapId),'Existing map backed up under original identity');
       const folder=(await backups.details()).snapshots;
-      const payload=JSON.parse(await IOUtils.readUTF8(PathUtils.join(folder,id,'data','workspace.json')));
+      const payload=JSON.parse(await IOUtils.readUTF8(PathUtils.join(folder,id,'workspace.json')));
       check(payload.records['mindflow_doc_'+seed.mapId]===before &&
         (await workspace('get',{key:'mindflow_doc_'+seed.mapId}))===before,'Backup preserves original workspace bytes');
       check(JSON.stringify(JSON.parse(payload.records['mindflow_snapshots_'+seed.mapId]))===JSON.stringify(snaps),'Map history backed up');

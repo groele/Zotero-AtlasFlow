@@ -1,13 +1,13 @@
 {
   "name": "zotero-atlasflow",
-  "version": "0.0.15",
+  "version": "0.0.17",
   "type": "module",
   "main": "index.js",
   "scripts": {
     "build": "node ../scripts/build-source.mjs",
     "build:zotero": "node ../scripts/build-source.mjs",
     "typecheck": "tsc --noEmit",
-    "test": "vite-node tests/test-projects.ts && vite-node tests/test-zotero.ts && vite-node tests/test-logic.ts && vite-node tests/test-research-presets.ts && vite-node tests/test-research-flow.ts && vite-node tests/test-emergency-backup.ts && vite-node tests/test-integrity.ts && vite-node tests/test-graph-and-links.ts && vite-node tests/test-citation-graph.ts && vite-node tests/test-lifecycle-cleanup.ts"
+    "test": "vite-node tests/test-projects.ts && vite-node tests/test-zotero.ts && vite-node tests/test-logic.ts && vite-node tests/test-large-canvas.ts && vite-node tests/test-research-presets.ts && vite-node tests/test-research-flow.ts && vite-node tests/test-emergency-backup.ts && vite-node tests/test-integrity.ts && vite-node tests/test-graph-and-links.ts && vite-node tests/test-citation-graph.ts && vite-node tests/test-lifecycle-cleanup.ts"
   },
   "keywords": [
     "zotero",
