@@ -17,7 +17,7 @@ export function renderItemPaneFallback(opts: {
   const { document, body, target, totalMaps, maps, state, host, win } = opts;
   const createEl = makeElementFactory(document);
   state?.renderAbort?.abort?.();
-  const Controller = win?.AbortController || globalThis.AbortController;
+  const Controller = win?.AbortController || opts.Zotero.getMainWindow?.()?.AbortController || globalThis.AbortController;
   const renderCtrl = Controller ? new Controller() : null;
   if (state) state.renderAbort = renderCtrl;
   const listenerOpts = renderCtrl?.signal ? { signal: renderCtrl.signal } : undefined;
@@ -31,6 +31,12 @@ export function renderItemPaneFallback(opts: {
   const primaryBtn = createEl('button', 'mf-btn-primary', target
     ? (totalMaps > 0 ? host.paneText('打开思维导图工作台', 'Open map workspace') : host.paneText('一键生成文献思维导图', 'Create a map for this item'))
     : host.paneText('新建空白思维导图', 'New blank map'));
+  if (!target) {
+    const hint = createEl('div', 'mf-caption', host.paneText('未选择文献', 'No item selected'));
+    hint.setAttribute('data-l10n-id', 'mindflow-item-pane-empty-selection');
+    fallback.appendChild(hint);
+    primaryBtn.setAttribute('data-l10n-id', 'mindflow-item-pane-create-blank');
+  }
   primaryBtn.type = 'button';
   primaryBtn.disabled = Boolean(state?.saving);
   primaryBtn.addEventListener('click', async () => {

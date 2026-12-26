@@ -17979,7 +17979,7 @@
 	};
 	//#endregion
 	//#region source/src/core/version.ts
-	var APP_VERSION = "0.0.9";
+	var APP_VERSION = "0.0.11";
 	//#endregion
 	//#region source/src/services/storage/inboxService.ts
 	var INBOX_STORAGE_KEY = "mindflow_inbox_items";

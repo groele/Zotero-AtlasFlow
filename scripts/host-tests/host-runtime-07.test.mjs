@@ -102,7 +102,7 @@ test('saveMindMapToItem protects read-only and deleted items against writes', as
   assert.equal(delPaper.attachments.length, 0);
 });
 
-test('item-pane onRender displays read-only badge and disables creation controls on read-only items', () => {
+test('item-pane onRender displays read-only badge and hides creation controls on read-only items', () => {
   const f = fixture();
   f.host.registerItemPaneSection();
   const section = f.Zotero.ItemPaneManager.sections.get(f.host.itemPaneSectionID);
@@ -120,8 +120,8 @@ test('item-pane onRender displays read-only badge and disables creation controls
   assert.ok(roBadge, 'Read-only badge must be present');
 
   const createBtn = allNodes.find(node => node.localName === 'button' && node.className && node.className.includes('mf-btn-primary'));
-  assert.ok(createBtn, 'Primary create button must exist');
-  assert.equal(createBtn.disabled, true, 'Primary create button must be disabled on read-only item');
+  assert.equal(createBtn, undefined, 'Read-only items should omit creation controls');
+  assert.ok(allNodes.some(n => n.attrs['data-l10n-id'] === 'mindflow-item-pane-readonly-hint'));
 });
 
 
@@ -221,12 +221,12 @@ test('item-pane selection switches, empty selection, cache hits, and refresh kee
 
   section.onRender({ body, item: pdf1 });
   const createBtn = findByClass('mf-btn-primary');
-  const templateBtn = findByClass('mf-btn-template-create');
+  const templateSelect = findByClass('mf-template-select');
   const aiBtn = findByAction('ai');
   const pdfBtn = findByAction('pdf');
   const exportBtn = findExport();
   const workbenchBtn = findByAction('workbench');
-  assert.ok(createBtn && templateBtn && aiBtn && pdfBtn && exportBtn && workbenchBtn);
+  assert.ok(createBtn && templateSelect && aiBtn && pdfBtn && exportBtn && workbenchBtn);
 
   const opened = [];
   let exported = 0;
@@ -236,16 +236,16 @@ test('item-pane selection switches, empty selection, cache hits, and refresh kee
   // Empty selection disables all item-scoped buttons and blocks stale clicks.
   section.onItemChange({ body, item: null, setEnabled() {} });
   assert.equal(createBtn.disabled, true);
-  assert.equal(templateBtn.disabled, true);
+  assert.equal(templateSelect.disabled, true);
   assert.equal(aiBtn.disabled, true);
   assert.equal(pdfBtn.disabled, true);
   assert.equal(exportBtn.disabled, true);
   assert.equal(createBtn.attrs['aria-disabled'], 'true');
-  assert.equal(templateBtn.attrs['aria-disabled'], 'true');
+  assert.equal(templateSelect.attrs['aria-disabled'], 'true');
   assert.equal(exportBtn.attrs['aria-disabled'], 'true');
 
   await createBtn.click({ preventDefault() {}, stopPropagation() {} });
-  await templateBtn.click({ preventDefault() {}, stopPropagation() {} });
+  assert.equal(all(body).filter(n => n.className === 'mf-btn-primary').length, 1);
   await aiBtn.click({ preventDefault() {}, stopPropagation() {} });
   await pdfBtn.click({ preventDefault() {}, stopPropagation() {} });
   await exportBtn.click({ preventDefault() {}, stopPropagation() {} });
@@ -267,12 +267,12 @@ test('item-pane selection switches, empty selection, cache hits, and refresh kee
   // Re-selecting the same PDF hits the signature cache and must re-enable all actions.
   section.onRender({ body, item: pdf1 });
   assert.equal(createBtn.disabled, false);
-  assert.equal(templateBtn.disabled, false);
+  assert.equal(templateSelect.disabled, false);
   assert.equal(aiBtn.disabled, false);
   assert.equal(pdfBtn.disabled, false);
   assert.equal(exportBtn.disabled, false);
   assert.equal(createBtn.attrs['aria-disabled'], undefined);
-  assert.equal(templateBtn.attrs['aria-disabled'], undefined);
+  assert.equal(templateSelect.attrs['aria-disabled'], undefined);
   assert.equal(exportBtn.attrs['aria-disabled'], undefined);
 
   // Switching via onItemChange without body re-renders the active body for Paper 2.
@@ -357,4 +357,29 @@ test('context routing clears stale initial ai/items targets while preserving col
   f.host.updateStandaloneContext(standalone, { documentId: 'doc_standalone_blank', title: 'Standalone Blank' });
   assert.equal(f.host._standaloneWindows.has(`items:${paper.libraryID}:${paper.key}`), false);
   assert.equal(f.host._standaloneWindows.get('document:doc_standalone_blank'), standalone);
+});
+
+test('sidebar selections, refresh and templates remain local to each pane', async () => {
+  const f = fixture();
+  f.host.registerItemPaneSection();
+  const section = f.Zotero.ItemPaneManager.sections.get(f.host.itemPaneSectionID);
+  const a = f.paper('PANE0001'), b = f.paper('PANE0002');
+  const left = f.doc.createElement('div'), right = f.doc.createElement('div');
+  const all = node => [node, ...node.children.flatMap(all)];
+  const find = (body, cls) => all(body).find(n => n.className === cls);
+  const opened = [];
+  f.host.openMindFlow = async options => { opened.push(options); };
+  section.onRender({ body: left, item: a });
+  find(left, 'mf-template-select').value = 'review';
+  section.onRender({ body: right, item: b });
+  await find(left, 'mf-btn-primary').click();
+  assert.equal(opened[0].items[0].id, a.id);
+  assert.equal(opened[0].template, 'review');
+  a.attachments.push(123456);
+  section.onRender({ body: left, item: a });
+  assert.equal(find(left, 'mf-template-select').value, 'review');
+  section.onItemChange({body: left, item: null, setEnabled() {}});
+  assert.equal(find(left, 'mf-btn-primary').disabled, true);
+  await find(right, 'mf-btn-primary').click();
+  assert.equal(opened[1].items[0].id, b.id);
 });

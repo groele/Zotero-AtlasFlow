@@ -262,6 +262,9 @@ export function createItemPaneModule(deps: ItemPaneDeps = {}) {
     scheduleItemPaneRefresh: (targetHost: any, state: any, delay?: number) => scheduleItemPaneRefresh(targetHost, state, delay, getZotero),
     cancelItemPaneRefresh: (state: any) => cancelItemPaneRefresh(state, getZotero),
     resolveLiteratureTarget: (item: any) => resolveLiteratureTarget(item, getZotero),
+    renderItemPaneContent,
+    renderItemPaneFallback,
+    syncPaneActionStates: (actions: any[], target: any, item: any) => syncPaneActionStates(actions, target, item, getZotero),
     registerItemPaneSection,
   };
 }

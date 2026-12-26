@@ -23,7 +23,7 @@ mindflow-item-pane-empty-selection = No literature item is selected. You can cre
 mindflow-item-pane-current-item = Current item
 mindflow-item-pane-no-map = No linked maps
 mindflow-item-pane-choose-template-hint = Choose a template to create a map for this item.
-mindflow-item-pane-add-from-template = Add from template
+mindflow-item-pane-add-from-template = Add map
 mindflow-item-pane-generate-map = Create map
 mindflow-item-pane-pdf-ready = PDF available
 mindflow-item-pane-pdf-missing = No PDF
@@ -74,7 +74,7 @@ mindflow-item-pane-linked-maps-title = Linked Maps
 mindflow-item-pane-quick-create-title = Quick Create Map
 mindflow-item-pane-template-create = Generate from Template
 mindflow-item-pane-readonly-badge = Read-only Item
-mindflow-item-pane-readonly-hint = This item is read-only or in Trash. Maps are kept in local workspace and will not be saved as attachments.
+mindflow-item-pane-readonly-hint = Cannot add maps or export outlines to a read-only item.
 
 ## Preferences
 mindflow-pref-title = Zotero AtlasFlow
@@ -610,3 +610,8 @@ mindflow-local-flow-policy = Automatic backups save changes only. Manual and pre
 mindflow-local-flow-recovery = Verify first, then restore missing files or copy an individual map. Existing maps are preserved.
 mindflow-local-flow-selection = Verify the selected backup first.
 mindflow-local-flow-empty-list = No backups yet
+mindflow-item-pane-option-imrad = Research paper (IMRaD)
+mindflow-item-pane-option-review = Literature review
+mindflow-item-pane-option-critical = Critical reading
+mindflow-item-pane-option-outline = Minimal outline
+mindflow-item-pane-option-blank = Blank map

@@ -62,7 +62,7 @@
     /**
      * Read and load a .mindflow attachment file directly into AtlasFlow
      */
-    async openMindflowAttachment(attItem, targetWindow = null) {
+    async openMindflowAttachment(attItem, targetWindow = null, targetMode = undefined) {
       try {
         if (!isMindFlowAttachment(attItem) || attItem.deleted) return false;
         const filePath = await attItem.getFilePathAsync?.();
@@ -109,7 +109,7 @@
           }
           this.openMindFlow(
             {
-              mode: 'open_document',
+              mode: 'open_document', targetMode,
               doc: docData,
               openedAttachmentKey: attItem.key,
               openedAttachmentLibraryID: attItem.libraryID,

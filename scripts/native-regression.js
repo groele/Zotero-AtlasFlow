@@ -321,10 +321,10 @@
         check(calls[5]?.mode === 'open' && calls[5]?.targetMode === 'tab' && !calls[5]?.items && !calls[5]?.forceNew, 'workbench created or linked a document');
       } finally { hostRuntime.openMindFlow = open; hostRuntime.openMindflowAttachment = openAttachment; }
       panel = await waitFor(() => [...win.document.querySelectorAll('.mf-pane-wrap')].find(n => n.isConnected && n.querySelector('.mf-template-select') && n.getBoundingClientRect().width > 0), 'sidebar after action refresh');
-      const originalWidth = panel.style.width;
+      const originalWidth = panel.style.maxWidth;
       try {
         for (const width of [320, 240, 200]) {
-          panel.style.width = width + 'px';
+          panel.style.maxWidth = width + 'px';
           await Zotero.Promise.delay(80);
           check(panel.scrollWidth <= panel.clientWidth + 1, 'sidebar overflows at ' + width + 'px');
           for (const button of panel.querySelectorAll('button')) {
@@ -333,7 +333,7 @@
             check(box.right <= parent.right + 1, 'button overflows at ' + width + 'px');
           }
         }
-      } finally { panel.style.width = originalWidth; }
+      } finally { panel.style.maxWidth = originalWidth; }
       panel.scrollIntoView({ block: 'nearest' });
       await Zotero.Promise.delay(150);
       const rect = panel.getBoundingClientRect();
@@ -359,10 +359,15 @@
             panel = await waitFor(async () => {
               const candidate = [...win.document.querySelectorAll('.mf-pane-wrap')].find(n => n.isConnected && n.querySelector('.mf-target-title')?.textContent === item.getField('title') && n.getBoundingClientRect().width > 0);
               if (!candidate) return null;
-              candidate.style.width = width + 'px';
-              candidate.scrollIntoView({ block: 'end' });
-              await Zotero.Promise.delay(150);
-              return candidate.isConnected && candidate.getBoundingClientRect().height > 0 ? candidate : null;
+              candidate.style.maxWidth = width + 'px';
+              candidate.scrollIntoView({ block: 'center', behavior: 'instant' });
+              await Zotero.Promise.delay(850);
+              const bounds = candidate.getBoundingClientRect();
+              const primary = candidate.querySelector('.mf-btn-primary');
+              const button = primary?.getBoundingClientRect();
+              if (!candidate.isConnected || !button || !bounds.height || bounds.top < 0 || bounds.bottom > win.innerHeight) return null;
+              const hit = win.document.elementFromPoint(button.right - 5, button.top + button.height / 2);
+              return primary.contains(hit) ? candidate : null;
             }, 'stable visual fixture ' + name + ' at ' + width);
             const rect = panel.getBoundingClientRect();
             check(rect.width > 0 && rect.height > 0 && panel.isConnected, 'visual fixture detached');
@@ -373,9 +378,9 @@
             canvas.getContext('2d').drawWindow(win, x, y, canvas.width, canvas.height, 'rgb(255,255,255)');
             const bytes = win.atob(canvas.toDataURL('image/png').split(',')[1]);
             await IOUtils.write(PathUtils.join(Zotero.DataDirectory.dir, 'sidebar-' + name + '-' + width + '.png'), Uint8Array.from(bytes, c => c.charCodeAt(0)));
-            evidence.push({ name, width, connected: panel.isConnected, height: rect.height, font: win.getComputedStyle(panel).font, color: win.getComputedStyle(panel).color });
+            evidence.push({ name, width, actualWidth: rect.width, connected: panel.isConnected, height: rect.height, font: win.getComputedStyle(panel).font, color: win.getComputedStyle(panel).color });
           }
-          panel.style.width = '';
+          panel.style.maxWidth = '';
         }
       } finally {
         win.resizeTo(dimensions.width, dimensions.height);

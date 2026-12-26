@@ -2,7 +2,7 @@
 
 # Zotero AtlasFlow
 
-**v0.0.9** · [Download XPI](https://github.com/groele/Zotero-AtlasFlow/releases/download/v0.0.9/zotero-atlasflow-0.0.9.xpi) · [简体中文](README.md) · [Repository](https://github.com/groele/Zotero-AtlasFlow)
+**v0.0.11 development** · v0.0.9 · [Download XPI](https://github.com/groele/Zotero-AtlasFlow/releases/download/v0.0.9/zotero-atlasflow-0.0.9.xpi) · [简体中文](README.md) · [Repository](https://github.com/groele/Zotero-AtlasFlow)
 
 Organize papers, PDF annotations and ideas by research topic. Each excerpt retains its source link and an independent copy for later comparison.
 

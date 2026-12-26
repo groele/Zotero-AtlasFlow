@@ -71,7 +71,7 @@ test('item pane section resolves parent for literature item and sibling PDF, dis
   const container = body.children[0];
 
   // Inspect the rendered content: mind map card displaying name, not expanding nodes
-  const card = container.children.flatMap(c => c.children || []).find(c => c.title?.includes('Deep Learning Survey'));
+  const card = container.children.flatMap(c => c.children).flatMap(c => c.children).find(c => c.className === 'mf-map-card');
   assert.ok(card, 'Mind map card should be rendered');
   assert.equal(card.title, '打开导图：Deep Learning Survey');
 
@@ -86,6 +86,13 @@ test('item pane section resolves parent for literature item and sibling PDF, dis
   const allNodes = node => [node, ...node.children.flatMap(allNodes)];
   const addBtn = allNodes(container).find(c => c.className === 'mf-btn-primary');
   assert.ok(addBtn, 'Add mind map button must be present');
+  const order = container.children.map(node => node.className);
+  assert.ok(order.indexOf('mf-maps-section') < order.indexOf('mf-create-section'));
+  const companion = allNodes(container).find(node => node.attrs['data-mindflow-action'] === 'workspace');
+  let companionMode;
+  f.host.openMindflowAttachment = (att, win, mode) => { companionMode = mode; };
+  companion.click();
+  assert.equal(companionMode, 'window');
 
   // Verify clicking "+ 新增思维导图" invokes openMindFlow with parent paper
   let openOptions = null;
@@ -202,6 +209,7 @@ test('sidebar quick actions follow the selected PDF parent and keep standalone i
   assert.equal(opened[0].mode, 'ai_analyze');
   assert.equal(opened[0].items[0].id, paper.id);
   await action('workspace').click();
+  assert.equal(opened[1].targetMode, 'window');
   await action('import').click();
   await action('blank').click();
   assert.deepEqual(opened.slice(1).map(o => o.mode), ['open', 'import_file', 'create_blank']);
@@ -275,7 +283,7 @@ test('sidebar errors are visible and repeated renders register only one refresh 
   const body = f.doc.createElement('div');
   config.onRender({ body, item: paper });
   config.onRender({ body, item: paper });
-  const actions = body.children[0].children.find(node => node.className === 'mindflow-pane-actions');
+  const actions = body.children[0].children.find(node => node.className === 'mf-reading');
   const ai = actions.children.find(node => node.attrs['data-mindflow-action'] === 'ai');
   f.host.openMindFlow = async () => { throw new Error('simulated open failure'); };
   await ai.click();

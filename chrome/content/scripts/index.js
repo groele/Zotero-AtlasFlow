@@ -575,182 +575,7 @@
       } catch (_) {}
       this.localizedDocs.delete(doc);
     },
-    ensureItemPaneStyles(doc) {
-      if (!doc || doc.getElementById('mindflow-itempane-styles')) return;
-      try {
-        const style = doc.createElementNS
-          ? doc.createElementNS('http://www.w3.org/1999/xhtml', 'style')
-          : doc.createElement('style');
-        style.id = 'mindflow-itempane-styles';
-        style.textContent = `
-          item-pane-custom-section[data-pane*="mindflow-item-pane"],
-          item-pane-custom-section[data-pane*="mindflow-item-pane"] > collapsible-section,
-          item-pane-custom-section[data-pane*="mindflow-item-pane"] [data-type="body"] {
-            min-width: 0;
-            max-width: 100%;
-            box-sizing: border-box;
-          }
-
-          /* Zotero ItemPane Sidenav Icon Rail */
-          item-pane-sidenav .btn[data-pane*="mindflow-item-pane"] {
-            width: 28px !important;
-            height: 28px !important;
-            min-width: 28px !important;
-            padding: 4px !important;
-            overflow: hidden !important;
-            font-size: 0 !important;
-            line-height: 0 !important;
-            color: transparent !important;
-            white-space: nowrap !important;
-            background-image: url("chrome://mindflow/content/icons/mindflow.svg") !important;
-            background-size: 20px 20px !important;
-            background-position: center !important;
-            background-repeat: no-repeat !important;
-          }
-
-          item-pane-sidenav .btn[data-pane*="mindflow-item-pane"] .icon {
-            display: none !important;
-          }
-
-          /* ItemPane Section Header Icon (Native & Custom fallbacks) */
-          /* Note: title::before disabled to avoid phantom whitespace before section title */
-          /* item-pane-custom-section[data-pane*="mindflow-item-pane"] .title::before disabled */
-          item-pane-custom-section[data-pane*="mindflow-item-pane"] .icon,
-          item-pane-custom-section[data-pane*="mindflow-item-pane"] button.header .icon,
-          item-pane-custom-section[data-pane*="mindflow-item-pane"] collapsible-section .icon {
-            content: "" !important;
-            background-image: url("chrome://mindflow/content/icons/mindflow.svg") !important;
-            background-size: 16px 16px !important;
-            background-position: center !important;
-            background-repeat: no-repeat !important;
-            display: inline-block !important;
-            width: 16px !important;
-            height: 16px !important;
-            min-width: 16px !important;
-            min-height: 16px !important;
-            margin-inline-end: 6px !important;
-            vertical-align: middle !important;
-          }
-
-          /* One scoped palette and spacing system for the native item pane. */
-          .mf-pane-wrap {
-            --mf-blue: light-dark(#315f94, #a8c9ef);
-            --mf-green: light-dark(#316d58, #a0d3bb);
-            --mf-amber: light-dark(#7a5d2c, #e3c58d);
-            --mf-line: color-mix(in srgb, currentColor 12%, transparent);
-            --mf-hover: color-mix(in srgb, currentColor 4%, transparent);
-            --mf-muted: var(--fill-secondary, GrayText);
-            display: flex; flex-direction: column; gap: 10px;
-            contain: inline-size; container-type: inline-size;
-            width: 100%; min-width: 0; max-width: 100%;
-            padding: 6px 2px 12px; box-sizing: border-box;
-            font: inherit; line-height: 1.5;
-            color: var(--fill-primary, CanvasText); color-scheme: inherit;
-          }
-          .mf-pane-wrap * { box-sizing: border-box; }
-          .mf-pane-wrap :is(button, select) { font: inherit; min-width: 0; max-width: 100%; }
-          .mf-pane-wrap button { cursor: pointer; border-radius: 5px; }
-          .mf-pane-wrap button:disabled { opacity: .55; cursor: default; }
-          .mf-pane-wrap :is(button, select):focus-visible { outline: 2px solid var(--color-accent, Highlight); outline-offset: 2px; }
-          .mf-pane-wrap .mf-action-status { font-size: 13px; line-height: 1.6; color: var(--mf-muted); }
-          .mf-pane-wrap .mf-action-status:empty { display: none; }
-          .mf-pane-wrap .mf-header-card { display: flex; flex-direction: column; gap: 4px; padding: 0 0 2px; }
-          .mf-pane-wrap .mf-header-top { display: flex; align-items: center; justify-content: space-between; }
-          .mf-pane-wrap .mf-status-badge { font-weight: 600; font-size: 14px; color: var(--fill-primary, CanvasText); }
-          .mf-pane-wrap .mf-status-readonly { color: var(--mf-amber); font-weight: 600; }
-          .mf-pane-wrap .mf-header-meta { color: var(--mf-muted); font-size: 12px; flex-shrink: 0; }
-          .mf-pane-wrap .mf-target-title {
-            display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2;
-            overflow: hidden; overflow-wrap: anywhere; line-height: 1.4; font-size: 12px; color: var(--mf-muted);
-          }
-          .mf-pane-wrap .mf-empty-state { display: flex; flex-direction: column; gap: 4px; }
-          .mf-pane-wrap .mf-empty-title { font-weight: 600; font-size: 14px; color: var(--fill-primary, CanvasText); }
-          .mf-pane-wrap .mf-section-title { font-weight: 600; font-size: 14px; color: var(--fill-primary, CanvasText); margin: 2px 0 0; }
-          .mf-pane-wrap :is(.mf-hint-text, .mf-add-hint, .mf-map-card-meta) { color: var(--mf-muted); font-size: 12px; line-height: 1.5; }
-          .mf-pane-wrap .mf-create-section { display: flex; flex-direction: column; gap: 8px; }
-          .mf-pane-wrap .mf-template-box { display: flex; flex-direction: column; gap: 6px; }
-          .mf-pane-wrap .mf-template-row { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--mf-muted); }
-          .mf-pane-wrap .mf-template-label { flex-shrink: 0; }
-          .mf-pane-wrap .mf-template-select {
-            flex: 1 1 0; width: 0; min-height: 30px; padding: 4px 6px;
-            border: 1px solid var(--mf-line); border-radius: 4px;
-            color: var(--fill-primary, CanvasText); background: transparent; font-size: 13px;
-          }
-          .mf-pane-wrap :is(.mf-btn-primary, .mf-btn-template-create, .mf-tool-btn, .mf-card-btn) {
-            --mf-tone: var(--mf-blue);
-            display: inline-flex; align-items: center; justify-content: center;
-            min-height: 32px; padding: 6px 10px; border-radius: 5px;
-            border: 1px solid color-mix(in srgb, var(--mf-tone) 20%, transparent);
-            background: color-mix(in srgb, var(--mf-tone) 9%, transparent);
-            color: var(--mf-tone); text-align: center; white-space: normal;
-            overflow-wrap: anywhere; text-decoration: none; font-weight: 500; font-size: 13px;
-            transition: background .15s, border-color .15s;
-          }
-          .mf-pane-wrap :is(.mf-btn-primary, .mf-btn-template-create, .mf-tool-btn, .mf-card-btn):hover:not(:disabled) {
-            background: color-mix(in srgb, var(--mf-tone) 16%, transparent);
-            border-color: color-mix(in srgb, var(--mf-tone) 32%, transparent);
-          }
-          .mf-pane-wrap :is(.mf-btn-primary, .mf-btn-template-create, .mf-tool-btn, .mf-card-btn):active:not(:disabled) {
-            background: color-mix(in srgb, var(--mf-tone) 22%, transparent);
-          }
-          .mf-pane-wrap .mf-btn-primary { width: 100%; min-height: 34px; font-size: 13px; font-weight: 500; }
-          .mf-pane-wrap .mf-btn-template-create {
-            --mf-tone: var(--mf-green);
-            width: 100%; min-height: 34px; font-size: 13px; font-weight: 500;
-          }
-          .mf-pane-wrap .mf-divider { height: 1px; border: 0; background: var(--mf-line); margin: 2px 0; }
-          .mf-pane-wrap .mindflow-pane-actions {
-            display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 7px; padding-top: 4px;
-          }
-          .mf-pane-wrap .mindflow-pane-actions .mf-tool-btn {
-            padding: 7px 9px; text-align: center; min-height: 32px; font-size: 13px;
-          }
-          .mf-pane-wrap .mindflow-pane-actions .mf-tool-btn[data-mindflow-action="workbench"],
-          .mf-pane-wrap .mindflow-pane-actions .mf-tool-btn[data-mindflow-action="workspace"] {
-            --mf-tone: var(--mf-blue);
-          }
-          .mf-pane-wrap .mindflow-pane-actions .mf-tool-btn[data-mindflow-action="ai"],
-          .mf-pane-wrap .mindflow-pane-actions .mf-tool-btn[data-mindflow-action="pdf"] {
-            --mf-tone: var(--mf-green);
-          }
-          .mf-pane-wrap .mindflow-pane-actions .mf-tool-btn[data-mindflow-action="import"],
-          .mf-pane-wrap .mindflow-pane-actions .mf-tool-btn[data-mindflow-action="blank"] {
-            --mf-tone: var(--mf-amber);
-          }
-          .mf-pane-wrap .mf-maps-section { display: flex; flex-direction: column; gap: 6px; }
-          .mf-pane-wrap .mf-maps-header { display: flex; align-items: center; justify-content: space-between; }
-          .mf-pane-wrap .mf-maps-title { font-weight: 600; font-size: 14px; }
-          .mf-pane-wrap .mf-btn-refresh {
-            background: transparent; color: var(--mf-muted); border: 0; border-radius: 4px;
-            min-width: 24px; min-height: 24px; padding: 2px 5px; font-size: 14px;
-          }
-          .mf-pane-wrap .mf-btn-refresh:hover { background: var(--mf-hover); }
-          .mf-pane-wrap .mf-maps-list { display: flex; flex-direction: column; max-height: 280px; overflow-y: auto; gap: 6px; }
-          .mf-pane-wrap .mf-map-card {
-            display: flex; flex-direction: column; gap: 6px; padding: 8px 10px;
-            border: 1px solid var(--mf-line); border-radius: 5px;
-            background: color-mix(in srgb, currentColor 2%, transparent);
-          }
-          .mf-pane-wrap .mf-map-card:hover { border-color: color-mix(in srgb, currentColor 24%, transparent); }
-          .mf-pane-wrap .mf-map-card-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
-          .mf-pane-wrap .mf-map-name { font-weight: 500; font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-          .mf-pane-wrap .mf-map-card-meta { font-size: 12px; color: var(--mf-muted); }
-          .mf-pane-wrap .mf-map-card-actions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 2px; }
-          .mf-pane-wrap .mf-card-btn { min-height: 26px; padding: 3px 6px; font-size: 12px; }
-          .mf-pane-wrap .mf-card-btn[data-l10n-id="mindflow-item-pane-card-open"] { --mf-tone: var(--mf-blue); }
-          .mf-pane-wrap .mf-card-btn[data-l10n-id="mindflow-item-pane-card-export"] { --mf-tone: var(--mf-amber); }
-          .mf-pane-wrap .mf-card-btn[data-l10n-id="mindflow-item-pane-card-locate"] { --mf-tone: var(--mf-green); }
-          @container (max-width: 210px) {
-            .mf-pane-wrap .mindflow-pane-actions { grid-template-columns: minmax(0, 1fr); }
-            .mf-pane-wrap .mf-map-card-actions { grid-template-columns: minmax(0, 1fr); }
-          }
-        `;
-        (doc.head || doc.documentElement)?.appendChild(style);
-      } catch (e) {
-        Zotero.logError?.('[AtlasFlow] Failed to inject itemPane styles: ' + e);
-      }
-    },
+    ensureItemPaneStyles(doc) { mfItemPane.ensureItemPaneStyles(doc); },
 
     init() {
       this._lifecycleActive = true;
@@ -888,67 +713,22 @@
       if (selectedItem && Number(selectedItem.parentItemID) === Number(target.id) && this.isPanePdfAttachment(selectedItem)) return true;
       return Boolean(target?.getAttachments?.().some((id) => this.isPanePdfAttachment(Zotero.Items.get(id))));
     },
-
-    createPaneTemplateSection(createEl, isEditable, T) {
-      const createSection = createEl('div', 'mf-create-section');
-      const sectionTitle = createEl('div', 'mf-section-title', T('快速新建导图', 'Quick create map'));
-      sectionTitle.setAttribute('data-l10n-id', 'mindflow-item-pane-quick-create-title');
-      createSection.appendChild(sectionTitle);
-      const templateBox = createEl('div', 'mf-template-box');
-      const templateRow = createEl('div', 'mf-template-row');
-      const templateLabel = createEl('span', 'mf-template-label', T('导图模板', 'Template'));
-      templateLabel.setAttribute('data-l10n-id', 'mindflow-item-pane-template-label');
-      templateRow.appendChild(templateLabel);
-      const templateSelect = createEl('select', 'mf-template-select');
-      templateSelect.setAttribute('aria-label', T('导图模板', 'Map template'));
-      templateSelect.setAttribute('data-l10n-id', 'mindflow-item-pane-template-select');
-      for (const t of [
-        { id: 'imrad', name: T('经典论文框架 (IMRaD 结构)', 'Research paper (IMRaD)') },
-        { id: 'review', name: T('文献对比与综述导图', 'Literature comparison and review') },
-        { id: 'critical', name: T('批判性精读导图', 'Critical reading') },
-        { id: 'outline', name: T('极简结构大纲', 'Minimal outline') },
-        { id: 'blank', name: T('空白思维导图', 'Blank map') },
-      ]) {
-        const opt = createEl('option', '', t.name);
-        opt.value = t.id;
-        templateSelect.appendChild(opt);
-      }
-      templateRow.appendChild(templateSelect);
-      templateBox.appendChild(templateRow);
-      templateBox.appendChild(createEl('div', 'mf-hint-text', T('选择预设学术模板，一键生成结构化文献研读导图', 'Select an academic template to generate a structured map')));
-      const templateCreateBtn = createEl('button', 'mf-btn-template-create', !isEditable ? T('文献只读，无法按模板生成', 'Read-only item, cannot generate') : T('按所选模板生成导图', 'Generate map from template'));
-      templateCreateBtn.setAttribute('data-l10n-id', 'mindflow-item-pane-template-create');
-      templateCreateBtn.type = 'button';
-      if (!isEditable) {
-        templateCreateBtn.disabled = true;
-        templateCreateBtn.setAttribute('aria-disabled', 'true');
-        templateCreateBtn.title = T('当前文献为只读（或在回收站中）', 'This item is read-only or in Trash');
-      }
-      templateBox.appendChild(templateCreateBtn);
-      createSection.appendChild(templateBox);
-      return { createSection, templateSelect, templateCreateBtn };
-    },
     registerItemPaneSection() {
       if (typeof Zotero.ItemPaneManager?.registerSection !== 'function') return;
       try {
         const sectionStates = new WeakMap();
         let renderItemPaneAsync = null;
         let lastPaneBody = null;
-        let lastPaneTarget = null;
-        let lastPaneItem = null;
-        let lastPaneActions = [];
-        const disablePaneActions = (target, selectedItem) => {
-          const editable = this.isPaneTargetEditable(target);
-          const hasPDF = target ? this.hasPaneTargetPDF(target, selectedItem) : false;
-          for (const action of lastPaneActions) {
-            if (action.id === 'ai') action.button.disabled = !target;
-            else if (action.id === 'pdf') action.button.disabled = !target || !hasPDF;
-            else if (action.id === 'create' || action.id === 'template' || action.id === 'export') {
-              action.button.disabled = !target || !editable;
-              if (!target || !editable) action.button.setAttribute?.('aria-disabled', 'true');
-              else action.button.removeAttribute?.('aria-disabled');
-            }
+        const selections = new WeakMap();
+        const select = (body, target, item) => {
+          let selection = selections.get(body);
+          if (!selection) {
+            selection = { target: { current: null }, item: { current: null }, actions: [] };
+            selections.set(body, selection);
           }
+          selection.target.current = target;
+          selection.item.current = target ? item : null;
+          return selection;
         };
         if (!this._itemPaneStates) this._itemPaneStates = new Set();
         const icon = `${CHROME_ROOT}icons/mindflow.svg`;
@@ -1036,6 +816,8 @@
               this._itemPaneStates.delete(state);
             }
             sectionStates.delete(body);
+            selections.delete(body);
+            if (body === lastPaneBody) lastPaneBody = null;
           },
           onItemChange: ({ doc, body, item, setEnabled }) => {
             const document = doc || body?.ownerDocument;
@@ -1051,9 +833,11 @@
               state.targetID = target?.id || null;
               state.renderVersion++;
             }
-            lastPaneTarget = target;
-            lastPaneItem = target ? item : null;
-            disablePaneActions(target, item);
+            const activeBody = body || lastPaneBody;
+            if (activeBody) {
+              const selection = select(activeBody, target, item);
+              mfItemPane.syncPaneActionStates(selection.actions, target, item);
+            }
             if (!body && lastPaneBody && target && renderItemPaneAsync) {
               void renderItemPaneAsync({ doc, body: lastPaneBody, item, setSectionSummary: null });
             }
@@ -1072,14 +856,13 @@
               this.resolveContextSelection(win, document)
             ));
             lastPaneBody = body;
-            lastPaneTarget = target;
-            lastPaneItem = target ? item : null;
+            const selection = select(body, target, item);
             let state = sectionStates.get(body);
             if (!state) {
               state = { itemKey: target?.key || null, libraryID: target?.libraryID || null, targetID: target?.id || null, window: win, renderVersion: 0, saving: false };
               state.refresh = () => renderItemPaneAsync?.({
                 doc, body,
-                item: lastPaneTarget ? (lastPaneItem || lastPaneTarget) : null,
+                item: selection.item.current || selection.target.current,
                 setSectionSummary,
               });
               sectionStates.set(body, state);
@@ -1094,42 +877,10 @@
               void renderItemPaneAsync({ doc, body, item, setSectionSummary });
               return;
             }
-            lastPaneActions = [];
-            state?.renderAbort?.abort();
-            const Controller = getAbortControllerClass();
-            const renderCtrl = Controller ? new Controller() : null;
-            if (state) state.renderAbort = renderCtrl;
-            const listenerOpts = renderCtrl?.signal ? { signal: renderCtrl.signal } : undefined;
-            const maps = target ? this.getMindflowAttachments(target) : [];
-            const totalMaps = maps.length;
-            setSectionSummary?.(totalMaps ? String(totalMaps) : this.paneText('展开后快速新建', 'Create quickly'));
-            body.replaceChildren();
-            if (state) { state.paneSignature = null; state.paneActions = []; }
-            const html = 'http://www.w3.org/1999/xhtml';
-            const createEl = (tag, className = '', text = null) => {
-              const el = document.createElementNS ? document.createElementNS(html, tag) : document.createElement(tag);
-              if (className) el.className = className;
-              if (text !== null && text !== undefined) el.textContent = text;
-              return el;
-            };
-            const fallback = createEl('div', 'mf-pane-wrap mf-pane-fallback');
-            const primaryBtn = createEl('button', 'mf-btn-primary', target
-              ? (totalMaps > 0 ? this.paneText('打开思维导图工作台', 'Open map workspace') : this.paneText('一键生成文献思维导图', 'Create a map for this item'))
-              : this.paneText('新建空白思维导图', 'New blank map'));
-            primaryBtn.type = 'button';
-            primaryBtn.disabled = Boolean(state?.saving);
-            primaryBtn.addEventListener('click', async () => {
-              if (primaryBtn.disabled) return;
-              primaryBtn.disabled = true;
-              try {
-                if (target && totalMaps > 0 && maps[0]) await this.openMindflowAttachment(maps[0], win);
-                else if (target) await this.openMindFlow({ mode: 'create_from_selection', items: [target], forceNew: false }, win);
-                else await this.openMindFlow({ mode: 'create_blank', forceNew: true }, win);
-                await state?.refresh?.();
-              } finally { primaryBtn.disabled = false; }
-            }, listenerOpts);
-            fallback.appendChild(primaryBtn);
-            body.appendChild(fallback);
+            selection.actions.length = 0;
+            setSectionSummary?.('');
+            mfItemPane.renderItemPaneFallback({ document, body, target: null, totalMaps: 0,
+              maps: [], state, host: this, win, Zotero });
           },
           onAsyncRender: renderItemPaneAsync = async ({ doc, body, item, setSectionSummary }) => {
             if (!body) return;
@@ -1142,10 +893,9 @@
               this.resolveContextSelection(win, document)
             ));
             lastPaneBody = body;
-            lastPaneTarget = target;
-            lastPaneItem = target ? item : null;
+            const selection = select(body, target, item);
             if (!target) {
-              disablePaneActions(null, null);
+              mfItemPane.syncPaneActionStates(selection.actions, null, null);
               return;
             }
 
@@ -1156,397 +906,13 @@
               state.libraryID = target.libraryID || null;
               state.targetID = target.id || null;
             }
-            const renderVersion = state ? ++state.renderVersion : 0;
-            const html = 'http://www.w3.org/1999/xhtml';
-            const createEl = (tag, className = '', text = null) => {
-              const el = document.createElementNS
-                ? document.createElementNS(html, tag)
-                : document.createElement(tag);
-              if (className) el.className = className;
-              if (text !== null && text !== undefined) {
-                el.textContent = text;
-              }
-              return el;
-            };
-
-            const maps = this.getMindflowAttachments(target);
-            const totalMaps = maps.length;
-            const isEditable = this.isPaneTargetEditable(target);
-            const hasPDF = this.hasPaneTargetPDF(target, item);
-
-            const signature = JSON.stringify([
-              target.id, target.getField?.('title') || '', item?.id || null, isEditable, hasPDF, this.paneText('zh', 'en'),
-              maps.map(att => [att.id, att.dateModified || '', att.getField?.('title') || att.attachmentFilename || '']),
-              (target.getAttachments?.() || []).length,
-            ]);
-            if (state && state.paneSignature === signature && body.children?.length > 0 && body.children[0]?.className === 'mf-pane-wrap') {
-              lastPaneActions = Array.isArray(state.paneActions) ? state.paneActions : lastPaneActions;
-              disablePaneActions(target, item);
-              return;
-            }
-            if (state && renderVersion !== state.renderVersion) return;
-            state?.renderAbort?.abort();
-            const Controller = getAbortControllerClass();
-            const renderCtrl = Controller ? new Controller() : null;
-            if (state) state.renderAbort = renderCtrl;
-            const listenerOpts = renderCtrl?.signal ? { signal: renderCtrl.signal } : undefined;
-            lastPaneActions = [];
-            body.replaceChildren();
-            if (state) {
-              state.paneSignature = null;
-              state.paneActions = [];
-            }
-
-            setSectionSummary?.(totalMaps ? String(totalMaps) : this.paneText('展开后快速新建', 'Create quickly'));
-
-            const wrapper = createEl('div', 'mf-pane-wrap');
-            const T = (zh, en) => this.paneText(zh, en);
-            if (totalMaps > 0) wrapper.setAttribute('data-has-maps', 'true');
-            const actionStatus = createEl('div', 'mf-action-status');
-            actionStatus.setAttribute?.('role', 'status');
-            wrapper.appendChild(actionStatus);
-
-            // 1. Header Card with Status Badge (Matching TaskFlow top status)
-            const headerCard = createEl('div', 'mf-header-card');
-            const headerTop = createEl('div', 'mf-header-top');
-
-            const statusBadge = createEl('span', `mf-status-badge ${!isEditable ? 'mf-status-readonly' : (totalMaps > 0 ? 'mf-status-active' : 'mf-status-empty')}`);
-            if (!isEditable) {
-              statusBadge.textContent = T('只读文献', 'Read-only');
-              statusBadge.setAttribute('data-l10n-id', 'mindflow-item-pane-readonly-badge');
-            } else {
-              statusBadge.textContent = totalMaps > 0 ? `${T('已关联导图', 'Linked maps')} (${totalMaps})` : T('暂无导图', 'No maps yet');
-              statusBadge.setAttribute('data-l10n-id', totalMaps > 0 ? 'mindflow-item-pane-linked-maps-title' : 'mindflow-item-pane-no-map');
-            }
-            headerTop.appendChild(statusBadge);
-
-            const metaIndicator = createEl('span', 'mf-header-meta', hasPDF ? T('PDF 就绪', 'PDF ready') : T('无 PDF', 'No PDF'));
-            metaIndicator.setAttribute('data-l10n-id', hasPDF ? 'mindflow-item-pane-pdf-ready' : 'mindflow-item-pane-pdf-missing');
-            headerTop.appendChild(metaIndicator);
-            headerCard.appendChild(headerTop);
-
-            const paperTitle = target.getField?.('title') || this.paneText('未命名文献', 'Untitled item');
-            const targetTitleEl = createEl('div', 'mf-target-title', paperTitle);
-            targetTitleEl.title = paperTitle;
-            headerCard.appendChild(targetTitleEl);
-            wrapper.appendChild(headerCard);
-
-            // 2. Primary Action Button (Matching TaskFlow top capsule "+ 添加到论文研读")
-            const primaryBtn = createEl('button', 'mf-btn-primary');
-            primaryBtn.type = 'button';
-            if (!isEditable) {
-              primaryBtn.disabled = true;
-              primaryBtn.setAttribute('aria-disabled', 'true');
-              primaryBtn.textContent = T('文献只读，无法新增导图', 'Read-only item, cannot add map');
-              primaryBtn.title = T('当前文献为只读（或在回收站中）', 'This item is read-only or in Trash');
-            } else {
-              primaryBtn.disabled = false;
-              primaryBtn.removeAttribute('aria-disabled');
-              primaryBtn.textContent = totalMaps > 0 ? T('＋ 按所选模板新增导图', '＋ Add map with template') : T('＋ 一键生成文献思维导图', '＋ Create map for this item');
-              primaryBtn.setAttribute('data-l10n-id', totalMaps > 0 ? 'mindflow-item-pane-add-from-template' : 'mindflow-item-pane-generate-map');
-            }
-            wrapper.appendChild(primaryBtn);
-            lastPaneActions.push({ id: 'create', button: primaryBtn });
-
-            const primaryHint = createEl('div', 'mf-add-hint', !isEditable
-              ? T('当前文献为只读（或在回收站中），导图仅保存在本地工作区，不会写入附件。', 'This item is read-only or in Trash. Maps are kept in local workspace and will not be saved as attachments.')
-              : T('点击即可创建思维导图并关联当前文献 · 支持双向同步', 'Click to create a mind map linked to this item · syncs automatically'));
-            primaryHint.setAttribute('data-l10n-id', !isEditable ? 'mindflow-item-pane-readonly-hint' : 'mindflow-item-pane-choose-template-hint');
-            wrapper.appendChild(primaryHint);
-
-            // 3. Quick Create Map Section
-            const { createSection, templateSelect, templateCreateBtn } = this.createPaneTemplateSection(createEl, isEditable, T);
-            wrapper.appendChild(createSection);
-            lastPaneActions.push({ id: 'template', button: templateCreateBtn });
-
-            const makeGenerateHandler = (button) => async (e = {}) => {
-              e.preventDefault?.(); e.stopPropagation?.();
-              const currentTarget = lastPaneTarget;
-              if (button.disabled || !currentTarget || !this.isPaneTargetEditable(currentTarget)) return;
-              button.disabled = true;
-              try {
-                const currentMaps = this.getMindflowAttachments(currentTarget);
-                await this.openMindFlow({
-                  mode: 'create_from_selection',
-                  items: [currentTarget],
-                  template: templateSelect.value || 'imrad',
-                  forceNew: currentMaps.length > 0,
-                }, win);
-                state?.refresh?.();
-              } catch (err) {
-                Zotero.logError?.('[AtlasFlow] Create map failed: ' + err);
-              } finally {
-                const latestTarget = lastPaneTarget;
-                const latestEditable = this.isPaneTargetEditable(latestTarget);
-                button.disabled = !latestTarget || !latestEditable;
-                if (!latestTarget || !latestEditable) button.setAttribute?.('aria-disabled', 'true');
-                else button.removeAttribute?.('aria-disabled');
-              }
-            };
-            primaryBtn.addEventListener('click', makeGenerateHandler(primaryBtn), listenerOpts);
-            templateCreateBtn.addEventListener('click', makeGenerateHandler(templateCreateBtn), listenerOpts);
-            // Divider before action grid
-            wrapper.appendChild(createEl('div', 'mf-divider'));
-
-            // 4. Action Buttons Grid (2 Columns, matching TaskFlow td-action-grid)
-            const toolsGrid = createEl('div', 'mindflow-pane-actions');
-
-            const toolWorkbench = createEl('button', 'mf-tool-btn', T('导图工作台', 'Workspace'));
-            toolWorkbench.type = 'button';
-            toolWorkbench.setAttribute('data-l10n-id', 'mindflow-item-pane-action-workbench');
-            toolWorkbench.setAttribute('data-mindflow-action', 'workbench');
-            toolWorkbench.title = T('进入 AtlasFlow 总工作台，查看和管理已有导图', 'Open the AtlasFlow workspace to browse and manage maps');
-            toolWorkbench.addEventListener('click', async (e = {}) => {
-              e.preventDefault?.(); e.stopPropagation?.();
-              if (toolWorkbench.disabled) return;
-              toolWorkbench.disabled = true;
-              try {
-                await this.openMindFlow({ mode: 'open', targetMode: 'tab' }, win);
-              } catch (error) {
-                Zotero.logError?.('[AtlasFlow] Open workbench failed: ' + error);
-                actionStatus.textContent = this.paneText('操作失败，请重试。', 'The action failed. Please try again.');
-              } finally {
-                toolWorkbench.disabled = false;
-              }
-            }, listenerOpts);
-            toolsGrid.appendChild(toolWorkbench);
-
-            const toolSubwin = createEl('button', 'mf-tool-btn', T('伴读窗口', 'Companion'));
-            toolSubwin.setAttribute('data-l10n-id', 'mindflow-item-pane-action-companion');
-            toolSubwin.type = 'button';
-            toolSubwin.setAttribute?.('data-mindflow-action', 'workspace');
-            toolSubwin.title = T('打开轻量独立窗口，适合与 PDF 左右分屏伴读对照', 'Open a compact window to read side by side with the PDF');
-            toolSubwin.addEventListener('click', (e = {}) => {
-              e.preventDefault?.(); e.stopPropagation?.();
-              try {
-                const currentTarget = lastPaneTarget;
-                const currentMaps = currentTarget ? this.getMindflowAttachments(currentTarget) : [];
-                if (currentMaps.length > 0 && currentMaps[0]) {
-                  this.openMindflowAttachment(currentMaps[0], win);
-                } else {
-                  this.openMindFlow({ mode: 'open' }, win);
-                }
-              } catch (err) {
-                Zotero.logError?.('[AtlasFlow] Open standalone window failed: ' + err);
-              }
-            }, listenerOpts);
-            toolsGrid.appendChild(toolSubwin);
-
-            const toolAi = createEl('button', 'mf-tool-btn', T('AI 论文精读', 'AI Reading'));
-            toolAi.setAttribute('data-l10n-id', 'mindflow-item-pane-action-ai');
-            toolAi.type = 'button';
-            toolAi.disabled = false;
-            toolAi.setAttribute?.('data-mindflow-action', 'ai');
-            toolAi.title = T('为本文献启动 AI 智能精读与思维导图生成', 'Start AI reading and map generation for this item');
-            toolAi.addEventListener('click', async (e = {}) => {
-              e.preventDefault?.(); e.stopPropagation?.();
-              const currentTarget = lastPaneTarget;
-              if (toolAi.disabled || !currentTarget) return;
-              toolAi.disabled = true;
-              try {
-                await this.openMindFlow({ mode: 'ai_analyze', items: [currentTarget] }, win);
-              } catch (err) {
-                Zotero.logError?.('[AtlasFlow] AI analyze action failed: ' + err);
-                actionStatus.textContent = this.paneText('操作失败，请重试。', 'The action failed. Please try again.');
-              } finally {
-                toolAi.disabled = !lastPaneTarget;
-              }
-            }, listenerOpts);
-            toolsGrid.appendChild(toolAi);
-            lastPaneActions.push({ id: 'ai', button: toolAi, hasPDF: true });
-
-            if (hasPDF) {
-              const toolPdf = createEl('button', 'mf-tool-btn mf-tool-btn-pdf', T('打开 PDF', 'Open PDF'));
-              toolPdf.setAttribute('data-l10n-id', 'mindflow-item-pane-action-pdf');
-              toolPdf.type = 'button';
-              toolPdf.disabled = false;
-              toolPdf.setAttribute?.('data-mindflow-action', 'pdf');
-              toolPdf.title = T('在 Zotero 内置阅读器中打开本文献的 PDF 全文', 'Open this item\'s PDF in the Zotero reader');
-              toolPdf.addEventListener('click', async (e = {}) => {
-                e.preventDefault?.(); e.stopPropagation?.();
-                const currentTarget = lastPaneTarget;
-                if (toolPdf.disabled || !currentTarget) return;
-                const currentItem = lastPaneItem;
-                const pdfTarget = currentItem && Number(currentItem.parentItemID) === Number(currentTarget.id) && this.isPanePdfAttachment(currentItem)
-                  ? currentItem
-                  : currentTarget;
-                toolPdf.disabled = true;
-                try {
-                  if (!await openPDFForItem(pdfTarget, win)) throw new Error('PDF could not be opened');
-                  actionStatus.textContent = '';
-                  actionStatus.removeAttribute('data-l10n-id');
-                } catch (error) {
-                  Zotero.logError?.('[AtlasFlow] Sidebar PDF open failed: ' + error);
-                  actionStatus.textContent = T('无法打开 PDF，请检查附件是否已下载。', 'Unable to open the PDF. Check that the attachment has been downloaded.');
-                  actionStatus.setAttribute('data-l10n-id', 'mindflow-item-pane-pdf-open-failed');
-                } finally {
-                  const latestTarget = lastPaneTarget;
-                  toolPdf.disabled = !latestTarget || !this.hasPaneTargetPDF(latestTarget, lastPaneItem);
-                }
-              }, listenerOpts);
-              toolsGrid.appendChild(toolPdf);
-              lastPaneActions.push({ id: 'pdf', button: toolPdf, hasPDF: true });
-            }
-
-            const toolImport = createEl('button', 'mf-tool-btn', T('导入导图', 'Import Map'));
-            toolImport.setAttribute('data-l10n-id', 'mindflow-item-pane-action-import');
-            toolImport.type = 'button';
-            toolImport.disabled = false;
-            toolImport.setAttribute?.('data-mindflow-action', 'import');
-            toolImport.title = T('导入 AtlasFlow、JSON、Markdown 或 OPML 导图文件', 'Import a AtlasFlow, JSON, Markdown, or OPML map file');
-            toolImport.addEventListener('click', async (e = {}) => {
-              e.preventDefault?.(); e.stopPropagation?.();
-              await this.openMindFlow({ mode: 'import_file' }, win);
-            }, listenerOpts);
-            toolsGrid.appendChild(toolImport);
-
-            const toolBlank = createEl('button', 'mf-tool-btn', T('独立空白导图', 'Blank Map'));
-            toolBlank.setAttribute('data-l10n-id', 'mindflow-item-pane-action-blank');
-            toolBlank.type = 'button';
-            toolBlank.disabled = false;
-            toolBlank.setAttribute?.('data-mindflow-action', 'blank');
-            toolBlank.title = T('新建不绑定本文献的独立空白思维导图', 'Create a blank map that is not linked to this item');
-            toolBlank.addEventListener('click', async (e = {}) => {
-              e.preventDefault?.(); e.stopPropagation?.();
-              await this.openMindFlow({ mode: 'create_blank', forceNew: true }, win);
-            }, listenerOpts);
-            toolsGrid.appendChild(toolBlank);
-            wrapper.appendChild(toolsGrid);
-
-            // 5. Maps Section or Empty Guide
-            if (totalMaps > 0) {
-              const mapsSection = createEl('div', 'mf-maps-section');
-              const mapsHeader = createEl('div', 'mf-maps-header');
-              mapsHeader.appendChild(createEl('span', 'mf-maps-title', `${T('关联导图', 'Linked maps')} (${totalMaps})`));
-
-              const refreshBtn = createEl('button', 'mf-btn-refresh', '↻');
-              refreshBtn.type = 'button';
-              refreshBtn.title = T('刷新列表', 'Refresh list');
-              refreshBtn.setAttribute('aria-label', refreshBtn.title);
-              refreshBtn.addEventListener('click', (e) => {
-                e.preventDefault(); e.stopPropagation();
-                state?.refresh?.();
-              }, listenerOpts);
-              mapsHeader.appendChild(refreshBtn);
-              mapsSection.appendChild(mapsHeader);
-
-              const mapsList = createEl('div', 'mf-maps-list');
-              if (maps[0]) {
-                const firstTitle = String(maps[0].getField?.('title') || maps[0].attachmentFilename || T('思维导图', 'Mind map'))
-                  .replace(/\s*\((?:MindFlow|AtlasFlow)\s*导图源文件\)$/i, '')
-                  .replace(/\.mindflow$/i, '').trim();
-                mapsList.title = T(`打开导图：${firstTitle}`, `Open map: ${firstTitle}`);
-                mapsList.addEventListener('click', (e = {}) => {
-                  if (e.target?.closest?.('button')) return;
-                  this.openMindflowAttachment(maps[0], win);
-                }, listenerOpts);
-              }
-              for (const att of maps) {
-                const rawTitle = att.getField?.('title') || att.attachmentFilename || T('思维导图', 'Mind map');
-                const cleanTitle = String(rawTitle)
-                  .replace(/\s*\((?:MindFlow|AtlasFlow)\s*导图源文件\)$/i, '')
-                  .replace(/\.mindflow$/i, '')
-                  .trim() || String(rawTitle);
-
-                const card = createEl('div', 'mf-map-card');
-                card.title = T(`打开导图：${cleanTitle}`, `Open map: ${cleanTitle}`);
-                card.addEventListener('click', (e) => {
-                  if (e?.target?.closest?.('button')) return;
-                  e?.preventDefault?.();
-                  e?.stopPropagation?.();
-                  this.openMindflowAttachment(att, win);
-                }, listenerOpts);
-
-                const cardTop = createEl('div', 'mf-map-card-top');
-                const cardName = createEl('span', 'mf-map-name', cleanTitle);
-                cardName.title = cleanTitle;
-                cardTop.appendChild(cardName);
-                card.appendChild(cardTop);
-
-                if (att.dateModified) {
-                  try {
-                    const d = new Date(att.dateModified);
-                    const metaTime = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
-                    card.appendChild(createEl('div', 'mf-map-card-meta', T(`修改于：${metaTime}`, `Modified ${metaTime}`)));
-                  } catch (_) {}
-                }
-
-                const cardActions = createEl('div', 'mf-map-card-actions');
-
-                const openBtn = createEl('button', 'mf-card-btn mf-card-btn-primary', T('打开', 'Open'));
-                openBtn.setAttribute('data-l10n-id', 'mindflow-item-pane-card-open');
-                openBtn.type = 'button';
-                openBtn.title = T('在工作台中打开并编辑此思维导图', 'Open and edit this map in the workspace');
-                openBtn.addEventListener('click', async (e) => {
-                  e.preventDefault(); e.stopPropagation();
-                  if (openBtn.disabled) return;
-                  openBtn.disabled = true;
-                  try {
-                    await this.openMindflowAttachment(att, win);
-                  } catch (err) {
-                    Zotero.logError?.('[AtlasFlow] Open map attachment failed: ' + err);
-                  } finally {
-                    openBtn.disabled = false;
-                  }
-                }, listenerOpts);
-                cardActions.appendChild(openBtn);
-
-                const exportBtn = createEl('button', 'mf-card-btn', T('导出大纲', 'Export Outline'));
-                exportBtn.setAttribute('data-l10n-id', 'mindflow-item-pane-card-export');
-                exportBtn.type = 'button';
-                if (!isEditable) {
-                  exportBtn.disabled = true;
-                  exportBtn.setAttribute('aria-disabled', 'true');
-                  exportBtn.title = T('当前文献处于只读库或回收站中，无法导出大纲笔记', 'Parent item is read-only or in Trash, cannot export outline note');
-                  exportBtn.setAttribute('aria-label', exportBtn.title);
-                } else {
-                  exportBtn.removeAttribute('aria-disabled');
-                  exportBtn.title = T('将思维导图结构一键导出为 Zotero 文献子笔记', 'Export the map outline as a Zotero child note');
-                }
-                exportBtn.addEventListener('click', async (e) => {
-                  e.preventDefault(); e.stopPropagation();
-                  const currentTarget = lastPaneTarget;
-                  const currentEditable = this.isPaneTargetEditable(currentTarget);
-                  if (exportBtn.disabled || !currentTarget || !currentEditable) return;
-                  exportBtn.disabled = true;
-                  try {
-                    await this.exportAttachmentToNote(att, win);
-                  } catch (err) {
-                    Zotero.logError?.('[AtlasFlow] Export attachment to note failed: ' + err);
-                  } finally {
-                    const latestTarget = lastPaneTarget;
-                    const latestEditable = this.isPaneTargetEditable(latestTarget);
-                    exportBtn.disabled = !latestTarget || !latestEditable;
-                    if (latestTarget && latestEditable) exportBtn.removeAttribute('aria-disabled');
-                    else exportBtn.setAttribute('aria-disabled', 'true');
-                  }
-                }, listenerOpts);
-                cardActions.appendChild(exportBtn);
-                lastPaneActions.push({ id: 'export', button: exportBtn });
-
-                const locateBtn = createEl('button', 'mf-card-btn', T('定位附件', 'Locate Attachment'));
-                locateBtn.setAttribute('data-l10n-id', 'mindflow-item-pane-card-locate');
-                locateBtn.type = 'button';
-                locateBtn.title = T('在文献库列表中定位并选中此思维导图附件', 'Select this map attachment in the item list');
-                locateBtn.addEventListener('click', (e) => {
-                  e.preventDefault(); e.stopPropagation();
-                  try {
-                    const mainWin = Zotero.getMainWindow?.();
-                    mainWin?.ZoteroPane?.selectItem?.(att.id);
-                  } catch (err) {
-                    Zotero.logError?.('[AtlasFlow] Locate attachment failed: ' + err);
-                  }
-                }, listenerOpts);
-                cardActions.appendChild(locateBtn);
-
-                card.appendChild(cardActions);
-                mapsList.appendChild(card);
-              }
-              mapsSection.appendChild(mapsList);
-              wrapper.appendChild(mapsSection);
-            }
-            body.appendChild(wrapper);
-            if (state) { state.paneSignature = signature; state.paneActions = lastPaneActions; }
+            await mfItemPane.renderItemPaneContent({
+              document, body, target, item, state, host: this, win, Zotero, T, setSectionSummary,
+              openPDFForItem,
+              lastPaneTargetRef: selection.target,
+              lastPaneItemRef: selection.item,
+              lastPaneActions: selection.actions,
+            });
           },
         });
       } catch (error) {
@@ -2493,7 +1859,7 @@
     /**
      * Read and load a .mindflow attachment file directly into AtlasFlow
      */
-    async openMindflowAttachment(attItem, targetWindow = null) {
+    async openMindflowAttachment(attItem, targetWindow = null, targetMode = undefined) {
       try {
         if (!isMindFlowAttachment(attItem) || attItem.deleted) return false;
         const filePath = await attItem.getFilePathAsync?.();
@@ -2540,7 +1906,7 @@
           }
           this.openMindFlow(
             {
-              mode: 'open_document',
+              mode: 'open_document', targetMode,
               doc: docData,
               openedAttachmentKey: attItem.key,
               openedAttachmentLibraryID: attItem.libraryID,
