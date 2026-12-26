@@ -51,11 +51,11 @@ test('snapshot format, allowlist, integrity and profile isolation',async t=>{
   await storage.workspaceStorage('setMany',{items:{mindflow_app_settings:'{"password":"private"}',mindflow_pending_abc:'token'}});
   const id=await api.save();
   const {snapshots}=await api.details();
-  assert.ok(snapshots.startsWith(path.join(folder,'AtlasFlow','backups')));
+  assert.equal(snapshots,path.join(folder,'AtlasFlow'));
   const manifest=JSON.parse(await fs.readFile(path.join(snapshots,id,'manifest.json')));
   assert.equal(manifest.plugin,'AtlasFlow');
   assert.equal(manifest.addonId,'mindflow@groele.org');
-  const payload=path.join(snapshots,id,'data','workspace.json');
+  const payload=path.join(snapshots,id,'workspace.json');
   const raw=await fs.readFile(payload,'utf8');
   assert.doesNotMatch(raw,/private|pending|token|password/);
   assert.equal((await api.verify(id))[0].id,'doc_a');

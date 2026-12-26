@@ -16,7 +16,7 @@
   "githubDescription": "Map research topics, link PDF annotations and organize evidence in Zotero. Part of Zotero Flow.",
   "repository": "https://github.com/groele/Zotero-AtlasFlow",
   "addonID": "mindflow@groele.org",
-  "version": "0.0.14",
-  "releaseStatus": "released",
+  "version": "0.0.15",
+  "releaseStatus": "unreleased",
   "license": "MIT"
 }

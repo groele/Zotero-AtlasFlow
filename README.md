@@ -2,7 +2,7 @@
 
 # Zotero AtlasFlow · 知图
 
-**v0.0.14** · [下载 XPI](https://github.com/groele/Zotero-AtlasFlow/releases/download/v0.0.14/zotero-atlasflow-0.0.14.xpi) · [English](README.en.md) · [项目仓库](https://github.com/groele/Zotero-AtlasFlow)
+**v0.0.15** · [下载 XPI](https://github.com/groele/Zotero-AtlasFlow/releases/download/v0.0.14/zotero-atlasflow-0.0.14.xpi) · [English](README.en.md) · [项目仓库](https://github.com/groele/Zotero-AtlasFlow)
 
 以研究专题为入口，整理文献、PDF 批注和自己的判断。每条证据保留出处和独立摘录，便于回到原文核对。
 
