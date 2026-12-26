@@ -1,3 +1,4 @@
+import { selectedResearchSources, researchSources } from '../../../../src/common/researchScope';
 import React, { useState } from 'react';
 import type {
   ResearchSourceSelection, ResearchModelSelection, ResearchReasoningLevel,
@@ -5,7 +6,7 @@ import type {
 } from '../../services/zotero/researchAnalysis';
 import { getResearchTemplate } from '../../services/zotero/researchTemplates';
 import { defaultResearchPresetConfig, type ResearchPresetConfig } from '../../services/zotero/researchPresets';
-import { getProgressPercent, getLiveStatus } from './aiResearchModalUtils';
+import { getProgressPercent, getLiveStatus, focusUnavailableReason, text } from './aiResearchModalUtils';
 import type { AIResearchModalProps } from './aiResearchModalUtils';
 
 export const useAIResearchModal = ({
@@ -39,70 +40,50 @@ export const useAIResearchModal = ({
     abstract: true, pdf: true, notes: false, highlights: false, comments: false,
   });
   const scope = preview?.sourceScope;
-  const isAbstractMode = preview?.readingMode === 'abstract';
-  const hasPdfAttachment = Boolean(scope?.pdfAttachmentCount && scope.pdfAttachmentCount > 0);
-  const pdfAvailable = Boolean((scope?.pdfCharacters && scope.pdfCharacters > 0) || (preview?.sourceCharacters?.pdf && preview.sourceCharacters.pdf > 0));
-  const sourceRows: Array<{
-    key: keyof ResearchSourceSelection;
-    label: string;
-    available: boolean;
-    hint?: string;
-    canSwitchToPdf?: boolean;
-  }> = [
-    {
-      key: 'abstract',
-      label: '摘要',
-      available: Boolean(scope?.hasAbstract || preview?.abstractText),
-      hint: Boolean(scope?.hasAbstract || preview?.abstractText) ? undefined : '文献摘要为空',
-    },
-    {
-      key: 'pdf',
-      label: 'PDF 正文 / 节选',
-      available: pdfAvailable,
-      hint: pdfAvailable
-        ? undefined
-        : hasPdfAttachment && isAbstractMode
-          ? '聚焦摘要模式未载入正文'
-          : hasPdfAttachment
-            ? 'PDF 未提取到可分析文字'
-            : '文献无本地 PDF 附件',
-      canSwitchToPdf: !pdfAvailable && hasPdfAttachment && isAbstractMode,
-    },
-    {
-      key: 'notes',
-      label: `Zotero 笔记（${scope?.noteCount || 0} 条）`,
-      available: Boolean(scope?.noteCount),
-      hint: scope?.noteCount ? undefined : '文献暂无笔记',
-    },
-    {
-      key: 'highlights',
-      label: `批注划线（${scope?.highlightCount || 0} 条）`,
-      available: Boolean(scope?.highlightCount),
-      hint: scope?.highlightCount ? undefined : '暂无高亮划线',
-    },
-    {
-      key: 'comments',
-      label: `读者评论（${scope?.commentCount || 0} 条）`,
-      available: Boolean(scope?.commentCount),
-      hint: scope?.commentCount ? undefined : '暂无批注评论',
-    },
-  ];
-  const enabledSources: ResearchSourceSelection = {
-    abstract: sources.abstract && Boolean(scope?.hasAbstract || preview?.abstractText),
-    pdf: sources.pdf && Boolean((scope?.pdfCharacters && scope.pdfCharacters > 0) || (preview?.sourceCharacters?.pdf && preview.sourceCharacters.pdf > 0)),
-    notes: sources.notes && Boolean(scope?.noteCount),
-    highlights: sources.highlights && Boolean(scope?.highlightCount),
-    comments: sources.comments && Boolean(scope?.commentCount),
-  };
+  const [step, setStep] = useState(0);
+  const [draftDirty, setDraftDirty] = useState(false);
+  const scrollRef = React.useRef<HTMLDivElement>(null);
+  const sourceRows = researchSources.map(key => ({
+    key, label: text(key),
+    count: ({abstract: 0, pdf: 0, notes: scope?.noteCount, highlights: scope?.highlightCount, comments: scope?.commentCount})[key],
+    characters: preview?.sourceCharacters?.[key] || 0,
+    available: (preview?.sourceCharacters?.[key] || 0) > 0,
+  }));
+  const enabledSources = selectedResearchSources(sources, preview?.sourceCharacters || {});
   const selectedCharacters = sourceRows.reduce((sum, row) => sum +
-    (enabledSources[row.key] ? preview?.sourceCharacters?.[row.key] || 0 : 0), 0);
-  const hasSelectedContent = Object.values(enabledSources).some(Boolean);
+    (enabledSources[row.key] ? row.characters : 0), 0);
+  const hasSelectedContent = selectedCharacters > 0;
   const hasAvailableContent = sourceRows.some(row => row.available);
-  const emptySourceMessage = preview?.readingMode === 'abstract'
-    ? '当前为“聚焦摘要”模式。该条目的摘要字段为空，且本次未能从 PDF 提取文字。可在下方粘贴补充摘要或改选全文。'
-    : scope?.sectionStatus?.missing.length
-      ? '当前范围未提取到可分析的文字，所选章节未可靠识别。可以选择其他读取范围。'
-      : '当前范围没有可分析的资料。请检查所选文献及关联 PDF 是否已下载、有可提取的文字。';
+  const focusIssue = focusUnavailableReason(focus, preview?.readingMode, enabledSources.pdf,
+    enabledSources.abstract, scope?.sectionStatus?.missing);
+  const canPlan = hasSelectedContent && !abstractEditor;
+  const canReview = canPlan && !focusIssue;
+  const canSend = canReview && !!selectedModel?.available && !!preview && step === 2 &&
+    (stage === 'ready' || stage === 'error');
+  const calls = mode === 'deep' && enabledSources.pdf && preview?.readingMode === 'full' ? preview.deepCalls : 1;
+  const confirmAbstract = () => {
+    if (!validAbstractDraft || !preview) return;
+    setSources(s => ({...s, abstract:true}));
+    onRefresh('abstract',{preparedId:preview.preparedId,text:abstractDraft.trim()});
+  };
+  const updateDraft = (value:string) => { setDraftDirty(true); setAbstractDraft(value); };
+  const reload = (next = readingMode) => {
+    if (!preview) { onRefresh(next); return; }
+    const keep = next === 'abstract' && preview.readingMode === 'abstract' &&
+      ['pdf-selected','manual'].includes(scope?.abstractSource || '') && preview.abstractText;
+    if (next !== preview.readingMode) {
+      if (['manual','pdf-selected'].includes(scope?.abstractSource || '')) setDraftDirty(true);
+      setStep(0);
+      setSources(s=>({...s, pdf:next==='abstract'?s.pdf:true, abstract:next==='abstract'?true:s.abstract}));
+    }
+    onRefresh(next, keep ? {preparedId:preview.preparedId,text:keep} : undefined);
+  };
+  const go = (next:number) => {
+    if (next===0 || next===1 && canPlan || next===2 && canReview) setStep(next);
+  };
+  const submit = () => {
+    if (canSend) (stage==='error'?onRetry:onStart)(mode, enabledSources, modelSelection);
+  };
   const busy = stage === 'preparing' || stage === 'running' || stage === 'saving';
   const progressPercent = getProgressPercent(progress);
   const liveStatus = getLiveStatus(stage, progress, error);
@@ -116,16 +97,23 @@ export const useAIResearchModal = ({
   // passive effect could overwrite a user's freshly selected model.
   React.useLayoutEffect(() => {
     if (preview?.preparedId) {
-      setAbstractEditor(false);
-      setAbstractDraft(preview.abstractText || '');
       setExcerptSelection('');
       const samePaper = previewPaperRef.current === preview.zoteroUri;
       previewPaperRef.current = preview.zoteroUri;
+      const applied = preview.abstractText && abstractDraft.trim() === preview.abstractText.trim();
+      if (!samePaper || !draftDirty || applied) {
+        setAbstractDraft(preview.abstractText || '');
+        setDraftDirty(false);
+      }
+      const empty = !sourceRows.some(row => row.available && (samePaper ? sources[row.key] : ['abstract','pdf'].includes(row.key)));
+      setAbstractEditor(!hasAvailableContent && preview.readingMode === 'abstract');
+      if (!samePaper || empty) setStep(0);
+      else if (focusIssue && step>1) setStep(1);
       if (!samePaper) setSources({ abstract: true, pdf: true, notes: false, highlights: false, comments: false });
       setReadingMode(preview.readingMode);
-      const model = samePaper && preview.models.find(entry => entry.entryId === modelEntryId && entry.available) ||
+      const model = samePaper && modelEntryId ? preview.models.find(entry => entry.entryId === modelEntryId && entry.available) :
         preview.models.find(entry => entry.entryId === preview.defaultModelEntryId && entry.available);
-      setModelEntryId(model?.entryId || preview.defaultModelEntryId);
+      setModelEntryId(model?.entryId || '');
       if (!samePaper || model?.entryId !== modelEntryId || !model?.reasoningSupported ||
           !model.reasoningOptions.some(option => option.id === reasoningLevel)) setReasoningLevel('default');
     }
@@ -138,23 +126,27 @@ export const useAIResearchModal = ({
   React.useLayoutEffect(() => {
     if (!isOpen || !dialogRef.current) return;
     const active = document.activeElement;
+    if (scrollRef.current) scrollRef.current.scrollTop=0;
     const controls = focusableControls();
     // A stage change can disable or unmount the focused control. Keep typing
     // and Tab inside the dialog even while saving has no enabled controls.
     if (!active || !dialogRef.current.contains(active) || !controls.includes(active as HTMLElement)) {
       (controls[0] || dialogRef.current).focus();
     }
-  }, [isOpen, stage, abstractEditor]);
+  }, [isOpen, stage, step]);
   React.useEffect(() => {
     if (!isOpen) return;
     const onKeyDown = (event: KeyboardEvent) => {
+      const inner = dialogRef.current?.querySelector<HTMLElement>('[role="dialog"]');
+      if (event.isComposing) return;
       if (event.key === 'Escape') {
         event.preventDefault();
         event.stopPropagation();
+        if (inner) { inner.querySelector<HTMLButtonElement>('button[aria-label]')?.click(); return; }
         if (stage !== 'saving') (busy ? onCancel : onClose)();
       } else if (event.key === 'Tab') {
         event.stopPropagation();
-        const controls = focusableControls();
+        const controls = focusableControls().filter(n => !inner || inner.contains(n));
         if (!controls.length) {
           event.preventDefault(); dialogRef.current?.focus(); return;
         }
@@ -199,7 +191,8 @@ export const useAIResearchModal = ({
     selectedCharacters,
     hasSelectedContent,
     hasAvailableContent,
-    emptySourceMessage,
+    step, go, confirmAbstract, updateDraft, draftDirty, reload, submit, calls, scrollRef,
+    focusIssue, canPlan, canReview, canSend,
     busy,
     progressPercent,
     liveStatus,

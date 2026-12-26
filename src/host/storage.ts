@@ -25,17 +25,12 @@ export function createStorageModule(deps: any = {}) {
   };
 
   const getWorkspaceDir = (): string => {
-    const Zotero = getZotero();
-    const PathUtils = getPathUtils();
-    const root = Zotero?.DataDirectory?.dir;
+    const root = getZotero()?.DataDirectory?.dir;
     if (!root) throw new Error('无法确定 Zotero 数据目录；拒绝仅在内存中保存导图');
-    return PathUtils.join(root, 'mindflow', 'workspace');
+    return getPathUtils().join(root, 'mindflow', 'workspace');
   };
 
-  const fileFor = (key: string): string => {
-    const PathUtils = getPathUtils();
-    return PathUtils.join(getWorkspaceDir(), `${checkedKey(key)}.json`);
-  };
+  const fileFor = (key: string): string => getPathUtils().join(getWorkspaceDir(), `${checkedKey(key)}.json`);
 
   const readFile = async (key: string): Promise<string | null> => {
     const Zotero = getZotero();
@@ -48,14 +43,18 @@ export function createStorageModule(deps: any = {}) {
       if (await IOUtils.exists(fileFor(markerKey)) || Zotero?.Prefs?.get?.(`mindflow.${markerKey}`, true)) return null;
     }
     const path = fileFor(key);
-    if (await IOUtils.exists(path)) {
+    const primaryExists = await IOUtils.exists(path);
+    // Interrupted recovery can leave only the last verified backup on disk.
+    if (primaryExists || (key.startsWith('mindflow_doc_') && await IOUtils.exists(path + '.bak'))) {
       try {
+        if (!primaryExists) throw new Error('找不到主文件');
         const content = await IOUtils.readUTF8(path);
         if (key.startsWith('mindflow_doc_')) {
           const parsed = JSON.parse(content);
           if (key !== `mindflow_doc_${parsed?.id}` || !parsed?.root?.id) throw new Error('导图文件名与内容身份不一致');
           validateHostDoc(parsed);
         }
+        _workspaceRecoveredKeys?.delete(key);
         return content;
       } catch (error: any) {
         const backup = `${path}.bak`;
@@ -184,6 +183,7 @@ export function createStorageModule(deps: any = {}) {
       if (!committing && !entries.length) return true;
       for (const [key, value] of entries) {
         checkedKey(key);
+        if (key.startsWith('mindflow_deleted_doc_')) throw new Error('删除标记只能通过带版本校验的操作写入');
         if (typeof value !== 'string') throw new Error('AtlasFlow 本地保存内容必须是文本');
       }
       const operation = (_workspaceWriteQueue || Promise.resolve()).catch(() => {}).then(async () => {
@@ -207,7 +207,8 @@ export function createStorageModule(deps: any = {}) {
           savedDocument = { ...commitSnapshot, revision: currentRevision + 1, updatedAt: preserve ? commitSnapshot.updatedAt : Date.now() };
           entries = [[key, JSON.stringify(savedDocument)]];
           if (payload.queueProject === true && Zotero.Prefs?.get?.("extensions.mindflow.projectAutoArchive", true) === true && /^(topic|research)_[a-z0-9-]{1,100}$/i.test(savedDocument.id) &&
-              savedDocument.metadata?.projectArchive === true && savedDocument.metadata.autoSyncToZotero !== false && !savedDocument.metadata.aiDraft) {
+              savedDocument.metadata?.projectArchive === true && savedDocument.metadata.autoSyncToZotero !== false && !savedDocument.metadata.aiDraft &&
+              (!savedDocument.metadata.zoteroItemKey || savedDocument.metadata.mindflowUnlinkedContainer === true)) {
             entries.unshift(['mindflow_pending_' + savedDocument.id, savedDocument.revision + '@' + savedDocument.updatedAt]);
           }
         }
@@ -268,14 +269,10 @@ export function createStorageModule(deps: any = {}) {
 
     if (action === 'remove') {
       const key = checkedKey(payload.key);
+      if (/^mindflow_(?:deleted_)?doc_/.test(key)) throw new Error('请通过带版本校验的导图删除或恢复操作管理文件');
       const operation = (_workspaceWriteQueue || Promise.resolve()).catch(() => {}).then(async () => {
         const path = fileFor(key);
         if (await IOUtils.exists(path)) await IOUtils.remove(path);
-        if (key.startsWith('mindflow_doc_')) {
-          const id = key.slice('mindflow_doc_'.length);
-          _docBaseline.delete(id);
-          _docSummaryCache.delete(id);
-        }
         try { Zotero?.Prefs?.clear?.(`mindflow.${key}`, true); }
         catch (error) { Zotero?.log?.('[AtlasFlow] Legacy preference cleanup note: ' + error); }
         return true;
@@ -290,6 +287,7 @@ export function createStorageModule(deps: any = {}) {
         for (const path of await IOUtils.getChildren(directory)) {
           const name = PathUtils.filename(path);
           if (/^mindflow_[a-zA-Z0-9_-]{1,160}\.json$/.test(name)) keys.add(name.slice(0, -5));
+          else if (/^mindflow_doc_[a-zA-Z0-9_-]{1,148}\.json\.bak$/.test(name)) keys.add(name.slice(0, -9));
         }
       }
       let legacyIndex: unknown = null;

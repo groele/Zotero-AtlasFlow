@@ -2,7 +2,15 @@
 (async()=>{
   const dir=Zotero.DataDirectory.dir;
   if(!dir.includes('native-test-'))throw Error('Isolated profile required');
-  const report={pass:false,checks:[],version:Zotero.version};
+  const report={pass:false,checks:[],version:Zotero.version,errors:[]};
+  // Diagnostics never store item bodies, request payloads or error messages.
+  const monitor=(view,scope)=>{
+    for(const type of ['error','unhandledrejection']) view.addEventListener(type,event=>{
+      const cause=event.error||event.reason;
+      report.errors.push({scope,type,stage:report.checks.length,
+        name:cause?.name||typeof cause,lines:(cause?.stack||'').match(/:\d+:\d+$/gm)?.slice(0,4)});
+    });
+  };
   const wait=async(fn,label)=>{
     for(let i=0;i<180;i++){const value=await fn();if(value)return value;await Zotero.Promise.delay(120);}
     throw Error(label);
@@ -11,6 +19,7 @@
   try{
     const win=await wait(()=>Zotero.getMainWindow()?.Zotero_Tabs&&Zotero.getMainWindow(),'tabs');
     const tabs=win.Zotero_Tabs, host=Zotero.MindFlow;
+    monitor(win,'main');
     const frame=()=>tabs.getTabContent(tabs.selectedID)?.querySelector('iframe');
     const paper=async title=>{
       const item=new Zotero.Item('journalArticle');item.setField('title',title);
@@ -72,7 +81,10 @@
     host.openMindFlow({mode:'open_document',doc:current,workspaceDocumentId:current.id,forceNew:true},win);
     const f=await wait(()=>frame()?.contentDocument?.querySelector('span[title="空间配准"]')&&frame(),'study map');
     const doc=f.contentDocument;
-    const shot=async(name,width,height)=>{
+    monitor(f.contentWindow,'workspace');
+    check(!('doc' in tabs._tabs.find(t=>t.id===tabs.selectedID).data),'Document body excluded from host notifications');
+    const studyFrame=f;
+    const shot=async(name,width,height,f=studyFrame,doc=f.contentDocument)=>{
       f.style.cssText='position:fixed;top:0;left:0;width:'+width+'px;height:'+height+'px;z-index:999999';
       // Wait for the nested browsing context to take its new size before sampling.
       await wait(()=>f.contentWindow.innerWidth===width&&f.contentWindow.innerHeight===height,'frame resized');
@@ -111,6 +123,10 @@
       check(doc.querySelectorAll('.af-entry').length>0,'Document filter '+i);
     }
     await shot('canvas',1440,840);
+    const surface = text=>doc.querySelector('span[title="'+text+'"]').closest('.absolute.select-none');
+    const color = text=>f.contentWindow.getComputedStyle(surface(text)).backgroundColor;
+    check(color(root.text)==='rgb(18, 103, 245)','The paper theme renders its vivid blue root');
+    check(new Set(root.children.map(node=>color(node.text))).size===6,'All six branches have distinct background colors');
     doc.querySelector('span[title="角度依赖拟合"]').click();await Zotero.Promise.delay(200);
     check(!doc.querySelector('.mindflow-inspector'),'Selecting a node leaves both sides stable');
     doc.querySelector('.af-details').click();
@@ -128,6 +144,103 @@
     doc.querySelector('.mf-brand').click();
     await wait(()=>doc.querySelector('.mf-actions .af-archive'),'topic overview');
     await shot('topics',1150,730);
+    // Exercise the packaged React view and the real Zotero preparation channel.
+    // Only the provider is synthetic. No network, no personal library.
+    const runtime=host.wrappedJSObject||host;
+    const originals=[runtime.getAIModels,runtime.analyzePaperWithAI,runtime.workspaceStorage];
+    let calls=0,attempts=0;
+    const supplied='我们利用偏振分辨光谱分析双层材料的光学响应，比较不同温度和晶轴方向下的发光峰位与偏振对比度，并用独立样品重复测量。';
+    try{
+      runtime.getAIModels=()=>[];
+      runtime.analyzePaperWithAI=async(ref,options)=>{
+        calls++;
+        check(options.sources.abstract&&!options.sources.pdf&&!options.sources.notes&&!options.sources.highlights&&
+          !options.sources.comments&&options.analysisFocus==='abstract','Only the reviewed sources reach the provider');
+        return {title:second.getField('title'),zoteroUri:ref,libraryID:second.libraryID,
+          sourceScope:{hasAbstract:true,noteCount:0,annotationCount:0,pdfTruncated:false,pdfState:'未读取',templateId:options.templateId},
+          sections:{findings:[{text:'比较了不同温度下的发光峰位',basis:'paper',source:'abstract',verification:'matched',quote:'不同温度和晶轴方向下的发光峰位'},
+            {text:'是否需要更多样品来区分温度和晶轴方向的影响',basis:'unresolved',source:'none',quote:''}]}};
+      };
+      host.openMindFlow({mode:'ai_analyze',items:[second],forceNew:true},win);
+      const a=await wait(()=>frame()?.contentDocument?.querySelector('.ar-dialog')&&frame(),'open guided analysis');
+      const ad=a.contentDocument,view=a.contentWindow;
+      monitor(view,'review');
+      check(!('items' in tabs._tabs.find(t=>t.id===tabs.selectedID).data),'Paper body excluded from host notifications');
+      const el=selector=>ad.querySelector(selector);
+      const get=selector=>wait(()=>el(selector),selector);
+      const click=async selector=>{const node=await get(selector);if(node.disabled)throw Error('disabled '+selector);node.click();await Zotero.Promise.delay(140);};
+      const snapshot=async(name,w=840,h=760)=>{
+        await shot(name,w,h,a,ad);
+        const dlg=el('.ar-dialog');
+        if(!dlg)return;
+        const box=dlg.getBoundingClientRect(),footer=el('.ar-foot').getBoundingClientRect();
+        check(box.left>=0&&box.right<=w&&footer.bottom<=h&&el('.ar-body').scrollWidth<=el('.ar-body').clientWidth+1,
+          name+' fits without horizontal overflow and keeps the action visible');
+        check(!dlg.textContent.includes('ai-step-'),'Translated workflow labels in '+name);
+      };
+      const input=await get('#ar-abstract');
+      check(el('[data-action=apply]').disabled,'Empty abstract cannot start a request');
+      await snapshot('analysis-empty',700,650);
+      Object.getOwnPropertyDescriptor(view.HTMLTextAreaElement.prototype,'value').set.call(input,supplied);
+      input.dispatchEvent(new view.Event('input',{bubbles:true}));
+      await wait(()=>!el('[data-action=apply]').disabled,'valid abstract');
+      await click('[data-action=apply]');
+      await get('[data-source=abstract]');
+      check(second.getField('abstractNote')===''&&el('[data-source=abstract]').checked,'Manual text stays local and is selected');
+      await click('[data-source=abstract]');
+      check(el('[data-action=choose]').disabled,'An empty source selection blocks the next step');
+      await click('[data-source=abstract]');
+      await click('[data-action=choose]');
+      await click('[data-goal=methods]');
+      check(el('[data-action=review]').disabled&&!!el('.ar-notice'),'Methods requires full text');
+      await click('[data-goal=abstract]');
+      await snapshot('analysis-plan');
+      await snapshot('analysis-narrow',440,565);
+      await click('.ar-presets summary');
+      const manage=await get('.ar-presets [aria-haspopup=dialog]');
+      manage.focus();
+      await click('.ar-presets [aria-haspopup=dialog]');
+      const editor=await get('.rp-dialog[open]');
+      check(editor.contains(ad.activeElement),'Advanced editor owns focus');
+      await snapshot('analysis-presets',790,720);
+      await snapshot('analysis-presets-narrow',440,565);
+      check(editor.scrollWidth<=editor.clientWidth+1&&editor.querySelector('.rp-body').scrollWidth<=editor.querySelector('.rp-body').clientWidth+1,'Narrow preset editor fits horizontally');
+      await click('.rp-chips button');
+      const field=el('.rp-dialog textarea');
+      check(field.value.length>0,'Preset editor edits a separate draft');
+      field.dispatchEvent(new view.KeyboardEvent('keydown',{key:'Escape',bubbles:true,cancelable:true}));
+      await Zotero.Promise.delay(140);
+      check(!el('.rp-dialog')&&ad.activeElement===manage&&!el('.ar-presets textarea').value,'Escape restores focus without applying changes');
+      await click('.ar-presets summary');
+      await click('[data-action=review]');
+      await get('[data-action=model-settings]');
+      check(calls===0&&!!el('[data-included=abstract]'),'No model required to review local sources');
+      runtime.getAIModels=()=>[{entryId:'mock-local',model:'AtlasFlow Test',host:'localhost',local:true,available:true,
+        reasoningSupported:false,reasoningOptions:[{id:'default',label:'模型默认'}]}];
+      await click('[data-recheck]');
+      await get('[data-action=start]');
+      check(calls===0&&!!el('[data-included=abstract]'),'Provider recheck preserves selections and sends nothing');
+      await snapshot('analysis-review');
+      runtime.workspaceStorage=async function(op,payload){
+        if(op==='commitDocument'&&payload?.doc?.metadata?.aiDraft&&++attempts===1)throw Error('Synthetic write failure');
+        return originals[2].call(host,op,payload);
+      };
+      await click('[data-action=start]');
+      await get('[data-action=retry-save]');
+      await click('[data-action=retry-save]');
+      await get('.af-draft');
+      check(calls===1&&attempts===2,'Retrying a local draft save never calls the model again');
+      await click('[data-next-claim]');
+      await get('.mindflow-inspector');
+      check(host.getMindflowAttachments(second).length===0,'Review opens on the local draft without archiving');
+      await snapshot('analysis-draft',1300,780);
+      check(el('.af-draft').textContent.includes('待核对标记 1'),'Draft review flags match the generated map');
+      await click('.af-draft button:last-child');
+      await wait(()=>host.getMindflowAttachments(second).length===1&&!el('.af-draft'),'reviewed draft archived');
+      check(host.getMindflowAttachments(second).length===1,'Only explicit confirmation archives the draft');
+    }finally{
+      [runtime.getAIModels,runtime.analyzePaperWithAI,runtime.workspaceStorage]=originals;
+    }
     report.pass=true;
   }catch(error){report.error=String(error);report.stack=error.stack;}
   await IOUtils.writeUTF8(PathUtils.join(dir,'canvas.json'),JSON.stringify(report,null,2));

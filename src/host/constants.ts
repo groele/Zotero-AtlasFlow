@@ -2,6 +2,8 @@
  * Zotero AtlasFlow - Host Constants & Validation Module
  */
 
+import { AI_READING_MODES, researchFocusIssue, selectedResearchSources, researchDepths, researchCharacters } from '../common/researchScope.js';
+export { AI_READING_MODES };
 import { saveLocalCopy, localCopyInfo } from './localCopy.js';
 import {
   ALL_AI_SECTION_KEYS,
@@ -42,7 +44,6 @@ export const AI_SECTION_KEYS = [
 export const AI_PREPARED_TTL = 15 * 60 * 1000;
 export const AI_CANCELLED = 'AI 分析已取消；未创建或归档导图。';
 export const AI_OMISSION_MARKER = '[原文区间采样，区间之间有省略]';
-export const AI_READING_MODES = ['abstract', 'introduction', 'conclusion', 'key-sections', 'full'];
 
 export const STORAGE_KEYS = {
   INBOX: 'mindflow_inbox_items',
@@ -258,7 +259,7 @@ export const MindFlowConstants = {
   AI_PREPARED_TTL,
   AI_CANCELLED,
   AI_OMISSION_MARKER,
-  AI_READING_MODES,
+  AI_READING_MODES, researchFocusIssue, selectedResearchSources, researchDepths, researchCharacters,
   STORAGE_KEYS,
   T,
   escapeHtml,

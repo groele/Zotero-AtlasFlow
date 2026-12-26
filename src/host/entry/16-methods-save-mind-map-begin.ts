@@ -74,32 +74,6 @@
         let savedAttachment = false;
         let savedNote = false;
         let noteError = '';
-        let savedPath = '';
-
-        // Save to Custom Local Path if configured
-        let customSavePath = '';
-        try {
-          if (Zotero.Prefs) {
-            customSavePath = Zotero.Prefs.get('extensions.mindflow.customSavePath', true) || '';
-          }
-        } catch (_) {}
-
-        if (!usedUnlinkedContainer && customSavePath && typeof customSavePath === 'string') {
-          customSavePath = customSavePath.trim();
-          if (customSavePath) {
-            try {
-              const localFilePath = PathUtils.join(customSavePath, `${safeTitle}-${docToken}.mindflow`);
-              const localContent = JSON.stringify(doc, null, 2);
-              await IOUtils.writeUTF8(localFilePath, localContent, {
-                tmpPath: `${localFilePath}.tmp`, backupFile: `${localFilePath}.bak`, flush: true,
-              });
-              savedPath = localFilePath;
-              Zotero.log?.(`[AtlasFlow] Successfully saved copy to custom path: ${localFilePath}`);
-            } catch (err) {
-              Zotero.logError?.(`[AtlasFlow] Failed to write to customSavePath: ${err}`);
-            }
-          }
-        }
 
         if (parentItem) {
           const isItemEditable = typeof parentItem.isEditable === 'function' ? parentItem.isEditable() : (parentItem.deleted ? false : true);
@@ -107,7 +81,6 @@
           if (!isItemEditable || library?.editable === false || library?.filesEditable === false) {
             return {
               success: false,
-              savedPath,
               message: (!isItemEditable || library?.editable === false)
                 ? '目标文献或所在群组库为只读（或已删除）；导图仅保存在本地，未写入该文献。'
                 : '目标 Zotero 群组库不允许上传附件；导图仅保存在本地，未写入该文献。',
@@ -124,6 +97,7 @@
           // Filenames and titles are display fields, never document identity.
           let existingAtt = null;
           let archivedAtt = null;
+          let verifiedPath, verifiedText;
           try {
             const sourceKey = forceUnlinked ? null : doc.metadata?.zoteroAttachmentKey;
             const sourceLibrary = doc.metadata?.zoteroAttachmentLibraryID;
@@ -148,7 +122,18 @@
             if (existingAtt) {
               const path = await existingAtt.getFilePathAsync?.();
               if (!path || !await IOUtils.exists(path)) throw new Error('已有导图附件未下载；请先下载再更新');
-              const original = JSON.parse(await IOUtils.readUTF8(path));
+              verifiedPath = path;
+              verifiedText = await IOUtils.readUTF8(path);
+              const original = JSON.parse(verifiedText);
+              // A copied attachment can be assigned a distinct workspace ID on open.
+              // Only the exact file observed at open and its persisted binding may migrate.
+              if (original?.id !== doc.id) {
+                const linked = workspaceRaw && JSON.parse(workspaceRaw).metadata;
+                if (!original?.id || this._openedAttachmentIds?.get(existingAtt) !== original.id ||
+                    linked?.zoteroAttachmentKey !== existingAtt.key || linked.zoteroAttachmentLibraryID !== existingAtt.libraryID) {
+                  throw new Error('附件内的导图身份已变化，请重新打开附件核对，原文件未覆盖');
+                }
+              }
               const baselineUpdatedAt = mfStorage?.getBaselineUpdatedAt?.(doc.id, doc.revision);
               const compareUpdatedAt = Number.isFinite(baselineUpdatedAt) ? baselineUpdatedAt : doc.updatedAt;
               const comparableDoc = (d) => JSON.stringify([d?.title ?? '', d?.root ?? null, Array.isArray(d?.relationships) ? d.relationships : []]);
@@ -164,34 +149,21 @@
           // 2. Update existing attachment or create a new one
           if (existingAtt) {
             try {
-              let updated = false;
               const targetPath = await existingAtt.getFilePathAsync?.();
-              if (targetPath) {
-                const parentDir = PathUtils.parent(targetPath);
-                await IOUtils.makeDirectory(parentDir, { createAncestors: true, ignoreExisting: true });
-                await IOUtils.writeUTF8(targetPath, serializedDoc, {
-                  tmpPath: `${targetPath}.tmp`,
-                  backupFile: `${targetPath}.bak`,
-                  flush: true,
-                });
-                updated = true;
-              } else if (typeof existingAtt.relinkAttachmentFile === 'function') {
-                updated = await existingAtt.relinkAttachmentFile(tempPath);
+              if (!targetPath || targetPath !== verifiedPath || await IOUtils.readUTF8(targetPath) !== verifiedText ||
+                  existingAtt.deleted || existingAtt.parentItemID !== parentItem.id || existingAtt.libraryID !== parentItem.libraryID) {
+                throw new Error('附件位置、归属或内容已变化，请重新打开后核对');
               }
-              if (updated) {
-                if (Number(existingAtt.parentItemID) !== Number(parentItem.id)) {
-                  existingAtt.parentItemID = parentItem.id;
-                }
-                const newTitle = `${attachmentFilename} (AtlasFlow 导图源文件)`;
-                if (existingAtt.getField?.('title') !== newTitle) {
-                  existingAtt.setField('title', newTitle);
-                }
-                existingAtt.attachmentSynced = false;
-                existingAtt.attachmentHash = null;
-                await existingAtt.saveTx();
-                archivedAtt = existingAtt;
-                savedAttachment = true;
-              }
+              await IOUtils.writeUTF8(targetPath, serializedDoc, {
+                tmpPath: targetPath + '.tmp', backupFile: targetPath + '.bak', flush: true,
+              });
+              const newTitle = attachmentFilename + ' (AtlasFlow 导图源文件)';
+              if (existingAtt.getField?.('title') !== newTitle) existingAtt.setField('title', newTitle);
+              existingAtt.attachmentSynced = false;
+              existingAtt.attachmentHash = null;
+              await existingAtt.saveTx();
+              archivedAtt = existingAtt;
+              savedAttachment = true;
             } catch (updateErr) {
               noteError = `已有导图附件更新受阻: ${updateErr?.message || updateErr}`;
               Zotero.logError?.('[AtlasFlow] Existing attachment update failed: ' + updateErr);
@@ -236,6 +208,7 @@
               if (archivedAtt.parentItemID !== parentItem.id || archivedAtt.libraryID !== parentItem.libraryID ||
                   !parentAttachments.includes(archivedAtt.id) || !path || !await IOUtils.exists(path) ||
                   await IOUtils.readUTF8(path) !== serializedDoc) throw new Error('附件归属或写后回读校验失败');
+              this._openedAttachmentIds?.set(archivedAtt, doc.id);
               if (doc?.id) mfStorage?.markAttachmentSynced?.(doc.id, doc.updatedAt);
             } catch (error) {
               savedAttachment = false;
@@ -314,28 +287,20 @@
           const completedTargets = [
             savedAttachment ? `子附件：${safeTitle}-${docToken}.mindflow` : '',
             savedNote ? '子笔记：导图结构化大纲' : '',
-            savedPath ? `本地备份：${savedPath}` : '',
           ].filter(Boolean);
           const success = savedAttachment;
           const locationLabel = usedUnlinkedContainer ? '独立导图位置' : '文献';
           const successMsg = `${success ? '归档完成' : '附件归档失败'}：${locationLabel}【${itemTitle.length > 25 ? itemTitle.slice(0, 25) + '...' : itemTitle}】${completedTargets.length ? `\n- ${completedTargets.join('\n- ')}` : ''}${noteError ? `\n- ${noteError}` : ''}`;
 
-          return { success, message: successMsg, parentItemTitle: itemTitle, savedPath,
+          return { success, message: successMsg, parentItemTitle: itemTitle,
             parentItemUri: itemSelectUri(parentItem), parentLibraryID: parentItem.libraryID,
             attachmentKey: savedAttachment ? archivedAtt.key : undefined,
             attachmentLibraryID: savedAttachment ? archivedAtt.libraryID : undefined,
             usedUnlinkedContainer, noteRequested: shouldCreateNote, savedNote, noteError };
         } else {
-          // If no parent item found
-          let msg = '';
-          if (savedPath) {
-            msg = `已保存本地备份，但未归档至 Zotero 文献附件：\n${savedPath}\n\n请确认目标文献仍存在，并且所在文献库可编辑。`;
-          } else {
-            msg = explicitReference
-              ? '未找到关联的 Zotero 文献条目；未向当前选中的其他文献归档。请检查原条目是否已删除或当前文献库是否可用。'
-              : '未确定唯一的 Zotero 文献归档目标，且未设置本地备份目录。请先仅选中一篇目标文献。';
-          }
-          return { success: false, message: msg, savedPath };
+          return { success: false, message: explicitReference
+            ? '未找到关联的 Zotero 文献条目；未向当前选中的其他文献归档。请检查原条目是否已删除或当前文献库是否可用。'
+            : '未确定唯一的 Zotero 文献归档目标，请先选中一篇目标文献。' };
         }
       } catch (err) {
         Zotero.logError?.('[AtlasFlow] saveMindMapToItem error: ' + err);

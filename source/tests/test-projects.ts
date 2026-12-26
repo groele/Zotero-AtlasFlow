@@ -100,6 +100,8 @@ const {resumeArchive,archiveStatus,drain,queueArchive,archiveNow}=await import('
 const disk:Record<string,string>={};
 const writes:string[]=[];
 let readOnly=true;
+let holdWrite:Promise<void>|undefined;
+let enteredWrite:(()=>void)|undefined;
 for (const doc of [source,x]){
   doc.revision=3;
   disk['mindflow_doc_'+doc.id]=JSON.stringify(doc);
@@ -112,10 +114,12 @@ const host={
     if(action==='setMany')return Object.assign(disk,payload.items);
     throw Error(action);
   },
-  saveMindMapToItem({doc}:{doc:typeof x}){
+  async saveMindMapToItem({doc}:{doc:typeof x}){
     writes.push(doc.id);
+    enteredWrite?.();
+    if (holdWrite) await holdWrite;
     return readOnly ? {success:false,message:'read only'} :
-      {success:true,usedUnlinkedContainer:true,attachmentKey:doc.id,attachmentLibraryID:1};
+      {success:true,usedUnlinkedContainer:true,attachmentKey:doc.id===x.id?'ATTACHAA':doc.id===y.id?'ATTACHBB':'ATTACHCC',attachmentLibraryID:1};
   }
 };
 Object.assign(globalThis,{window:{location:{protocol:'chrome:',host:'mindflow'},Zotero:{MindFlow:host}}});
@@ -165,3 +169,52 @@ const tagged={key:'A1234567',title:'Test',authors:[],tags:['one'],zoteroUri:'zot
 assert.deepEqual(convertZoteroItemToNode(tagged,{includeTags:true}).tags,['one']);
 assert.equal(convertZoteroItemToNode(tagged,{includeTags:false}).tags,undefined);
 console.log('Archive pause, scoped manual save and tag preferences passed');
+
+// Stale requests cannot redirect a map that a different window has attached to a paper.
+const before=writes.length;
+const nextX={...x,revision:6};
+disk['mindflow_doc_'+x.id]=JSON.stringify({...nextX,metadata:{...nextX.metadata,
+  zoteroItemKey:'PAPERAAA',mindflowUnlinkedContainer:false}});
+queueArchive(nextX);
+await assert.rejects(archiveNow(nextX),/更新/);
+await drain(true);
+assert.equal(archiveStatus().count,0);
+assert.equal(writes.length,before);
+disk['mindflow_doc_'+x.id]=JSON.stringify(nextX);
+const keyX='mindflow_receipt_'+x.id;
+const goodReceipt=disk[keyX];
+disk[keyX]=JSON.stringify({key:'bad',library:1,revision:6,updatedAt:nextX.updatedAt});
+await assert.rejects(archiveNow(nextX),/记录无效/);
+assert.equal(writes.length,before);
+disk[keyX]=goodReceipt;
+
+// A background drain arriving while a scoped manual write is in flight must
+// finish the other queued map, even when its debounce timer has fired already.
+let release!:()=>void;
+holdWrite=new Promise<void>(resolve=>{release=resolve;});
+const entered=new Promise<void>(resolve=>{enteredWrite=resolve;});
+const manual=archiveNow(nextX);
+await entered;
+const nextY={...y,revision:6};
+disk['mindflow_doc_'+y.id]=JSON.stringify(nextY);
+queueArchive(nextY);
+automatic=true;
+const background=drain();
+release();
+await Promise.all([manual,background]);
+assert.equal(archiveStatus().count,0);
+assert.deepEqual(writes.slice(before),[x.id,y.id]);
+automatic=false;
+const finalX={...nextX,revision:7};
+disk['mindflow_doc_'+x.id]=JSON.stringify(finalX);
+queueArchive(finalX);
+automatic=true;
+const started=drain();
+automatic=false;
+await started;
+assert.equal(archiveStatus().count,1);
+assert.deepEqual(writes.slice(before),[x.id,y.id]);
+await archiveNow(finalX);
+assert.equal(archiveStatus().count,0);
+assert.deepEqual(writes.slice(before),[x.id,y.id,x.id]);
+console.log('Ownership changes, malformed receipts and overlapping manual/background archives passed');

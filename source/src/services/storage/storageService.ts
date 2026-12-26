@@ -2,7 +2,7 @@ import { MindMapDocument } from '../../core/model/types';
 import { createDefaultDocument } from '../../core/model/sampleData';
 import { isZoteroWorkspace, zoteroWorkspaceStorage } from '../zotero/zoteroBridge';
 
-import { autoArchiveEnabled, queueArchive } from '../projects/archive';
+import { archiveReceipt, autoArchiveEnabled, forgetArchive, queueArchive } from '../projects/archive';
 import { managed } from '../projects/project';
 const STORAGE_KEYS = {
   DOC_PREFIX: 'mindflow_doc_',
@@ -112,12 +112,9 @@ export class StorageService {
     validateMindMapDocument(parsed, '本地导图');
     if (managed(parsed) && isZoteroWorkspace() && !parsed.metadata?.zoteroAttachmentKey) {
       try {
-      const rawReceipt = await getItem('mindflow_receipt_'+id);
-      if (rawReceipt) {
-        const receipt = JSON.parse(rawReceipt);
-        if (receipt?.key && receipt.library) parsed.metadata = { ...parsed.metadata,
+        const receipt = await archiveReceipt(id);
+        if (receipt && receipt.revision<=revisionOf(parsed)) parsed.metadata = { ...parsed.metadata,
           zoteroAttachmentKey: receipt.key, zoteroAttachmentLibraryID: receipt.library };
-      }
       } catch (error) {
         // A damaged sync receipt must not make local research inaccessible.
         console.warn('[AtlasFlow] Could not load archive receipt', id, error);
@@ -189,7 +186,8 @@ export class StorageService {
           doc, expectedRevision, queueProject: autoArchiveEnabled() && !!managed(doc) && !preserveUpdatedAt && !force, force: force === true, restoreDeleted: force === 'restore-deleted', preserveUpdatedAt,
         }) as MindMapDocument;
         this.knownRevisions.set(doc.id, revisionOf(saved));
-        if (!preserveUpdatedAt && !force && autoArchiveEnabled()) queueArchive(saved);
+        if (!managed(saved) || preserveUpdatedAt || force) forgetArchive(saved.id);
+        else if (autoArchiveEnabled()) queueArchive(saved);
         return saved;
       } catch (error) {
         const message = storageErrorMessage(error);
@@ -300,6 +298,7 @@ export class StorageService {
       if (isZoteroWorkspace()) {
         try {
           await zoteroWorkspaceStorage('deleteDocument', { id, expectedRevision });
+          forgetArchive(id);
           if (await getItem(STORAGE_KEYS.ACTIVE_DOC_ID) === id) {
             await removeItem(STORAGE_KEYS.ACTIVE_DOC_ID);
           }

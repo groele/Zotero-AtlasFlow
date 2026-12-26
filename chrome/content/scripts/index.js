@@ -90,8 +90,8 @@
   const AI_PREPARED_TTL = 15 * 60 * 1000;
   const AI_CANCELLED = 'AI 分析已取消；未创建或归档导图。';
   const AI_OMISSION_MARKER = '[原文区间采样，区间之间有省略]';
-  const AI_READING_MODES = ['abstract', 'introduction', 'conclusion', 'key-sections', 'full'];
   const {
+    AI_READING_MODES, researchFocusIssue, selectedResearchSources, researchDepths, researchCharacters,
     extractPaperSections,
     isPrivateOrLocalHost,
     reasoningProvider,
@@ -2506,6 +2506,9 @@
               };
             }
           }
+          // Keep the physical file identity separate from the collision-safe workspace ID.
+          this._openedAttachmentIds ||= new WeakMap();
+          this._openedAttachmentIds.set(attItem, docData.id);
           // A physical attachment can have been isolated under a new local
           // workspace ID when its embedded ID collided with another source.
           // Resolve that canonical record before creating the tab so a close
@@ -2644,6 +2647,13 @@
         showMindFlowNotice('AtlasFlow 打开失败', '无法确认目标条目，已停止打开。请检查错误日志。');
       }
     },
+    workspaceLaunchItems(options) {
+      if (!Array.isArray(options.items)) return [];
+      const identityOnly = options.mode === 'ai_analyze';
+      const includeChildren = options.mode !== 'create_from_collection' && options.items.length <= 20;
+      return options.items.map(item => this.serializeZoteroItem(item, { identityOnly, includeChildren })).filter(Boolean);
+    },
+
     openMindFlow(options = {}, targetWindow = null) {
       if (this._lifecycleActive === false) return;
       try {
@@ -2676,10 +2686,7 @@
 
         if (tabs && typeof tabs.add === 'function') {
           this.installTabLifecycle(win);
-          const serializeOpts = { includeChildren: options.mode !== 'create_from_collection' && !(Array.isArray(options.items) && options.items.length > 20) };
-          const serializedItems = Array.isArray(options.items)
-            ? options.items.map((i) => this.serializeZoteroItem(i, serializeOpts)).filter(Boolean)
-            : [];
+          const serializedItems = this.workspaceLaunchItems(options);
 
           const targetItemId = openTargetIdentity(options, serializedItems);
           const parentItemUri = options.doc?.metadata?.zoteroUri ||
@@ -2724,9 +2731,13 @@
 
           const tabData = {
             icon: 'mindflow',
-            ...options,
+            // Zotero broadcasts tab data to observers and persists it. Never include a map or item body.
+            mode: options.mode || 'open',
             targetItemId,
-            items: serializedItems,
+            collectionKey: options.collectionKey,
+            collectionLibraryID: options.collectionLibraryID,
+            workspaceDocumentId: options.workspaceDocumentId,
+            openedAttachmentLibraryID: options.openedAttachmentLibraryID || null,
             parentItemUri,
             openedAttachmentKey: options.openedAttachmentKey || null,
             docId: options.doc?.id || null,
@@ -2756,7 +2767,7 @@
               winSignal?.removeEventListener('abort', abortTab);
               abortTab();
               this.captureWorkspaceOnClose(workspaceFrame?.contentWindow);
-              Zotero.log?.('[AtlasFlow] Workspace tab closed: ' + tabTitle);
+              Zotero.log?.('[AtlasFlow] Workspace tab closed');
             },
           });
 
@@ -2852,10 +2863,7 @@
           'chrome,dialog=no,all,centerscreen,resizable=yes,minimizable=yes,close=yes,titlebar=yes,width=1440,height=920';
         const url = this.workspaceURL;
 
-        const serializeOpts = { includeChildren: options.mode !== 'create_from_collection' && !(Array.isArray(options.items) && options.items.length > 20) };
-        const serializedItems = Array.isArray(options.items)
-          ? options.items.map((i) => this.serializeZoteroItem(i, serializeOpts)).filter(Boolean)
-          : [];
+        const serializedItems = this.workspaceLaunchItems(options);
 
         const targetId = openTargetIdentity(options, serializedItems);
         if (!this._standaloneWindows) this._standaloneWindows = new Map();
@@ -2964,6 +2972,7 @@
         if (typeof target.isRegularItem !== 'function' || !target.isRegularItem()) return null;
 
         const title = noteHtmlToText((typeof target.getField === 'function' ? target.getField('title') : target.title) || '无标题文献');
+        if (options.identityOnly) return { key: target.key, libraryID: target.libraryID, title, zoteroUri: itemSelectUri(target) };
         const date = typeof target.getField === 'function' ? target.getField('date') : target.date;
         let year = '';
         if (date) {
@@ -3134,10 +3143,14 @@
       ensureActive();
       const item = resolveItemReference(reference);
       if (!item?.isRegularItem?.()) throw new Error('请选择一篇常规 Zotero 文献。');
-      const models = this.getAIModels();
+      // Local reading is independent of whether a provider has been configured.
+      let models = [], modelIssue = '';
+      try { models = this.getAIModels(); } catch (_) {
+        modelIssue = '无法读取 llm-for-zotero 模型服务，请检查插件是否启用并完成配置。';
+      }
       const lastUsed = Zotero.Prefs.get(LLM_PREF_PREFIX + 'lastUsedModelEntryId', true);
       const config = models.find((entry) => entry.entryId === lastUsed && entry.available) || models.find((entry) => entry.available);
-      if (!config) throw new Error(models[0]?.message || '请先在 llm-for-zotero 中配置可用模型。');
+      if (!config && !modelIssue) modelIssue = '请先在 llm-for-zotero 中配置可用模型。';
 
       const itemData = this.serializeZoteroItem(item);
       if (!itemData) throw new Error('无法读取所选文献。');
@@ -3261,54 +3274,25 @@
               pdfState = 'PDF 未识别出明确摘要；请手动确认摘要范围';
             }
             pdfTruncated = false;
-          } else if (readingMode === 'introduction') {
-            const extractedSections = extractPaperSections(raw, 'introduction');
-            if (extractedSections.text) {
-              sectionStatus = { found: extractedSections.found, missing: extractedSections.missing };
-              pdfText = extractedSections.text.slice(0, 48000);
-              pdfState = '已从 PDF 提取引言章节';
-            } else {
-              sectionStatus = { found: [], missing: ['introduction'] };
-              pdfText = '';
-              pdfState = 'PDF 未识别出明确引言；未回退发送前部正文';
-            }
-            pdfTruncated = pageLimited || raw.length > pdfText.length;
-          } else if (readingMode === 'conclusion') {
-            const extractedSections = extractPaperSections(raw, 'conclusion');
-            if (extractedSections.text) {
-              sectionStatus = { found: extractedSections.found, missing: extractedSections.missing };
-              pdfText = extractedSections.text.slice(0, 48000);
-              pdfState = '已从 PDF 提取结论章节';
-            } else {
-              sectionStatus = { found: [], missing: ['conclusion'] };
-              pdfText = '';
-              pdfState = 'PDF 未识别出明确结论；未回退发送尾部正文';
-            }
-            pdfTruncated = pageLimited || raw.length > pdfText.length;
-          } else if (readingMode === 'key-sections') {
-            const extractedSections = extractPaperSections(raw, 'key-sections');
-            let combinedText = extractedSections.text;
-            if (!combinedText) {
-              sectionStatus = { found: [], missing: ['introduction', 'conclusion'] };
-              combinedText = '';
-              pdfState = 'PDF 未识别出完整关键章节；未回退发送首尾正文';
-            } else {
-              sectionStatus = { found: extractedSections.found, missing: extractedSections.missing };
-              pdfState = '已从 PDF 提取关键章节';
-            }
-            pdfText = combinedText.slice(0, 48000);
-            if (!abstract) {
+          } else if (readingMode !== 'full') {
+            const selected = extractPaperSections(raw, readingMode);
+            sectionStatus = { found: selected.found, missing: selected.missing };
+            pdfText = selected.text.slice(0, 48000);
+            const label = { introduction: '引言', conclusion: '结论', 'key-sections': '关键章节' }[readingMode];
+            pdfState = pdfText ? '已从 PDF 提取' + label : 'PDF 未识别出明确' + label + '，未回退发送正文';
+            if (readingMode === 'key-sections' && !abstract) {
               const selected = extractPaperSections(raw, 'abstract');
               if (selected.text) {
                 rawAbstract = selected.text.replace(/^\[所选部分：abstract\]\n/, '');
                 abstract = rawAbstract.slice(0, 12000);
                 abstractSource = 'pdf';
-              } else if (raw.length >= 100) {
-                abstract = raw.slice(0, 4000);
-                abstractSource = 'pdf';
+              } else {
+                // Unlabelled text is only a local aid, never an inferred abstract.
+                abstractExcerpt = raw.slice(0, 24000);
+                sectionStatus.missing.push('abstract');
               }
             }
-            pdfTruncated = pageLimited || raw.length > pdfText.length;
+            pdfTruncated = pageLimited || selected.text.length > pdfText.length;
           } else {
             pdfText = lengthLimited ? sampleAcrossText(raw, 144000) : raw;
             sectionStatus = { found: ['full'], missing: [] };
@@ -3348,9 +3332,6 @@
         }
       }
       ensureActive();
-      if (readingMode === 'full' && !abstract && !pdfText && !notes.length && !annotations.length) {
-        throw new Error('这篇文献没有可分析的摘要、PDF 文字、笔记或批注。请先下载可读 PDF 或补充摘要。');
-      }
       const preparedId = `mindflow-prepared-${Date.now()}-${Math.random().toString(36).slice(2)}`;
       if (!this._aiPrepared) this._aiPrepared = new Map();
       for (const [key, value] of this._aiPrepared) {
@@ -3358,44 +3339,34 @@
       }
       while (this._aiPrepared.size >= 3) this._aiPrepared.delete(this._aiPrepared.keys().next().value);
       ensureActive();
-      this._aiPrepared.set(preparedId, { createdAt: Date.now(), reference, itemData, item,
-        abstract, abstractSource, abstractExcerpt, notes, annotations, pdfText, pdfState, pdfTruncated, pdfURI, config, models, maxPages, readingMode, sectionStatus,
-        sourceWarnings: { abstractTruncated: rawAbstract.length > abstract.length,
+      const sourceWarnings = { abstractTruncated: rawAbstract.length > abstract.length,
           trimmedNotes, trimmedHighlights, trimmedComments,
           noteReadErrors: itemData.sourceReadWarnings?.noteReadErrors || 0,
           annotationReadErrors: itemData.sourceReadWarnings?.annotationReadErrors || 0,
           omittedNotes: Math.max(0, (itemData.notes || []).length - notes.length),
-          omittedAnnotations: Math.max(0, (itemData.annotations || []).length - annotations.length) } });
-      const scope = { pdfState, pdfTruncated, readingMode, sectionStatus, hasAbstract: Boolean(abstract),
-        paperHasAbstract, pdfAttachmentCount, abstractSource,
-        abstractTruncated: rawAbstract.length > abstract.length,
-        trimmedNotes, trimmedHighlights, trimmedComments,
-        noteReadErrors: itemData.sourceReadWarnings?.noteReadErrors || 0,
-        annotationReadErrors: itemData.sourceReadWarnings?.annotationReadErrors || 0,
-        pdfAttachmentTitle,
+          omittedAnnotations: Math.max(0, (itemData.annotations || []).length - annotations.length) };
+      const sourceCharacters = researchCharacters({abstract, pdfText, notes, annotations});
+      this._aiPrepared.set(preparedId, { createdAt: Date.now(), reference, itemData, item,
+        abstract, abstractSource, abstractExcerpt, notes, annotations, pdfText, pdfState, pdfTruncated,
+        pdfURI, pdfAttachmentTitle, config, models, maxPages, readingMode, sectionStatus, sourceWarnings });
+      const scope = { ...sourceWarnings, pdfState, pdfTruncated, readingMode, sectionStatus: { found: [...sectionStatus.found], missing: [...sectionStatus.missing] }, hasAbstract: Boolean(abstract),
+        paperHasAbstract, pdfAttachmentCount, abstractSource, pdfAttachmentTitle,
         noteCount: notes.length, annotationCount: annotations.length,
         highlightCount: annotations.filter((entry) => entry.text).length,
         commentCount: annotations.filter((entry) => entry.comment).length,
-        omittedNotes: Math.max(0, (itemData.notes || []).length - notes.length),
-        omittedAnnotations: Math.max(0, (itemData.annotations || []).length - annotations.length),
         pdfCharacters: pdfText.length, maxPages };
       const library = Zotero.Libraries?.get?.(item.libraryID);
       const archiveState = library?.editable === false ? '文献库只读，草稿无法归档'
         : library?.filesEditable === false ? '文献库禁止写入附件，草稿无法归档'
         : '可尝试归档到该文献';
       return { preparedId, title: itemData.title, zoteroUri: itemData.zoteroUri, readingMode, abstractText: abstract, abstractExcerpt,
-        model: config.model, endpointHost: config.host, localModel: config.local,
-        models: models.map(modelPreview), defaultModelEntryId: config.entryId,
+        model: config?.model || '', endpointHost: config?.host || '', localModel: Boolean(config?.local), modelIssue,
+        models: models.map(modelPreview), defaultModelEntryId: config?.entryId || '',
         archiveState,
-        sourceCharacters: { abstract: abstract.length, pdf: pdfText.length,
-          notes: notes.reduce((sum, entry) => sum + entry.text.length, 0),
-          highlights: annotations.reduce((sum, entry) => sum + entry.text.length, 0),
-          comments: annotations.reduce((sum, entry) => sum + entry.comment.length, 0) },
+        sourceCharacters,
         sourceScope: scope, quickCalls: 1,
         deepCalls: readingMode === 'full' && pdfText.length > 24000 ? pdfSegmentsForAI(pdfText, 24000).length + 1 : 1,
-        estimatedCharacters: abstract.length + pdfText.length +
-          notes.map((entry) => entry.text).join('').length +
-          annotations.map((entry) => entry.text + entry.comment).join('').length };
+        estimatedCharacters: Object.values(sourceCharacters).reduce((total, size) => total + size, 0) };
       } finally {
         options.signal?.removeEventListener('abort', cancel);
         this._aiCancellers.delete(cancel);
@@ -3422,6 +3393,7 @@
       }
       if (options.readingMode && options.readingMode !== prepared.readingMode)
         throw new Error('读取范围已变化，请重新读取并确认分析范围。');
+      if (!prepared.config?.available) throw new Error('请先配置可用模型，然后重新读取资料并确认发送。');
       const modelEntryId = options.modelEntryId || prepared.config.entryId;
       const previewConfig = prepared.models?.find((entry) => entry.entryId === modelEntryId && entry.available) ||
         (modelEntryId === prepared.config.entryId ? prepared.config : null);
@@ -3430,8 +3402,7 @@
       const latestPagePref = Number(Zotero.Prefs.get('extensions.mindflow.aiMaxPdfPages', true));
       const latestMaxPages = [50, 120, 200].includes(latestPagePref) ? latestPagePref : 120;
       if (latestConfig.fingerprint !== previewConfig.fingerprint || latestMaxPages !== prepared.maxPages) throw new Error('模型配置已变化，请重新读取并确认分析范围。');
-      const selectedSources = Object.fromEntries(['abstract', 'pdf', 'notes', 'highlights', 'comments']
-        .map((key) => [key, ['abstract', 'pdf'].includes(key) ? options.sources?.[key] !== false : options.sources?.[key] === true]));
+      const selectedSources = selectedResearchSources(options.sources, researchCharacters(prepared));
       const { item, itemData, pdfURI } = prepared;
       const config = latestConfig;
       const reasoningLevel = options.reasoningLevel || 'default';
@@ -3466,10 +3437,16 @@
       try {
       const progress = (phase, completed, total) => options.onProgress?.(phase, completed, total);
       const partialReading = prepared.readingMode !== 'full';
-      const mode = ['quick', 'standard', 'deep'].includes(options.mode) ? options.mode : 'standard';
-      const analysisFocus = ['all', 'abstract', 'methods', 'results', 'discussion', 'conclusion'].includes(options.analysisFocus) ? options.analysisFocus : 'all';
-      if (['methods', 'results', 'discussion'].includes(analysisFocus) && (prepared.readingMode !== 'full' || !pdfText)) throw new Error('所选分析侧重需要读取并发送 PDF 全文；请将读取范围改为全文，或改选其他侧重。');
-      if (analysisFocus === 'conclusion' && (!['conclusion', 'key-sections', 'full'].includes(prepared.readingMode) || !pdfText)) throw new Error('“结论与贡献”侧重需要读取并发送结论或全文；请调整读取范围。');
+      const mode = researchDepths.includes(options.mode) ? options.mode : 'standard';
+      const analysisFocus = options.analysisFocus || 'all';
+      const issue = researchFocusIssue(analysisFocus, prepared.readingMode, Boolean(pdfText),
+        Boolean(abstract), prepared.sectionStatus?.missing);
+      if (issue) throw new Error({
+        'need-full': '所选分析侧重需要读取并发送 PDF 全文，请调整读取范围。',
+        'need-conclusion': '请选中已识别的结论或全文后分析。',
+        'need-abstract': '分析摘要前，请选中摘要资料。',
+        'invalid-focus': '请重新选择有效的分析目标。',
+      }[issue]);
       const scopeKey = JSON.stringify([template.id, template.version, config.fingerprint, reasoningLevel, mode,
         Object.values(selectedSources), customPrompt, analysisFocus]);
       if (prepared.results?.[scopeKey]) {
@@ -3869,32 +3846,6 @@
         let savedAttachment = false;
         let savedNote = false;
         let noteError = '';
-        let savedPath = '';
-
-        // Save to Custom Local Path if configured
-        let customSavePath = '';
-        try {
-          if (Zotero.Prefs) {
-            customSavePath = Zotero.Prefs.get('extensions.mindflow.customSavePath', true) || '';
-          }
-        } catch (_) {}
-
-        if (!usedUnlinkedContainer && customSavePath && typeof customSavePath === 'string') {
-          customSavePath = customSavePath.trim();
-          if (customSavePath) {
-            try {
-              const localFilePath = PathUtils.join(customSavePath, `${safeTitle}-${docToken}.mindflow`);
-              const localContent = JSON.stringify(doc, null, 2);
-              await IOUtils.writeUTF8(localFilePath, localContent, {
-                tmpPath: `${localFilePath}.tmp`, backupFile: `${localFilePath}.bak`, flush: true,
-              });
-              savedPath = localFilePath;
-              Zotero.log?.(`[AtlasFlow] Successfully saved copy to custom path: ${localFilePath}`);
-            } catch (err) {
-              Zotero.logError?.(`[AtlasFlow] Failed to write to customSavePath: ${err}`);
-            }
-          }
-        }
 
         if (parentItem) {
           const isItemEditable = typeof parentItem.isEditable === 'function' ? parentItem.isEditable() : (parentItem.deleted ? false : true);
@@ -3902,7 +3853,6 @@
           if (!isItemEditable || library?.editable === false || library?.filesEditable === false) {
             return {
               success: false,
-              savedPath,
               message: (!isItemEditable || library?.editable === false)
                 ? '目标文献或所在群组库为只读（或已删除）；导图仅保存在本地，未写入该文献。'
                 : '目标 Zotero 群组库不允许上传附件；导图仅保存在本地，未写入该文献。',
@@ -3919,6 +3869,7 @@
           // Filenames and titles are display fields, never document identity.
           let existingAtt = null;
           let archivedAtt = null;
+          let verifiedPath, verifiedText;
           try {
             const sourceKey = forceUnlinked ? null : doc.metadata?.zoteroAttachmentKey;
             const sourceLibrary = doc.metadata?.zoteroAttachmentLibraryID;
@@ -3943,7 +3894,18 @@
             if (existingAtt) {
               const path = await existingAtt.getFilePathAsync?.();
               if (!path || !await IOUtils.exists(path)) throw new Error('已有导图附件未下载；请先下载再更新');
-              const original = JSON.parse(await IOUtils.readUTF8(path));
+              verifiedPath = path;
+              verifiedText = await IOUtils.readUTF8(path);
+              const original = JSON.parse(verifiedText);
+              // A copied attachment can be assigned a distinct workspace ID on open.
+              // Only the exact file observed at open and its persisted binding may migrate.
+              if (original?.id !== doc.id) {
+                const linked = workspaceRaw && JSON.parse(workspaceRaw).metadata;
+                if (!original?.id || this._openedAttachmentIds?.get(existingAtt) !== original.id ||
+                    linked?.zoteroAttachmentKey !== existingAtt.key || linked.zoteroAttachmentLibraryID !== existingAtt.libraryID) {
+                  throw new Error('附件内的导图身份已变化，请重新打开附件核对，原文件未覆盖');
+                }
+              }
               const baselineUpdatedAt = mfStorage?.getBaselineUpdatedAt?.(doc.id, doc.revision);
               const compareUpdatedAt = Number.isFinite(baselineUpdatedAt) ? baselineUpdatedAt : doc.updatedAt;
               const comparableDoc = (d) => JSON.stringify([d?.title ?? '', d?.root ?? null, Array.isArray(d?.relationships) ? d.relationships : []]);
@@ -3959,34 +3921,21 @@
           // 2. Update existing attachment or create a new one
           if (existingAtt) {
             try {
-              let updated = false;
               const targetPath = await existingAtt.getFilePathAsync?.();
-              if (targetPath) {
-                const parentDir = PathUtils.parent(targetPath);
-                await IOUtils.makeDirectory(parentDir, { createAncestors: true, ignoreExisting: true });
-                await IOUtils.writeUTF8(targetPath, serializedDoc, {
-                  tmpPath: `${targetPath}.tmp`,
-                  backupFile: `${targetPath}.bak`,
-                  flush: true,
-                });
-                updated = true;
-              } else if (typeof existingAtt.relinkAttachmentFile === 'function') {
-                updated = await existingAtt.relinkAttachmentFile(tempPath);
+              if (!targetPath || targetPath !== verifiedPath || await IOUtils.readUTF8(targetPath) !== verifiedText ||
+                  existingAtt.deleted || existingAtt.parentItemID !== parentItem.id || existingAtt.libraryID !== parentItem.libraryID) {
+                throw new Error('附件位置、归属或内容已变化，请重新打开后核对');
               }
-              if (updated) {
-                if (Number(existingAtt.parentItemID) !== Number(parentItem.id)) {
-                  existingAtt.parentItemID = parentItem.id;
-                }
-                const newTitle = `${attachmentFilename} (AtlasFlow 导图源文件)`;
-                if (existingAtt.getField?.('title') !== newTitle) {
-                  existingAtt.setField('title', newTitle);
-                }
-                existingAtt.attachmentSynced = false;
-                existingAtt.attachmentHash = null;
-                await existingAtt.saveTx();
-                archivedAtt = existingAtt;
-                savedAttachment = true;
-              }
+              await IOUtils.writeUTF8(targetPath, serializedDoc, {
+                tmpPath: targetPath + '.tmp', backupFile: targetPath + '.bak', flush: true,
+              });
+              const newTitle = attachmentFilename + ' (AtlasFlow 导图源文件)';
+              if (existingAtt.getField?.('title') !== newTitle) existingAtt.setField('title', newTitle);
+              existingAtt.attachmentSynced = false;
+              existingAtt.attachmentHash = null;
+              await existingAtt.saveTx();
+              archivedAtt = existingAtt;
+              savedAttachment = true;
             } catch (updateErr) {
               noteError = `已有导图附件更新受阻: ${updateErr?.message || updateErr}`;
               Zotero.logError?.('[AtlasFlow] Existing attachment update failed: ' + updateErr);
@@ -4031,6 +3980,7 @@
               if (archivedAtt.parentItemID !== parentItem.id || archivedAtt.libraryID !== parentItem.libraryID ||
                   !parentAttachments.includes(archivedAtt.id) || !path || !await IOUtils.exists(path) ||
                   await IOUtils.readUTF8(path) !== serializedDoc) throw new Error('附件归属或写后回读校验失败');
+              this._openedAttachmentIds?.set(archivedAtt, doc.id);
               if (doc?.id) mfStorage?.markAttachmentSynced?.(doc.id, doc.updatedAt);
             } catch (error) {
               savedAttachment = false;
@@ -4109,28 +4059,20 @@
           const completedTargets = [
             savedAttachment ? `子附件：${safeTitle}-${docToken}.mindflow` : '',
             savedNote ? '子笔记：导图结构化大纲' : '',
-            savedPath ? `本地备份：${savedPath}` : '',
           ].filter(Boolean);
           const success = savedAttachment;
           const locationLabel = usedUnlinkedContainer ? '独立导图位置' : '文献';
           const successMsg = `${success ? '归档完成' : '附件归档失败'}：${locationLabel}【${itemTitle.length > 25 ? itemTitle.slice(0, 25) + '...' : itemTitle}】${completedTargets.length ? `\n- ${completedTargets.join('\n- ')}` : ''}${noteError ? `\n- ${noteError}` : ''}`;
 
-          return { success, message: successMsg, parentItemTitle: itemTitle, savedPath,
+          return { success, message: successMsg, parentItemTitle: itemTitle,
             parentItemUri: itemSelectUri(parentItem), parentLibraryID: parentItem.libraryID,
             attachmentKey: savedAttachment ? archivedAtt.key : undefined,
             attachmentLibraryID: savedAttachment ? archivedAtt.libraryID : undefined,
             usedUnlinkedContainer, noteRequested: shouldCreateNote, savedNote, noteError };
         } else {
-          // If no parent item found
-          let msg = '';
-          if (savedPath) {
-            msg = `已保存本地备份，但未归档至 Zotero 文献附件：\n${savedPath}\n\n请确认目标文献仍存在，并且所在文献库可编辑。`;
-          } else {
-            msg = explicitReference
-              ? '未找到关联的 Zotero 文献条目；未向当前选中的其他文献归档。请检查原条目是否已删除或当前文献库是否可用。'
-              : '未确定唯一的 Zotero 文献归档目标，且未设置本地备份目录。请先仅选中一篇目标文献。';
-          }
-          return { success: false, message: msg, savedPath };
+          return { success: false, message: explicitReference
+            ? '未找到关联的 Zotero 文献条目；未向当前选中的其他文献归档。请检查原条目是否已删除或当前文献库是否可用。'
+            : '未确定唯一的 Zotero 文献归档目标，请先选中一篇目标文献。' };
         }
       } catch (err) {
         Zotero.logError?.('[AtlasFlow] saveMindMapToItem error: ' + err);

@@ -1,6 +1,6 @@
 import { MapPreview } from './MapPreview';
 import { MindFlowMark } from '../../components/brand/MindFlowMark';
-import { LayoutGrid, List, ArrowRight, Clock3, Quote, RefreshCw, FolderInput, Layers, LibraryBig } from 'lucide-react';
+import { LayoutGrid, List, ArrowRight, Clock3, Quote, RefreshCw, FolderInput, Layers, LibraryBig, FolderPlus, SearchX } from 'lucide-react';
 import { msg } from '../../services/projects/messages';
 import { inspectSources, mergeSources } from '../../services/projects/sources';
 import { SourceBoard } from './SourceBoard';
@@ -27,6 +27,7 @@ import { Archive } from 'lucide-react';
 type View = 'overview'|'papers'|'map'|'writing';
 const tabs = [['overview',msg('overview'),Library],['papers',msg('papers'),BookOpen],['map',msg('map'),Workflow],['writing',msg('writing'),FileText]] as const;
 const latest = 'mindflow_last_topic';
+const modified=new Intl.DateTimeFormat(undefined,{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'});
 const remember = (value:string)=>{ try {safeStorage.setItem(latest,value);} catch { /* optional preference */ } };
 export function ResearchDesk({ctx}:{ctx:AppContext}) {
   const current:MindMapDocument=ctx.doc;
@@ -53,12 +54,16 @@ export function ResearchDesk({ctx}:{ctx:AppContext}) {
   const [status,setStatus]=useState(archiveStatus);
   const sequence=useRef(0);
   const topic=topics.find(d=>d.id===active);
-  const ids=topic ? members(topic) : [];
-  const membership=new Set(ids);
-  const assigned=useMemo(()=>new Set(topics.flatMap(members)),[topics]);
-  const maps=all.filter(d=>!isProject(d.id));
-  const filtered=view!=='overview'?[]:maps.slice().sort((a,b)=>b.updatedAt-a.updatedAt).filter(d=>(mode==='all'||(mode==='unfiled'?!assigned.has(d.id):membership.has(d.id))) &&
-    d.title.toLowerCase().includes(query.trim().toLowerCase()));
+  const byTopic=useMemo(()=>new Map(topics.map(t=>[t.id,members(t)])),[topics]);
+  const ids=useMemo(()=>byTopic.get(active)||[],[active,byTopic]);
+  const membership=useMemo(()=>new Set(ids),[ids]);
+  const assigned=useMemo(()=>new Set([...byTopic.values()].flat()),[byTopic]);
+  const maps=useMemo(()=>all.filter(d=>!isProject(d.id)).sort((a,b)=>b.updatedAt-a.updatedAt),[all]);
+  const term=query.trim().toLocaleLowerCase();
+  const filtered=useMemo(()=>view!=='overview'?[]:maps.filter(d=>
+    (mode==='all'||(mode==='unfiled'?!assigned.has(d.id):membership.has(d.id))) &&
+    (!term||[d.title,d.zoteroItemTitle].some(value=>typeof value==='string'&&value.toLocaleLowerCase().includes(term)))
+  ),[maps,assigned,membership,term,mode,view]);
   const selectable=new Set(filtered.filter(m=>!m.corrupt&&(mode==='members'||!membership.has(m.id))).map(m=>m.id));
   const selected=new Set(checked.filter(id=>selectable.has(id)));
   const panel=view!=='map' && !ctx.isZenMode && !ctx.isGraphOpen;
@@ -104,11 +109,20 @@ export function ResearchDesk({ctx}:{ctx:AppContext}) {
     hidden.forEach(el=>{el.inert=true;});
     const controller=new AbortController();
     window.addEventListener('keydown',e=>{
-      if(e.key==='Escape'){e.preventDefault();setCreating(null);setView('map');}
+      if(e.key==='Escape'&&!e.isComposing){
+        e.preventDefault();
+        if(creating)setCreating(null);
+        else if(query){setQuery('');setChecked([]);}
+        else setView('map');
+      }
       e.stopPropagation();
     },{capture:true,signal:controller.signal});
     return ()=>{controller.abort();hidden.forEach(el=>{el.inert=false;});};
-  },[panel]);
+  },[panel,creating,!!query]);
+  function browse(next:typeof mode){
+    setMode(next);setView('overview');setChecked([]);setCreating(null);setQuery('');setReport('');
+  }
+  function newTopic(){browse('members');setCreating('topic');setName('');}
   async function run(action:()=>Promise<void>) {
     if(busy)return;
     setBusy(true);setError('');
@@ -201,8 +215,10 @@ export function ResearchDesk({ctx}:{ctx:AppContext}) {
   const data=useMemo(()=>topic&&panel&&view!=='writing'?inspectSources(topic.root):
     {groups:[],total:0,sources:0,changed:0},[topic,panel,view,epoch]);
   const rows=panel&&view==='writing'?outline(current.root):[];
-  const available=new Set(maps.map(m=>m.id));
-  const broken=ids.filter(id=>!available.has(id));
+  const broken=useMemo(()=>{
+    const available=new Set(maps.filter(m=>!m.corrupt).map(m=>m.id));
+    return ids.filter(id=>!available.has(id));
+  },[maps,ids]);
 
   if(ctx.isZenMode)return null;
   return <>
@@ -212,34 +228,33 @@ export function ResearchDesk({ctx}:{ctx:AppContext}) {
         onClick={()=>void run(()=>show(key))}><Icon size={15}/>{label}</button>)}
       <button aria-pressed={ctx.isGraphOpen} onClick={()=>void run(async()=>{setView('map');ctx.setIsGraphOpen(!ctx.isGraphOpen);})}><Network size={16}/>{msg('graph')}</button>
       <span className="mf-flex"/>
-      {current.revision && archivedRevision(current.id)===current.revision && ctx.cleanDocRef.current===current && status.count===0&&<small role="status">{msg('archived')}</small>}
+      {!!current.revision && archivedRevision(current.id)===current.revision && ctx.cleanDocRef.current===current && status.count===0&&<small role="status">{msg('archived')}</small>}
       {status.count>0 && <button className="mf-retry" title={status.failure} onClick={()=>void drain(true)}>
         {status.failure?msg('retry'):status.paused?msg('pending'):msg('saving')} · {status.count}</button>}
       {!panel&&!ctx.isGraphOpen&&<SaveLocation ctx={ctx}/>}
       <button title={msg('zen')} aria-label={msg('zen')} onClick={()=>{setView('map');ctx.setIsGraphOpen(false);void ctx.toggleZen();}}><Maximize2 size={16}/></button>
     </nav>
-    {error && <div className="mf-alert" role="alert">{error}<button onClick={()=>setError('')}><X size={15}/></button></div>}
+    {error && <div className="mf-alert" role="alert">{error}<button aria-label={msg('ai-close')} onClick={()=>setError('')}><X size={15}/></button></div>}
     {panel&&<section className="mf-desk" aria-label={msg('topics')}>
       <aside>
-        <button className="mf-new" onClick={()=>{setCreating('topic');setView('overview');setName('');}}><Plus size={16}/>{msg('new')}</button>
+        <button className="mf-new" disabled={busy||creating==='topic'} onClick={newTopic}><Plus size={16}/>{msg('new')}</button>
         <h3>{msg('topics')} · {topics.length}</h3>
-        {topics.map(t=><button key={t.id} aria-pressed={active===t.id&&mode==='members'} onClick={()=>{
-          void run(async()=>{await position?.(t,false);setActive(t.id);remember(t.id);});setMode('members');setView('overview');setChecked([]);setCreating(null);setQuery('');
-        }}><FolderOpen size={15}/><span>{t.title}</span><small>{members(t).length}</small></button>)}
+        {topics.map(t=><button key={t.id} disabled={busy} title={t.title} aria-pressed={active===t.id&&(view==='papers'||mode==='members')} onClick={()=>{
+          void run(async()=>{await position?.(t,false);setActive(t.id);remember(t.id);browse('members');});
+        }}><FolderOpen size={15}/><span>{t.title}</span><small>{byTopic.get(t.id)?.length}</small></button>)}
         <h3>{msg('maps')}</h3>
-        {(['unfiled','all'] as const).map(k=><button key={k} aria-pressed={mode===k} onClick={()=>{
-          setMode(k);setView('overview');setChecked([]);setCreating(null);setQuery('');
-        }}>{k==='all'?<Layers size={15}/>:<FolderInput size={15}/>}<span>{k==='all'?msg('all'):msg('unfiled')}</span><small>{k==='all'?maps.length:maps.filter(d=>!assigned.has(d.id)).length}</small></button>)}
+        {(['unfiled','all'] as const).map(k=><button key={k} disabled={busy} aria-pressed={mode===k&&view==='overview'} onClick={()=>browse(k)}>
+          {k==='all'?<Layers size={15}/>:<FolderInput size={15}/>}<span>{k==='all'?msg('all'):msg('unfiled')}</span><small>{k==='all'?maps.length:maps.filter(d=>!assigned.has(d.id)).length}</small></button>)}
       </aside>
       <main key={view+mode+active} aria-busy={busy}>
-        <div className="mf-heading"><h2>{view==='writing'?current.title:view==='papers'? msg('project-papers'):mode==='unfiled'?msg('unfiled'):mode==='all'?msg('all'):topic?.title||msg('start')}</h2>
+        <div className="mf-heading"><h2>{creating==='topic'?msg('new'):view==='writing'?current.title:view==='papers'? [msg('project-papers'),topic?.title].filter(Boolean).join(' · '):mode==='unfiled'?msg('unfiled'):mode==='all'?msg('all'):topic?.title||msg('start')}</h2>
           <button className="mf-back" title={msg('back')} aria-label={msg('back')} onClick={()=>setView('map')}><X size={17}/></button></div>
-        {creating&&<form onSubmit={e=>{e.preventDefault();void run(create);}}>
-          <input autoFocus required maxLength={120} value={name} placeholder={creating==='topic'?msg('project-name'):msg('map-name')} onChange={e=>setName(e.target.value)}/>
+        {creating&&<form key={creating} onSubmit={e=>{e.preventDefault();if(name.trim())void run(create);}}>
+          <input autoFocus required maxLength={120} value={name} aria-label={msg(creating==='topic'?'project-name':'map-name')} placeholder={creating==='topic'?msg('project-name'):msg('map-name')} onChange={e=>setName(e.target.value)}/>
           <button className="mf-primary" disabled={busy||!name.trim()}>{msg('create')}</button>
           <button type="button" onClick={()=>setCreating(null)}>{msg('cancel')}</button></form>}
-        {view==='overview'&&<>
-          {topic&&mode==='members'&&<div className="mf-actions">
+        {view==='overview'&&creating!=='topic'&&<>
+          {topic&&mode==='members'&&!creating&&<div className="mf-actions">
             <button className="mf-primary" onClick={()=>{setName('');setCreating('map');}}><Plus size={15}/>{msg('new-map')}</button>
             <button onClick={()=>void run(()=>open(topic.id))}><Workflow size={15}/>{msg('links')}</button>
             <button onClick={()=>{setReview(false);setView('papers');}}><LibraryBig size={15}/>{msg('resources')} · {data.sources}</button>
@@ -254,8 +269,13 @@ export function ResearchDesk({ctx}:{ctx:AppContext}) {
             <button data-changed={data.changed>0} onClick={()=>{setReview(true);setView('papers');}}><RefreshCw size={14}/><b>{data.changed}</b> {msg('changes')}</button>
             {broken.length>0&&<strong>{broken.length} {msg('missing')}</strong>}
           </div>}
-          <div className="mf-tools">
+          {topic&&mode!=='members'&&<div className="af-target" title={topic.title}>
+            <FolderInput size={15}/>{msg('add')} <b>{topic.title}</b>
+            <button onClick={()=>browse('members')}>{msg('overview')}<ChevronRight size={14}/></button></div>}
+          {(topic||mode!=='members')&&<div className="mf-tools af-map-tools">
             <h3><Clock3 size={15}/>{msg('recent')}</h3>
+            {topic&&mode==='members'&&maps.some(m=>!m.corrupt&&!membership.has(m.id))&&
+              <button className="af-link-existing" disabled={busy} onClick={()=>browse('all')}><FolderPlus size={15}/>{msg('link-existing')}</button>}
             <div className="mf-search"><Search size={15}/><input aria-label={msg('search')} placeholder={msg('search')} value={query} onChange={e=>{setQuery(e.target.value);setChecked([]);}}/>
             {query&&<button aria-label={msg('clear')} onClick={()=>{setQuery('');setChecked([]);}}><X size={13}/></button>}</div>
             <div className="mf-switch">{[true,false].map(g=>{
@@ -267,10 +287,15 @@ export function ResearchDesk({ctx}:{ctx:AppContext}) {
               {msg(selected.size===selectable.size?'clear-selection':'select-all')}</button>}
             {topic&&selected.size>0&&<button className="mf-batch" disabled={busy} onClick={()=>void run(async()=>{
               await editTopic(d=>linkMaps(d,maps.filter(m=>selected.has(m.id)),mode==='members'));setChecked([]);
-            })}>{mode==='members'?msg('remove'):msg('add')+' '+topic.title} · {selected.size}</button>}</div>
-          {!topic&&mode==='members'&&<p>{msg('first')}</p>}
-          {topic&&mode==='members'&&!filtered.length&&!query&&<p>{msg('empty')}</p>}
-          {!filtered.length&&(query||mode!=='members')&&<p className="mf-empty">{msg(query?'no-results':'no-maps')}</p>}
+              if(mode!=='members')browse('members');
+            })}><span>{mode==='members'?msg('remove'):msg('add')+' '+topic.title}</span> · {selected.size}</button>}</div>}
+          {!filtered.length&&!creating&&<div className="mf-empty" role="status">
+            {term?<SearchX size={24}/>:<FolderOpen size={24}/>}
+            <p>{msg(term?'no-results':mode!=='members'?'no-maps':topic?'empty':'first')}</p>
+            {term?<button onClick={()=>setQuery('')}>{msg('clear')}</button>:!topic?
+              <button className="mf-primary" onClick={newTopic}><Plus size={15}/>{msg('new')}</button>:
+              mode==='unfiled'&&<button onClick={()=>browse('all')}>{msg('all')}</button>}
+          </div>}
           <div className={grid?'mf-catalog is-grid':'mf-catalog is-list'}>
           {filtered.map(m=><div className="mf-row" key={m.id} data-selected={selected.has(m.id)} data-current={m.id===current.id}>
             {topic&&<input type="checkbox" disabled={!selectable.has(m.id)} aria-label={msg('select')+' '+m.title} checked={selected.has(m.id)}
@@ -278,8 +303,9 @@ export function ResearchDesk({ctx}:{ctx:AppContext}) {
             <button className="mf-open" title={m.title} disabled={m.corrupt} onClick={()=>void run(()=>open(m.id))}>
               {grid?<MapPreview map={m}/>:<Workflow size={16}/>}
               <span className="mf-map-title">{m.title}</span>
-              <small>{m.id===current.id&&<em>{msg('current')}</em>}
-                {new Date(m.updatedAt).toLocaleString(undefined,{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'})}</small>
+              <small>{m.corrupt?msg('map-unavailable'):<>
+                {mode!=='members'&&membership.has(m.id)?<em>{msg('linked')}</em>:m.id===current.id&&<em>{msg('current')}</em>}
+                {Math.abs(m.updatedAt)<=8.64e15&&modified.format(m.updatedAt)}</>}</small>
             </button></div>)}</div>
         </>}
         {view==='papers'&&<>
@@ -288,7 +314,8 @@ export function ResearchDesk({ctx}:{ctx:AppContext}) {
             refresh={()=>void run(async()=>{await refresh();refreshSources(v=>v+1);setReport('');})}
             open={id=>void run(()=>open(topic.id,id))}
             update={(id,evidence)=>void run(()=>editTopic(d=>({...d,root:updateNode(d.root,id,{evidence,link:evidence.uri})})))}
-          />:<p>{msg('no-topic')}</p>}
+          />:<div className="mf-empty"><LibraryBig size={24}/><p>{msg('no-topic')}</p>
+            <button className="mf-primary" onClick={newTopic}><Plus size={15}/>{msg('new')}</button></div>}
         </>}
         {view==='writing'&&<>
           <div className="mf-actions"><button className="mf-primary" onClick={()=>{setView('map');void ctx.showWorkbenchTab('outline');}}>{msg('edit')}</button>

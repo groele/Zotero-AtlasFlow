@@ -8,7 +8,8 @@ import { SettingsService, sanitizeSettings } from '../src/services/storage/setti
 import { safeStorage } from '../src/services/storage/safeStorage';
 import { parseOPMLString, importFromMarkdown, importMarkdownDocument, exportToMarkdown, exportToInteractiveHTML, generateMermaidMindmap } from '../src/services/io/exporter';
 import { computeLayout, measureNodeWithLines } from '../src/core/layout/layoutEngine';
-import { computeWorldViewport, cullViewportNodes, cullViewportConnections } from '../src/core/layout/viewportCull';
+import { computeWorldViewport, createConnectionCuller, cullViewportNodes, cullViewportConnections } from '../src/core/layout/viewportCull';
+import { bindCanvasGestures } from '../src/components/canvas/CanvasTouch';
 import { THEMES } from '../src/core/theme/themes';
 import { uiText } from '../src/services/zotero/zoteroBridge';
 import { BackupService } from '../src/services/storage/backupService';
@@ -502,6 +503,67 @@ await run('exportToMarkdown + importMarkdownDocument round-trip internalLink, #1
   assert.equal(imported.relationships![0].toId, imported.root.children[1].id);
   assert.equal(imported.relationships![0].label, 'supports');
 });
+await run('deep layouts measure visible branches in linear work and discard stale spans on edit', () => {
+  for (const layoutType of ['mindmap', 'logic-right', 'org-down'] as const) {
+    let reads = 0;
+    const chain: MindMapNode = { id: 'start', text: 'Root', children: [] };
+    let tip = chain;
+    for (let i = 0; i < 96; i++) {
+      const child: MindMapNode = { id: 'branch_' + i, get text() { reads++; return 'Topic'; }, children: [] };
+      tip.children.push(child);
+      tip = child;
+    }
+    const layout = computeLayout(chain, layoutType, THEMES['classic-blue']);
+    assert.equal(layout.nodes.length, 97);
+    assert.ok(reads <= 4 * layout.nodes.length, layoutType + ' repeated measurements: ' + reads);
+    tip.children.push({ id: 'added', text: 'Extended branch', children: [] });
+    const expanded = computeLayout(chain, layoutType, THEMES['classic-blue']);
+    assert.equal(expanded.nodes.length, 98);
+    assert.notDeepEqual(expanded.bounds, layout.bounds);
+    tip.isExpanded = false;
+    assert.deepEqual(computeLayout(chain, layoutType, THEMES['classic-blue']).bounds, layout.bounds);
+  }
+});
+await run('wheel bursts, pinch translation and lifting one finger keep the intended canvas anchor', () => {
+  const target = Object.assign(new EventTarget(), {
+    getBoundingClientRect: () => ({ left: 100, top: 30 }), clientWidth: 600, clientHeight: 400,
+  });
+  const view = { current: { x: 0, y: 0, scale: 1 } };
+  let updates = 0;
+  const dispose = bindCanvasGestures(target as unknown as HTMLDivElement, view, () => { updates++; }, .25);
+  const send = (name: string, detail: object) => target.dispatchEvent(Object.assign(new Event(name, { cancelable: true }), detail));
+  const pan = { deltaX: 2, deltaY: 3, deltaMode: 1 };
+  send('wheel', pan);
+  send('wheel', pan);
+  assert.deepEqual(view.current, { x: -64, y: -96, scale: 1 });
+  const zoom = { ctrlKey: true, clientX: 200, clientY: 80, deltaY: -1 };
+  for (let i = 0; i < 8; i++) send('wheel', zoom);
+  assert.equal(view.current.scale, 3);
+  assert.ok(Math.abs((100 - view.current.x) / view.current.scale - 164) < 1e-9);
+  assert.ok(Math.abs((50 - view.current.y) / view.current.scale - 146) < 1e-9);
+  send('wheel', { ...zoom, deltaY: 0 });
+  assert.equal(view.current.scale, 3);
+  for (let i = 0; i < 20; i++) send('wheel', { ...zoom, deltaY: 1 });
+  assert.equal(view.current.scale, .05);
+  assert.ok(Math.abs((100 - view.current.x) / view.current.scale - 164) < 1e-9);
+  const startY = view.current.y;
+  send('wheel', { deltaMode: 2, deltaY: 1, deltaX: 0 });
+  assert.equal(view.current.y, startY - 400);
+  view.current = { x: 10, y: 20, scale: 1 };
+  const finger = (clientX: number, clientY: number) => ({ clientX, clientY });
+  send('touchstart', { touches: [finger(130, 80), finger(170, 80)] });
+  send('touchmove', { touches: [finger(130, 90), finger(210, 90)] });
+  assert.deepEqual(view.current, { x: -10, y: 0, scale: 2 });
+  send('touchend', { touches: [finger(130, 90)] });
+  send('touchmove', { touches: [finger(140, 84)] });
+  assert.deepEqual(view.current, { x: 0, y: -6, scale: 2 });
+  const before = updates;
+  send('touchcancel', { touches: [] });
+  send('touchmove', { touches: [finger(200, 100)] });
+  dispose();
+  send('wheel', pan);
+  assert.equal(updates, before);
+});
 await run('layout memoization, collapsed subtree skip, and viewport culling preserve pinned nodes', () => {
   const sampleNode: MindMapNode = { id: 'm1', text: 'Memoized node with long text for wrapping check', children: [] };
   const m1 = measureNodeWithLines(sampleNode, 1, false);
@@ -532,6 +594,14 @@ await run('layout memoization, collapsed subtree skip, and viewport culling pres
   const culledConns = cullViewportConnections(layout.connections, layout.nodes, world, 120);
   assert.ok(culledConns.length < layout.connections.length);
   assert.equal(culledConns.some(c => c.toId === 'gc_0'), false);
+  const query = createConnectionCuller(layout.connections, layout.nodes);
+  assert.deepEqual(query(world), culledConns);
+  assert.equal(query(null), layout.connections);
+  assert.equal(computeWorldViewport({ x: NaN, y: 0, scale: 1 }, 800, 600), null);
+  const far = layout.nodes.find(node => node.id === 'gc_0')!;
+  assert.ok(query({ minX: far.x, maxX: far.x + 1, minY: far.y, maxY: far.y + 1 })
+    .some(edge => edge.toId === far.id));
+  assert.deepEqual(query(world), culledConns);
 });
 await run('uiText switches between Chinese default and English Zotero locale', () => {
   const g = globalThis as any;

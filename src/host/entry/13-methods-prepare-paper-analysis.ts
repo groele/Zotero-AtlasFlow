@@ -21,10 +21,14 @@
       ensureActive();
       const item = resolveItemReference(reference);
       if (!item?.isRegularItem?.()) throw new Error('请选择一篇常规 Zotero 文献。');
-      const models = this.getAIModels();
+      // Local reading is independent of whether a provider has been configured.
+      let models = [], modelIssue = '';
+      try { models = this.getAIModels(); } catch (_) {
+        modelIssue = '无法读取 llm-for-zotero 模型服务，请检查插件是否启用并完成配置。';
+      }
       const lastUsed = Zotero.Prefs.get(LLM_PREF_PREFIX + 'lastUsedModelEntryId', true);
       const config = models.find((entry) => entry.entryId === lastUsed && entry.available) || models.find((entry) => entry.available);
-      if (!config) throw new Error(models[0]?.message || '请先在 llm-for-zotero 中配置可用模型。');
+      if (!config && !modelIssue) modelIssue = '请先在 llm-for-zotero 中配置可用模型。';
 
       const itemData = this.serializeZoteroItem(item);
       if (!itemData) throw new Error('无法读取所选文献。');
@@ -148,54 +152,25 @@
               pdfState = 'PDF 未识别出明确摘要；请手动确认摘要范围';
             }
             pdfTruncated = false;
-          } else if (readingMode === 'introduction') {
-            const extractedSections = extractPaperSections(raw, 'introduction');
-            if (extractedSections.text) {
-              sectionStatus = { found: extractedSections.found, missing: extractedSections.missing };
-              pdfText = extractedSections.text.slice(0, 48000);
-              pdfState = '已从 PDF 提取引言章节';
-            } else {
-              sectionStatus = { found: [], missing: ['introduction'] };
-              pdfText = '';
-              pdfState = 'PDF 未识别出明确引言；未回退发送前部正文';
-            }
-            pdfTruncated = pageLimited || raw.length > pdfText.length;
-          } else if (readingMode === 'conclusion') {
-            const extractedSections = extractPaperSections(raw, 'conclusion');
-            if (extractedSections.text) {
-              sectionStatus = { found: extractedSections.found, missing: extractedSections.missing };
-              pdfText = extractedSections.text.slice(0, 48000);
-              pdfState = '已从 PDF 提取结论章节';
-            } else {
-              sectionStatus = { found: [], missing: ['conclusion'] };
-              pdfText = '';
-              pdfState = 'PDF 未识别出明确结论；未回退发送尾部正文';
-            }
-            pdfTruncated = pageLimited || raw.length > pdfText.length;
-          } else if (readingMode === 'key-sections') {
-            const extractedSections = extractPaperSections(raw, 'key-sections');
-            let combinedText = extractedSections.text;
-            if (!combinedText) {
-              sectionStatus = { found: [], missing: ['introduction', 'conclusion'] };
-              combinedText = '';
-              pdfState = 'PDF 未识别出完整关键章节；未回退发送首尾正文';
-            } else {
-              sectionStatus = { found: extractedSections.found, missing: extractedSections.missing };
-              pdfState = '已从 PDF 提取关键章节';
-            }
-            pdfText = combinedText.slice(0, 48000);
-            if (!abstract) {
+          } else if (readingMode !== 'full') {
+            const selected = extractPaperSections(raw, readingMode);
+            sectionStatus = { found: selected.found, missing: selected.missing };
+            pdfText = selected.text.slice(0, 48000);
+            const label = { introduction: '引言', conclusion: '结论', 'key-sections': '关键章节' }[readingMode];
+            pdfState = pdfText ? '已从 PDF 提取' + label : 'PDF 未识别出明确' + label + '，未回退发送正文';
+            if (readingMode === 'key-sections' && !abstract) {
               const selected = extractPaperSections(raw, 'abstract');
               if (selected.text) {
                 rawAbstract = selected.text.replace(/^\[所选部分：abstract\]\n/, '');
                 abstract = rawAbstract.slice(0, 12000);
                 abstractSource = 'pdf';
-              } else if (raw.length >= 100) {
-                abstract = raw.slice(0, 4000);
-                abstractSource = 'pdf';
+              } else {
+                // Unlabelled text is only a local aid, never an inferred abstract.
+                abstractExcerpt = raw.slice(0, 24000);
+                sectionStatus.missing.push('abstract');
               }
             }
-            pdfTruncated = pageLimited || raw.length > pdfText.length;
+            pdfTruncated = pageLimited || selected.text.length > pdfText.length;
           } else {
             pdfText = lengthLimited ? sampleAcrossText(raw, 144000) : raw;
             sectionStatus = { found: ['full'], missing: [] };
@@ -235,9 +210,6 @@
         }
       }
       ensureActive();
-      if (readingMode === 'full' && !abstract && !pdfText && !notes.length && !annotations.length) {
-        throw new Error('这篇文献没有可分析的摘要、PDF 文字、笔记或批注。请先下载可读 PDF 或补充摘要。');
-      }
       const preparedId = `mindflow-prepared-${Date.now()}-${Math.random().toString(36).slice(2)}`;
       if (!this._aiPrepared) this._aiPrepared = new Map();
       for (const [key, value] of this._aiPrepared) {
@@ -245,44 +217,34 @@
       }
       while (this._aiPrepared.size >= 3) this._aiPrepared.delete(this._aiPrepared.keys().next().value);
       ensureActive();
-      this._aiPrepared.set(preparedId, { createdAt: Date.now(), reference, itemData, item,
-        abstract, abstractSource, abstractExcerpt, notes, annotations, pdfText, pdfState, pdfTruncated, pdfURI, config, models, maxPages, readingMode, sectionStatus,
-        sourceWarnings: { abstractTruncated: rawAbstract.length > abstract.length,
+      const sourceWarnings = { abstractTruncated: rawAbstract.length > abstract.length,
           trimmedNotes, trimmedHighlights, trimmedComments,
           noteReadErrors: itemData.sourceReadWarnings?.noteReadErrors || 0,
           annotationReadErrors: itemData.sourceReadWarnings?.annotationReadErrors || 0,
           omittedNotes: Math.max(0, (itemData.notes || []).length - notes.length),
-          omittedAnnotations: Math.max(0, (itemData.annotations || []).length - annotations.length) } });
-      const scope = { pdfState, pdfTruncated, readingMode, sectionStatus, hasAbstract: Boolean(abstract),
-        paperHasAbstract, pdfAttachmentCount, abstractSource,
-        abstractTruncated: rawAbstract.length > abstract.length,
-        trimmedNotes, trimmedHighlights, trimmedComments,
-        noteReadErrors: itemData.sourceReadWarnings?.noteReadErrors || 0,
-        annotationReadErrors: itemData.sourceReadWarnings?.annotationReadErrors || 0,
-        pdfAttachmentTitle,
+          omittedAnnotations: Math.max(0, (itemData.annotations || []).length - annotations.length) };
+      const sourceCharacters = researchCharacters({abstract, pdfText, notes, annotations});
+      this._aiPrepared.set(preparedId, { createdAt: Date.now(), reference, itemData, item,
+        abstract, abstractSource, abstractExcerpt, notes, annotations, pdfText, pdfState, pdfTruncated,
+        pdfURI, pdfAttachmentTitle, config, models, maxPages, readingMode, sectionStatus, sourceWarnings });
+      const scope = { ...sourceWarnings, pdfState, pdfTruncated, readingMode, sectionStatus: { found: [...sectionStatus.found], missing: [...sectionStatus.missing] }, hasAbstract: Boolean(abstract),
+        paperHasAbstract, pdfAttachmentCount, abstractSource, pdfAttachmentTitle,
         noteCount: notes.length, annotationCount: annotations.length,
         highlightCount: annotations.filter((entry) => entry.text).length,
         commentCount: annotations.filter((entry) => entry.comment).length,
-        omittedNotes: Math.max(0, (itemData.notes || []).length - notes.length),
-        omittedAnnotations: Math.max(0, (itemData.annotations || []).length - annotations.length),
         pdfCharacters: pdfText.length, maxPages };
       const library = Zotero.Libraries?.get?.(item.libraryID);
       const archiveState = library?.editable === false ? '文献库只读，草稿无法归档'
         : library?.filesEditable === false ? '文献库禁止写入附件，草稿无法归档'
         : '可尝试归档到该文献';
       return { preparedId, title: itemData.title, zoteroUri: itemData.zoteroUri, readingMode, abstractText: abstract, abstractExcerpt,
-        model: config.model, endpointHost: config.host, localModel: config.local,
-        models: models.map(modelPreview), defaultModelEntryId: config.entryId,
+        model: config?.model || '', endpointHost: config?.host || '', localModel: Boolean(config?.local), modelIssue,
+        models: models.map(modelPreview), defaultModelEntryId: config?.entryId || '',
         archiveState,
-        sourceCharacters: { abstract: abstract.length, pdf: pdfText.length,
-          notes: notes.reduce((sum, entry) => sum + entry.text.length, 0),
-          highlights: annotations.reduce((sum, entry) => sum + entry.text.length, 0),
-          comments: annotations.reduce((sum, entry) => sum + entry.comment.length, 0) },
+        sourceCharacters,
         sourceScope: scope, quickCalls: 1,
         deepCalls: readingMode === 'full' && pdfText.length > 24000 ? pdfSegmentsForAI(pdfText, 24000).length + 1 : 1,
-        estimatedCharacters: abstract.length + pdfText.length +
-          notes.map((entry) => entry.text).join('').length +
-          annotations.map((entry) => entry.text + entry.comment).join('').length };
+        estimatedCharacters: Object.values(sourceCharacters).reduce((total, size) => total + size, 0) };
       } finally {
         options.signal?.removeEventListener('abort', cancel);
         this._aiCancellers.delete(cancel);

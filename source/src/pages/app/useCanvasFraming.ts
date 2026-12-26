@@ -35,18 +35,25 @@ export function useCanvasFraming(ctx: AppContext) {
     current.size = size;
     setContainerSize(size);
     if (resize && previous && view && view !== fitted) {
-      setViewport({...view, x: view.x + (size.width - previous.width) / 2,
-        y: view.y + (size.height - previous.height) / 2});
+      // A resize notification can arrive again before React commits this view.
+      current.view = {...view, x: view.x + (size.width - previous.width) / 2,
+        y: view.y + (size.height - previous.height) / 2};
+      setViewport(current.view);
       return;
     }
     const next = fit(size, bounds, minimum);
     current.fitted = !target || target === current.bounds ? next : undefined;
+    current.view = next;
     setViewport(next);
   }, [containerRef, setContainerSize, setViewport]);
 
   useLayoutEffect(() => {
     const el = containerRef.current;
     if (!el) return;
+    // A map opened in a hidden tab may initially have no measurable size.
+    // Never reuse the previous map's fit when the tab becomes visible.
+    state.current.size = undefined;
+    state.current.fitted = undefined;
     frame();
     const update = () => frame(undefined, .05, true);
     const observer = new ResizeObserver(update);

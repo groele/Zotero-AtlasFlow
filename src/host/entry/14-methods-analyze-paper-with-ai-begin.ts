@@ -19,6 +19,7 @@
       }
       if (options.readingMode && options.readingMode !== prepared.readingMode)
         throw new Error('读取范围已变化，请重新读取并确认分析范围。');
+      if (!prepared.config?.available) throw new Error('请先配置可用模型，然后重新读取资料并确认发送。');
       const modelEntryId = options.modelEntryId || prepared.config.entryId;
       const previewConfig = prepared.models?.find((entry) => entry.entryId === modelEntryId && entry.available) ||
         (modelEntryId === prepared.config.entryId ? prepared.config : null);
@@ -27,8 +28,7 @@
       const latestPagePref = Number(Zotero.Prefs.get('extensions.mindflow.aiMaxPdfPages', true));
       const latestMaxPages = [50, 120, 200].includes(latestPagePref) ? latestPagePref : 120;
       if (latestConfig.fingerprint !== previewConfig.fingerprint || latestMaxPages !== prepared.maxPages) throw new Error('模型配置已变化，请重新读取并确认分析范围。');
-      const selectedSources = Object.fromEntries(['abstract', 'pdf', 'notes', 'highlights', 'comments']
-        .map((key) => [key, ['abstract', 'pdf'].includes(key) ? options.sources?.[key] !== false : options.sources?.[key] === true]));
+      const selectedSources = selectedResearchSources(options.sources, researchCharacters(prepared));
       const { item, itemData, pdfURI } = prepared;
       const config = latestConfig;
       const reasoningLevel = options.reasoningLevel || 'default';
@@ -63,10 +63,16 @@
       try {
       const progress = (phase, completed, total) => options.onProgress?.(phase, completed, total);
       const partialReading = prepared.readingMode !== 'full';
-      const mode = ['quick', 'standard', 'deep'].includes(options.mode) ? options.mode : 'standard';
-      const analysisFocus = ['all', 'abstract', 'methods', 'results', 'discussion', 'conclusion'].includes(options.analysisFocus) ? options.analysisFocus : 'all';
-      if (['methods', 'results', 'discussion'].includes(analysisFocus) && (prepared.readingMode !== 'full' || !pdfText)) throw new Error('所选分析侧重需要读取并发送 PDF 全文；请将读取范围改为全文，或改选其他侧重。');
-      if (analysisFocus === 'conclusion' && (!['conclusion', 'key-sections', 'full'].includes(prepared.readingMode) || !pdfText)) throw new Error('“结论与贡献”侧重需要读取并发送结论或全文；请调整读取范围。');
+      const mode = researchDepths.includes(options.mode) ? options.mode : 'standard';
+      const analysisFocus = options.analysisFocus || 'all';
+      const issue = researchFocusIssue(analysisFocus, prepared.readingMode, Boolean(pdfText),
+        Boolean(abstract), prepared.sectionStatus?.missing);
+      if (issue) throw new Error({
+        'need-full': '所选分析侧重需要读取并发送 PDF 全文，请调整读取范围。',
+        'need-conclusion': '请选中已识别的结论或全文后分析。',
+        'need-abstract': '分析摘要前，请选中摘要资料。',
+        'invalid-focus': '请重新选择有效的分析目标。',
+      }[issue]);
       const scopeKey = JSON.stringify([template.id, template.version, config.fingerprint, reasoningLevel, mode,
         Object.values(selectedSources), customPrompt, analysisFocus]);
       if (prepared.results?.[scopeKey]) {

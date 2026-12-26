@@ -36,6 +36,7 @@
         if (typeof target.isRegularItem !== 'function' || !target.isRegularItem()) return null;
 
         const title = noteHtmlToText((typeof target.getField === 'function' ? target.getField('title') : target.title) || '无标题文献');
+        if (options.identityOnly) return { key: target.key, libraryID: target.libraryID, title, zoteroUri: itemSelectUri(target) };
         const date = typeof target.getField === 'function' ? target.getField('date') : target.date;
         let year = '';
         if (date) {

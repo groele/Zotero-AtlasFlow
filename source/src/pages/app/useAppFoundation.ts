@@ -35,6 +35,8 @@ export const useAppFoundation = (ctx: AppContext): void => {
   const [aiWorkflow, setAiWorkflow] = useState<{
     reference: string;
     stage: AIResearchStage;
+    pendingSave?: {doc: MindMapDocument; committed: boolean};
+    readingMode?: import('../../services/zotero/researchAnalysis').ResearchReadingMode;
     preview: ResearchInputPreview | null;
     progress: ResearchProgress | null;
     error: string;

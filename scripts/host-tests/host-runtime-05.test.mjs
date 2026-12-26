@@ -348,7 +348,8 @@ test('collection command resolves numeric IDs, caps large collections, skips chi
 
   const tab = f.tabs._tabs.find(t => t.type === 'mindflow');
   assert.ok(tab);
-  assert.equal(tab.data.items.length, 100);
+  assert.equal(f.tabs.getTabContent(tab.id).children[0]._mindflowInitialAction.items.length, 100);
+  assert.equal(tab.data.items, undefined, 'No serialized items in the notification/session payload');
   assert.equal(noteOrAttReads, 0);
 
   let getAllCalls = 0;
@@ -410,4 +411,68 @@ test('outline note preserves ordinary Summary child nodes and respects locale-aw
   fEn.doc.getElementById = (id) => (id === 'zotero-tb-add' ? toolbar : id === 'zotero-items-toolbar' ? parentTb : null);
   fEn.host.addToWindow(fEn.win);
   assert.equal(createdButtons[0]?.getAttribute('tooltiptext'), 'Open Zotero AtlasFlow Mind Map Workspace');
+});
+
+test('paper archive never writes an extra title-named file in the mirror folder', async () => {
+  const f=fixture(), p=f.paper('PAPERAAA');
+  f.prefs.set('extensions.mindflow.customSavePath','/research');
+  const path='/research/A-doc_a.mindflow';
+  f.disk.set(path,'external data');
+  const payload={doc:f.map(),parentItemKey:'zotero://select/library/items/PAPERAAA'};
+  p.isEditable=()=>false;
+  assert.equal((await f.host.saveMindMapToItem(payload)).success,false);
+  p.isEditable=()=>true;
+  assert.equal((await f.host.saveMindMapToItem(payload)).success,true);
+  assert.equal(f.disk.get(path),'external data');
+  assert.deepEqual([...f.disk.keys()].filter(key=>key.startsWith('/research/')),[path]);
+});
+
+test('an explicit attachment key cannot overwrite a different map under the same paper', async () => {
+  const f=fixture(), p=f.paper('PAPERAAA'), a=f.attachment('ATTACHAA',1,p.id,'/map.mindflow');
+  p.attachments.push(a.id);
+  const other=JSON.stringify({...f.map('doc_other'),updatedAt:1});
+  f.disk.set(a.path,other);
+  const doc={...f.map(),metadata:{zoteroAttachmentKey:a.key,zoteroAttachmentLibraryID:1}};
+  const result=await f.host.saveMindMapToItem({doc,parentItemKey:'zotero://select/library/items/PAPERAAA'});
+  assert.equal(result.success,false);
+  assert.match(result.message,/身份/);
+  assert.equal(f.disk.get(a.path),other);
+  assert.equal(p.attachments.length,1);
+});
+
+test('a forked attachment can migrate its observed ID only once and cannot overwrite a replacement', async () => {
+  const f=fixture(), p=f.paper('PAPERAAA'), a=f.attachment('ATTACHAA',1,p.id,'/map.mindflow');
+  p.attachments.push(a.id);
+  const original=JSON.stringify(f.map('doc_original'));
+  f.disk.set(a.path,original);
+  const doc=await f.host.workspaceStorage('commitDocument',{expectedRevision:0,doc:{
+    ...f.map('doc_isolated'), metadata:{zoteroAttachmentKey:a.key,zoteroAttachmentLibraryID:1}
+  }});
+  const save=()=>f.host.saveMindMapToItem({doc,parentItemKey:'zotero://select/library/items/PAPERAAA'});
+  assert.equal((await save()).success,false);
+  let opened;
+  f.host.openMindFlow=options=>{opened=options.doc;};
+  assert.equal(await f.host.openMindflowAttachment(a),true);
+  assert.equal(opened.id,doc.id);
+  assert.equal((await save()).success,true);
+  assert.equal(JSON.parse(f.disk.get(a.path)).id,doc.id);
+  assert.equal((await save()).success,true);
+  f.disk.set(a.path,original);
+  assert.equal((await save()).success,false);
+  assert.equal(f.disk.get(a.path),original);
+  assert.equal(p.attachments.length,1);
+});
+
+test('a change after attachment verification prevents overwriting or relinking the new file', async () => {
+  const f=fixture(), p=f.paper('PAPERAAA'), a=f.attachment('ATTACHAA',1,p.id,'/map.mindflow');
+  p.attachments.push(a.id);
+  f.disk.set(a.path,JSON.stringify(f.map()));
+  const replacement=JSON.stringify(f.map('doc_replaced'));
+  let reads=0;
+  a.getFilePathAsync=async()=>{ if (++reads===2) f.disk.set(a.path,replacement); return a.path; };
+  const doc={...f.map(),metadata:{zoteroAttachmentKey:a.key,zoteroAttachmentLibraryID:1}};
+  const result=await f.host.saveMindMapToItem({doc,parentItemKey:'zotero://select/library/items/PAPERAAA'});
+  assert.equal(result.success,false);
+  assert.equal(f.disk.get(a.path),replacement);
+  assert.equal(p.attachments.length,1);
 });

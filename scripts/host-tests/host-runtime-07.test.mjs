@@ -305,7 +305,7 @@ test('context routing clears stale initial ai/items targets while preserving col
     aiDraft: false,
   }), true);
   assert.equal(aiTab.data.targetItemId, 'document:doc_blank_after_ai');
-  assert.equal(aiTab.data.items.length, 0);
+  assert.equal(aiTab.data.items, undefined);
   assert.equal(aiTab.data.parentItemUri, null);
   assert.equal(aiTab.data.mode, 'open_document');
 

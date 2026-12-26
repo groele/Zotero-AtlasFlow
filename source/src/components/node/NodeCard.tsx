@@ -152,7 +152,7 @@ const NodeCardComponent: React.FC<NodeCardProps> = ({
     nodeStyle.color = layoutNode.textColor;
   } else if (shape === 'underline') {
     nodeStyle.borderWidth = 0;
-    nodeStyle.borderBottomWidth = layoutNode.researchStyle ? 1 : 2;
+    nodeStyle.borderBottomWidth = 2;
     nodeStyle.borderBottomColor = color;
     nodeStyle.color = layoutNode.textColor;
   } else {
@@ -163,7 +163,11 @@ const NodeCardComponent: React.FC<NodeCardProps> = ({
   if (layoutNode.researchStyle) {
     if (isLevel1) nodeStyle.fontWeight = 600;
     if (shape === 'underline') nodeStyle.fontWeight = 400;
-    if (isLevel1 && !isSelected) nodeStyle.borderColor = 'color-mix(in srgb, ' + color + ' 62%, transparent)';
+    if (isLevel1 && !isSelected) nodeStyle.borderColor = layoutNode.borderColor;
+    if (isRoot && !isSearchMatched && !isDragOverTarget && !isTagMatched) {
+      const glow = '0 4px 12px #1267f530, inset 0 1px #ffffff38';
+      nodeStyle.boxShadow = isSelected ? '0 0 0 3px white, 0 0 0 5px #498cff, ' + glow : glow;
+    }
   }
   if (reading) {
     nodeStyle.backgroundColor = layoutNode.bgColor;

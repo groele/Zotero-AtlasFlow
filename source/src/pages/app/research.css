@@ -45,8 +45,8 @@
 .mf-heading{margin-bottom:18px}
 .mf-actions,.mf-desk form{flex-wrap:wrap;margin:0 0 24px}
 .mf-desk .mf-new,.mf-actions button,.mf-desk form button,.mf-tools button{border:1px solid var(--mf-line);background:var(--mf-paper)}
-.mf-desk button.mf-primary,.mf-desk button.mf-primary:hover{background:#176961;color:white;border-color:transparent}
-.mf-desk button.mf-primary:hover{background:#10544d}
+.mf-desk button.mf-primary{background:var(--mf-accent);color:var(--mf-paper);border-color:transparent;font-weight:600}
+.mf-desk button.mf-primary:enabled:hover{background:color-mix(in srgb,var(--mf-accent) 85%,var(--mf-text))}
 .mf-desk input:not([type=checkbox]){flex:1;min-width:72px;padding:8px 10px;color:var(--mf-text);background:var(--mf-rail);border-radius:6px}
 .mf-tools{padding:0 0 16px;color:var(--mf-sub);font-size:13px;flex-wrap:wrap}
 

@@ -88,6 +88,9 @@
               };
             }
           }
+          // Keep the physical file identity separate from the collision-safe workspace ID.
+          this._openedAttachmentIds ||= new WeakMap();
+          this._openedAttachmentIds.set(attItem, docData.id);
           // A physical attachment can have been isolated under a new local
           // workspace ID when its embedded ID collided with another source.
           // Resolve that canonical record before creating the tab so a close

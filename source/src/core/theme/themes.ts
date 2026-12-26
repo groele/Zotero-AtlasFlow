@@ -2,9 +2,9 @@ import type { ThemeColors } from '../model/types';
 
 export const THEMES: Record<string, ThemeColors> = {
   'research': {
-    id:'research', name:'研究专题 · 纸白', background:'#f8f9fb', surface:'#ffffff', text:'#223648',
-    nodeBg:'#ffffff', nodeBorder:'#d2dde3', nodeText:'#273d4b', rootBg:'#254d78', rootText:'#ffffff',
-    branchColors:['#21877e','#526bae','#bc7a3e','#8d69a3','#658953'], lineColor:'#6f949a', isDark:false,
+    id:'research', name:'研究专题 · 纸白', background:'#fcfdff', surface:'#ffffff', text:'#182c4b',
+    nodeBg:'#ffffff', nodeBorder:'#c4d7f2', nodeText:'#203452', rootBg:'#1267f5', rootText:'#ffffff',
+    branchColors:['#009b89','#5164ee','#ed691a','#8c49ec','#d93883','#008abc','#39934a','#df4850'], lineColor:'#3f7afa', isDark:false,
   },
   'paper-reading': {
     id: 'paper-reading', name: '论文精读 · 青绿', background: '#fafafa',

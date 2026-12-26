@@ -53,3 +53,71 @@ test('failed mirror writes leave a recoverable local version and clear after ret
   assert.equal(receipt.error,undefined);
   assert.equal(receipt.revision,next.revision);
 });
+
+test('reconnect advances an exact known mirror but never replaces an external edit',async()=>{
+  for (const edited of [false,true]) {
+    const {host,map,prefs,IOUtils,disk}=fixture();
+    prefs.set('extensions.mindflow.customSavePath','/research');
+    let doc=await write(host,map('doc_reconnect'));
+    const {file}=await info(host,doc.id);
+    const original=disk.get(file);
+    const makeDirectory=IOUtils.makeDirectory;
+    IOUtils.makeDirectory=async (dir,...args)=>{
+      if(dir==='/research/AtlasFlow') throw new Error('offline');
+      return makeDirectory(dir,...args);
+    };
+    for(const title of ['offline one','offline two']) {
+      doc=await write(host,{...doc,title},doc.revision);
+      assert.match((await info(host,doc.id)).error,/offline/);
+    }
+    IOUtils.makeDirectory=makeDirectory;
+    const external=JSON.stringify({...JSON.parse(original),title:'another machine'});
+    if(edited) disk.set(file,external);
+    doc=await write(host,{...doc,title:'reconnected'},doc.revision);
+    const status=await info(host,doc.id);
+    if(edited) {
+      assert.match(status.error,/冲突/);
+      assert.equal(disk.get(file),external);
+    } else {
+      assert.equal(status.error,undefined);
+      assert.equal(disk.get(file),JSON.stringify(doc));
+      assert.equal(disk.get(file+'.bak'),original);
+    }
+  }
+});
+
+test('an interrupted recovery keeps its last valid backup discoverable and respects deletion',async()=>{
+  const {host,map,IOUtils,disk}=fixture();
+  const doc=await write(host,map('doc_recovery'));
+  const key='mindflow_doc_'+doc.id;
+  const path='/data/mindflow/workspace/'+key+'.json';
+  const raw=disk.get(path);
+  disk.set(path+'.bak',raw);
+  disk.set(path,'corrupt');
+  const original=IOUtils.writeUTF8;
+  IOUtils.writeUTF8=async (file,...args)=>{
+    if(file===path) throw new Error('interrupted');
+    return original(file,...args);
+  };
+  await assert.rejects(write(host,doc,doc.revision),/interrupted/);
+  IOUtils.writeUTF8=original;
+  assert.equal(disk.has(path),false);
+  assert.equal(await host.workspaceStorage('get',{key}),raw);
+  assert.equal((await host.workspaceStorage('listDocs'))[0].id,doc.id);
+  await assert.rejects(host.workspaceStorage('remove',{key}),/版本/);
+  const marker='mindflow_deleted_doc_'+doc.id;
+  await assert.rejects(host.workspaceStorage('setMany',{items:{[marker]:'123'}}),/版本/);
+  const saved=await write(host,{...doc,title:'recovered'},doc.revision);
+  assert.equal(disk.get(path+'.bak'),raw);
+  await host.workspaceStorage('deleteDocument',{id:doc.id,expectedRevision:saved.revision});
+  await assert.rejects(host.workspaceStorage('remove',{key:marker}),/版本/);
+  assert.equal(await host.workspaceStorage('get',{key}),null);
+  assert.equal((await host.workspaceStorage('listDocs')).length,0);
+});
+
+test('paper-owned maps never produce a pending project archive',async()=>{
+  const {host,map,prefs}=fixture();
+  prefs.set('extensions.mindflow.projectAutoArchive',true);
+  const doc=await write(host,{...map('research_bound'),metadata:{projectArchive:true,zoteroItemKey:'PAPERAAA'}});
+  assert.equal(await host.workspaceStorage('get',{key:'mindflow_pending_'+doc.id}),null);
+});

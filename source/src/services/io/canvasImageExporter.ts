@@ -128,7 +128,7 @@ export async function exportToPNG(
     ctx.shadowBlur = 8;
     ctx.shadowOffsetY = 2;
 
-    ctx.fillStyle = n.level === 0 ? n.bgColor : theme.surface;
+    ctx.fillStyle = n.level === 0 || n.researchStyle ? n.bgColor : theme.surface;
     roundRect(ctx, 0, 0, n.width, n.height, rx);
     ctx.fill();
 
@@ -175,7 +175,7 @@ export async function exportToPNG(
 
     const fontSize = n.level === 0 ? 16 : (n.level === 1 ? 14 : 12);
     ctx.font = `${n.level === 0 ? 'bold' : '500'} ${fontSize}px system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif`;
-    ctx.fillStyle = n.level === 0 ? n.textColor : theme.nodeText;
+    ctx.fillStyle = n.level === 0 || n.researchStyle ? n.textColor : theme.nodeText;
     ctx.textAlign = align;
     ctx.textBaseline = 'middle';
     if (n.node.task?.status === 'done') ctx.globalAlpha = 0.75;

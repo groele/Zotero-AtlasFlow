@@ -105,16 +105,16 @@
     "research": {
       id: "research",
       name: "研究专题 · 纸白",
-      background: "#f8f9fb",
+      background: "#fcfdff",
       surface: "#ffffff",
-      text: "#223648",
+      text: "#182c4b",
       nodeBg: "#ffffff",
-      nodeBorder: "#d2dde3",
-      nodeText: "#273d4b",
-      rootBg: "#254d78",
+      nodeBorder: "#c4d7f2",
+      nodeText: "#203452",
+      rootBg: "#1267f5",
       rootText: "#ffffff",
-      branchColors: ["#21877e", "#526bae", "#bc7a3e", "#8d69a3", "#658953"],
-      lineColor: "#6f949a",
+      branchColors: ["#009b89", "#5164ee", "#ed691a", "#8c49ec", "#d93883", "#008abc", "#39934a", "#df4850"],
+      lineColor: "#3f7afa",
       isDark: false
     },
     "paper-reading": {

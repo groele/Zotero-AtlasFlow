@@ -307,7 +307,10 @@ test('§9.1 AtlasFlow release feeds match the manifest and preserve the installe
 });
 
 test('§5.2 host constants do not drift between the TS contract layer and runtime JS', (t) => {
-  const ts = read('src/host/constants.ts');
+  const scope = read('src/common/researchScope.ts');
+  const ts = read('src/host/constants.ts') + '\n' + scope.replace(/\s+as const;/g, ';');
+  assert.match(read('src/host/constants.ts'), /import \{ AI_READING_MODES,.* from '\.\.\/common\/researchScope\.js'/);
+  assert.match(read('src/host/entry/01-runtime-bootstrap-and-llm-client.ts'), /AI_READING_MODES, researchFocusIssue, selectedResearchSources, researchDepths, researchCharacters,[\s\S]*?\} = mfConstants/);
   const js = read('chrome/content/scripts/modules/constants.js');
 
   const parseVal = (str) => {

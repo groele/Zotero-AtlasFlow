@@ -89,8 +89,8 @@
   const AI_PREPARED_TTL = 15 * 60 * 1000;
   const AI_CANCELLED = 'AI 分析已取消；未创建或归档导图。';
   const AI_OMISSION_MARKER = '[原文区间采样，区间之间有省略]';
-  const AI_READING_MODES = ['abstract', 'introduction', 'conclusion', 'key-sections', 'full'];
   const {
+    AI_READING_MODES, researchFocusIssue, selectedResearchSources, researchDepths, researchCharacters,
     extractPaperSections,
     isPrivateOrLocalHost,
     reasoningProvider,

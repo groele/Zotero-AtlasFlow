@@ -40,6 +40,10 @@ export const useAppHostMessaging = (ctx: AppContext): void => {
     let workspaceReady: Promise<void>;
     if (hasInitialAction && !initialZoteroActionRef.current) {
       initialZoteroActionRef.current = true;
+      // The editor now owns the action. Release large snapshots held by the host frame.
+      const frame = window.frameElement as (Element & {_mindflowInitialAction?: unknown}) | null;
+      if (frame && frame._mindflowInitialAction === initialAction) frame._mindflowInitialAction = null;
+      if ((window as any)._mindflowInitialAction === initialAction) (window as any)._mindflowInitialAction = {mode: initialAction.mode};
       workspaceReady = (async () => {
         try {
           if (initialAction.mode === 'import_file') {

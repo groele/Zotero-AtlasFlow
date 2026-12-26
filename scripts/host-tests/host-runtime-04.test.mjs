@@ -12,6 +12,60 @@ import {
   root, runtime, fixture, hangingTurn, llmPref, llmGroups, llmFixture,
 } from '../host-fixture.mjs';
 
+test('a missing provider does not block local reading or require any network call', async () => {
+  const calls = [], f = llmFixture(async input => { calls.push(input); throw Error('Provider must not be reached'); });
+  const paper = f.paper('LOCAL001'), ref = 'zotero://select/library/items/' + paper.key;
+  f.host.getAIModels = () => { throw Error('PRIVATE_CONFIGURATION'); };
+  f.host.serializeZoteroItem = () => ({ title: 'Read locally', zoteroUri: ref, abstract: '', notes: [], annotations: [] });
+  const empty = await f.host.preparePaperAnalysis(ref, { readingMode: 'full' });
+  assert.equal(empty.estimatedCharacters, 0);
+  assert.equal(empty.models.length, 0);
+  assert.ok(empty.modelIssue && !empty.modelIssue.includes('PRIVATE_CONFIGURATION'));
+  const text = 'Local material supplied only for preview and not yet approved for inference.';
+  const checked = await f.host.preparePaperAnalysis(ref, { abstractSelection: { preparedId: empty.preparedId, text } });
+  assert.equal(checked.abstractText, text);
+  await assert.rejects(() => f.host.analyzePaperWithAI(ref,{preparedId:checked.preparedId}), /配置可用模型/);
+  assert.equal(calls.length, 0);
+});
+
+test('unlabelled front matter cannot become an abstract or a conclusion in key sections', async () => {
+  const calls = [], f = llmFixture(async input => { calls.push(input); throw Error('Provider must not be reached'); });
+  const paper = f.paper('FRONT001'), ref = 'zotero://select/library/items/' + paper.key;
+  f.host.serializeZoteroItem = () => ({ title: 'No labelled abstract', zoteroUri: ref, abstract: '', notes: [], annotations: [] });
+  const pdf = f.attachment('FRTFILE1', 1, paper.id, '/front.pdf');
+  pdf.isPDFAttachment = () => true; paper.attachments.push(pdf.id); f.disk.set('/front.pdf','PDF');
+  f.Zotero.PDFWorker = { getFullText: async () => ({ text: 'DO_NOT_INFER\nIntroduction\n' +
+    'A deliberately long section describing the background and knowledge gap. '.repeat(6) + '\nMethods\nOther text.' }) };
+  const preview = await f.host.preparePaperAnalysis(ref,{readingMode:'key-sections'});
+  assert.equal(preview.sourceCharacters.abstract, 0);
+  assert.ok(preview.sourceCharacters.pdf > 0);
+  assert.ok(preview.abstractExcerpt.includes('DO_NOT_INFER'));
+  assert.ok(preview.sourceScope.sectionStatus.missing.includes('conclusion'));
+  assert.ok(!f.host._aiPrepared.get(preview.preparedId).pdfText.includes('DO_NOT_INFER'));
+  for(const analysisFocus of ['abstract','conclusion','methods','unrecognized']){
+    await assert.rejects(() => f.host.analyzePaperWithAI(ref,{preparedId:preview.preparedId,analysisFocus}), /摘要|结论|全文|分析目标/);
+  }
+  assert.equal(calls.length,0);
+});
+
+test('tab notifications contain routing metadata only, and AI opening defers reading child items', () => {
+  const f = fixture(), paper = f.paper('PRIVATE1');
+  let reads=0;
+  paper.getNotes=paper.getAttachments=()=>{ reads++;return []; };
+  f.host.openMindFlow({mode:'ai_analyze',items:[paper], arbitrary:'PRIVATE_MARKER'}, f.win);
+  const tab=f.tabs._tabs.find(t=>t.type==='mindflow');
+  assert.equal(reads,0);
+  assert.ok(!JSON.stringify(tab.data).includes('PRIVATE_MARKER'));
+  assert.ok(!('items' in tab.data));
+  const payload=f.tabs.getTabContent(tab.id).children[0]._mindflowInitialAction;
+  assert.deepEqual(Object.keys(payload.items[0]).sort(),['key','libraryID','title','zoteroUri']);
+  const doc=f.map(); doc.root.text='PRIVATE_BODY';
+  f.host.openMindFlow({mode:'open_document',doc,forceNew:true},f.win);
+  const opened=f.tabs._tabs.find(t=>t.data?.docId===doc.id);
+  assert.ok(!JSON.stringify(opened.data).includes('PRIVATE_BODY'));
+  assert.equal(f.tabs.getTabContent(opened.id).children[0]._mindflowInitialAction.doc.root.text,'PRIVATE_BODY');
+});
+
 test('confirmed PDF abstract selection enables abstract-only input without leaking local recovery text', async () => {
   const calls = [], f = llmFixture(async request => { calls.push(request); return { kind: 'completed',
     text: JSON.stringify({ sections: { findings: [{ text: '发光增强', basis: 'paper', source: 'abstract', sourceId: 'AB', quote: 'enhanced emission' }] } }) }; });
@@ -273,7 +327,7 @@ test('missing source fields recover only from unique long quotes in submitted ma
   f.host.serializeZoteroItem = item => ({ title: item.title, zoteroUri: ref, abstract: 'The experiment shows enhanced emission.',
     notes: [{ text: 'The experiment shows enhanced emission.' }], annotations: [] });
   preview = await f.host.preparePaperAnalysis(ref);
-  const ambiguous = await f.host.analyzePaperWithAI(ref, { preparedId: preview.preparedId, sources: { notes: true } });
+  const ambiguous = await f.host.analyzePaperWithAI(ref, { preparedId: preview.preparedId, sources: { notes: true, abstract: true } });
   assert.equal(ambiguous.sections.findings[0].sourceRecovery, false);
 });
 

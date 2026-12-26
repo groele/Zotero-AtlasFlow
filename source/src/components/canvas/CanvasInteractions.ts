@@ -1,6 +1,6 @@
-import React, { useRef, useState, useEffect, useCallback, useMemo } from 'react';
+import React, { useRef, useState, useEffect, useMemo } from 'react';
 import { relationshipCurves } from '../../core/layout/relationshipGeometry';
-import { computeWorldViewport, cullViewportConnections, cullViewportNodes } from '../../core/layout/viewportCull';
+import { computeWorldViewport, createConnectionCuller, cullViewportNodes } from '../../core/layout/viewportCull';
 import type { CanvasProps } from './CanvasTypes';
 import { useCanvasTouch } from './CanvasTouch';
 
@@ -56,7 +56,7 @@ export const useCanvasInteractions = ({
   // Floating Micro-toolbar & Relationship Connection states
   const [connectingFromId, setConnectingFromId] = useState<string | null>(null);
   const [showQuickColors, setShowQuickColors] = useState(false);
-  const curves = useMemo(() => relationshipCurves(nodes, relationships), [nodes, relationships]);
+  const curves = useMemo(() => relationships.length ? relationshipCurves(nodes, relationships) : [], [nodes, relationships]);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -78,51 +78,25 @@ export const useCanvasInteractions = ({
         isSpacePressedRef.current = false;
       }
     };
-    window.addEventListener('keydown', handleKeyDown);
-    window.addEventListener('keyup', handleKeyUp);
-    return () => {
-      window.removeEventListener('keydown', handleKeyDown);
-      window.removeEventListener('keyup', handleKeyUp);
+    const lifecycle = new AbortController();
+    const cancelDrag = () => {
+      setIsDraggingCanvas(false);
+      setIsSelectingBox(false);
     };
+    window.addEventListener('keydown', handleKeyDown, { signal: lifecycle.signal });
+    window.addEventListener('keyup', handleKeyUp, { signal: lifecycle.signal });
+    window.addEventListener('mouseup', e => {
+      const canvas = containerRef.current;
+      if (canvas && !e.composedPath().includes(canvas)) cancelDrag();
+    }, { capture: true, signal: lifecycle.signal });
+    window.addEventListener('blur', () => {
+      isSpacePressedRef.current = false;
+      cancelDrag();
+    }, { signal: lifecycle.signal });
+    return () => lifecycle.abort();
   }, [connectingFromId]);
 
-  // Wheel handling: zoom or pan
-  const handleWheel = useCallback((e: WheelEvent) => {
-    e.preventDefault();
-    if (!containerRef.current) return;
-
-    if (e.ctrlKey || e.metaKey) {
-      // Zoom centered at mouse pointer
-      const rect = containerRef.current.getBoundingClientRect();
-      const mouseX = e.clientX - rect.left;
-      const mouseY = e.clientY - rect.top;
-
-      const zoomFactor = e.deltaY < 0 ? 1 + zoomStep : 1 / (1 + zoomStep);
-      const newScale = Math.min(Math.max(viewport.scale * zoomFactor, 0.05), 3.0);
-
-      // Adjust offset so point under mouse remains stable
-      const newX = mouseX - (mouseX - viewport.x) * (newScale / viewport.scale);
-      const newY = mouseY - (mouseY - viewport.y) * (newScale / viewport.scale);
-
-      onViewportChange({ x: newX, y: newY, scale: newScale });
-    } else {
-      // Pan with trackpad or mouse wheel
-      onViewportChange({
-        x: viewport.x - e.deltaX,
-        y: viewport.y - e.deltaY,
-        scale: viewport.scale,
-      });
-    }
-  }, [viewport, onViewportChange, zoomStep]);
-
-  useEffect(() => {
-    const el = containerRef.current;
-    if (!el) return;
-    el.addEventListener('wheel', handleWheel, { passive: false });
-    return () => el.removeEventListener('wheel', handleWheel);
-  }, [handleWheel]);
-
-  useCanvasTouch(containerRef, viewport, onViewportChange);
+  useCanvasTouch(containerRef, viewport, onViewportChange, zoomStep);
 
   // Canvas pan / marquee box selection via mouse drag
   const handleMouseDown = (e: React.MouseEvent) => {
@@ -270,7 +244,8 @@ export const useCanvasInteractions = ({
     return set;
   }, [selectedIds, selectedId, editingId, connectingFromId]);
   const visibleNodes = useMemo(() => cullViewportNodes(nodes, worldViewport, { pinnedIds }), [nodes, worldViewport, pinnedIds]);
-  const visibleConnections = useMemo(() => cullViewportConnections(connections, nodes, worldViewport), [connections, nodes, worldViewport]);
+  const cullConnections = useMemo(() => createConnectionCuller(connections, nodes), [connections, nodes]);
+  const visibleConnections = useMemo(() => cullConnections(worldViewport), [cullConnections, worldViewport]);
 
   return {
     // props (defaults applied)
@@ -334,7 +309,6 @@ export const useCanvasInteractions = ({
     setShowQuickColors,
     curves,
     // handlers
-    handleWheel,
     handleMouseDown,
     handleMouseMove,
     handleMouseUp,

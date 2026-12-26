@@ -2,19 +2,30 @@ import { MindMapNode, LayoutNode, ConnectionCurve, ThemeColors, NodeShape } from
 import { isSafeNodeImage } from '../model/nodeImage';
 import { measureNode } from './layoutMetrics';
 
-// Subtree hierarchy height calculator
-function calculateSubtreeHeight(node: MindMapNode, level: number, reading = false): number {
-  const selfHeight = measureNode(node, level, reading).height;
-  if (!node.children || node.children.length === 0 || node.isExpanded === false) {
-    return selfHeight;
-  }
-  const childGap = reading ? 12 : 16;
-  let totalChildrenHeight = 0;
-  for (let i = 0; i < node.children.length; i++) {
-    totalChildrenHeight += calculateSubtreeHeight(node.children[i], level + 1, reading);
-    if (i < node.children.length - 1) totalChildrenHeight += childGap;
-  }
-  return Math.max(selfHeight, totalChildrenHeight);
+export interface MeasuredBranch {
+  node: MindMapNode;
+  width: number;
+  height: number;
+  span: number;
+  children: MeasuredBranch[];
+}
+
+// Measure each visible subtree once, bottom up. Keep the result local to this
+// layout so edits, collapse state and theme changes never reuse an old span.
+export function measureBranches(
+  nodes: MindMapNode[], level: number, reading: boolean, axis: 'height' | 'width', gap: number
+): MeasuredBranch[] {
+  return nodes.map(node => {
+    const dimensions = measureNode(node, level, reading);
+    const children = node.isExpanded !== false && node.children?.length
+      ? measureBranches(node.children, level + 1, reading, axis, gap) : [];
+    let extent = 0;
+    for (const child of children) {
+      if (extent) extent += gap;
+      extent += child.span;
+    }
+    return { node, ...dimensions, span: Math.max(dimensions[axis], extent), children };
+  });
 }
 
 // Recursively place horizontal subtree
@@ -32,78 +43,66 @@ export function layoutSubtree(
 ) {
   const reading = theme.id === 'paper-reading';
   const childGap = reading ? 12 : 16;
-  const levelXGap = reading ? (level === 1 ? 88 : 48) : 64;
+  const branches = measureBranches(children, level, reading, 'height', childGap);
+  placeBranches(parentNode, branches, level);
 
-  // Compute heights of each child subtree
-  const heights = children.map(c => calculateSubtreeHeight(c, level, reading));
-  const totalHeight = heights.reduce((sum, h) => sum + h, 0) + (children.length - 1) * childGap;
+  function placeBranches(parentNode: LayoutNode, children: MeasuredBranch[], level: number) {
+    const levelXGap = reading ? (level === 1 ? 88 : 48) : 64;
+    const totalHeight = children.reduce((sum, c) => sum + c.span, 0) + (children.length - 1) * childGap;
 
-  const parentCenterY = parentNode.y + parentNode.height / 2;
-  let currentY = parentCenterY - totalHeight / 2;
+    const parentCenterY = parentNode.y + parentNode.height / 2;
+    let currentY = parentCenterY - totalHeight / 2;
 
-  children.forEach((child, index) => {
-    const subHeight = heights[index];
-    const childDim = measureNode(child, level, theme.id === 'paper-reading');
+    children.forEach((childDim, index) => {
+      const { node: child, span: subHeight } = childDim;
 
-    // Color: level 1 gets new color; subsequent levels inherit parent color
-    const branchColor = level === 1
-      ? branchColors[(branchColorOffset + index) % branchColors.length]
-      : parentNode.color;
+      // Color: level 1 gets new color; subsequent levels inherit parent color
+      const branchColor = level === 1
+        ? branchColors[(branchColorOffset + index) % branchColors.length]
+        : parentNode.color;
 
-    let childX = 0;
-    if (side === 'right') {
-      childX = parentNode.x + parentNode.width + levelXGap;
-    } else {
-      childX = parentNode.x - levelXGap - childDim.width;
-    }
+      let childX = 0;
+      if (side === 'right') {
+        childX = parentNode.x + parentNode.width + levelXGap;
+      } else {
+        childX = parentNode.x - levelXGap - childDim.width;
+      }
 
-    const childY = currentY + (subHeight - childDim.height) / 2;
+      const childY = currentY + (subHeight - childDim.height) / 2;
 
-    const childShape: NodeShape = child.shape || (isSafeNodeImage(child.image) || level === 1 ? 'rounded' : 'underline');
+      const childShape: NodeShape = child.shape || (isSafeNodeImage(child.image) || level === 1 ? 'rounded' : 'underline');
 
-    const layoutChild: LayoutNode = {
-      id: child.id,
-      node: child,
-      x: childX,
-      y: childY,
-      width: childDim.width,
-      height: childDim.height,
-      level,
-      side,
-      color: child.color || branchColor,
-      textColor: child.textColor || theme.nodeText,
-      bgColor: theme.nodeBg,
-      borderColor: child.color || branchColor,
-      shape: childShape,
-      children: [],
-      parent: parentNode
-    };
-
-    parentNode.children.push(layoutChild);
-    outNodes.push(layoutChild);
-
-    // Build connection line
-    const curve = createHorizontalCurve(parentNode, layoutChild, side, child.color || branchColor, curveStyle);
-    outConnections.push(curve);
-
-    // Recurse for deeper children
-    if (child.children && child.children.length > 0 && child.isExpanded !== false) {
-      layoutSubtree(
-        layoutChild,
-        child.children,
+      const layoutChild: LayoutNode = {
+        id: child.id,
+        node: child,
+        x: childX,
+        y: childY,
+        width: childDim.width,
+        height: childDim.height,
+        level,
         side,
-        level + 1,
-        theme,
-        outNodes,
-        outConnections,
-        branchColorOffset,
-        branchColors,
-        curveStyle
-      );
-    }
+        color: child.color || branchColor,
+        textColor: child.textColor || theme.nodeText,
+        bgColor: theme.nodeBg,
+        borderColor: child.color || branchColor,
+        shape: childShape,
+        children: [],
+        parent: parentNode
+      };
 
-    currentY += subHeight + childGap;
-  });
+      parentNode.children.push(layoutChild);
+      outNodes.push(layoutChild);
+
+      // Build connection line
+      const curve = createHorizontalCurve(parentNode, layoutChild, side, child.color || branchColor, curveStyle);
+      outConnections.push(curve);
+
+      // Recurse for deeper children
+      if (childDim.children.length) placeBranches(layoutChild, childDim.children, level + 1);
+
+      currentY += subHeight + childGap;
+    });
+  }
 }
 
 function createHorizontalCurve(

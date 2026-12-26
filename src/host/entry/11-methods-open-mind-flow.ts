@@ -1,3 +1,10 @@
+    workspaceLaunchItems(options) {
+      if (!Array.isArray(options.items)) return [];
+      const identityOnly = options.mode === 'ai_analyze';
+      const includeChildren = options.mode !== 'create_from_collection' && options.items.length <= 20;
+      return options.items.map(item => this.serializeZoteroItem(item, { identityOnly, includeChildren })).filter(Boolean);
+    },
+
     openMindFlow(options = {}, targetWindow = null) {
       if (this._lifecycleActive === false) return;
       try {
@@ -30,10 +37,7 @@
 
         if (tabs && typeof tabs.add === 'function') {
           this.installTabLifecycle(win);
-          const serializeOpts = { includeChildren: options.mode !== 'create_from_collection' && !(Array.isArray(options.items) && options.items.length > 20) };
-          const serializedItems = Array.isArray(options.items)
-            ? options.items.map((i) => this.serializeZoteroItem(i, serializeOpts)).filter(Boolean)
-            : [];
+          const serializedItems = this.workspaceLaunchItems(options);
 
           const targetItemId = openTargetIdentity(options, serializedItems);
           const parentItemUri = options.doc?.metadata?.zoteroUri ||
@@ -78,9 +82,13 @@
 
           const tabData = {
             icon: 'mindflow',
-            ...options,
+            // Zotero broadcasts tab data to observers and persists it. Never include a map or item body.
+            mode: options.mode || 'open',
             targetItemId,
-            items: serializedItems,
+            collectionKey: options.collectionKey,
+            collectionLibraryID: options.collectionLibraryID,
+            workspaceDocumentId: options.workspaceDocumentId,
+            openedAttachmentLibraryID: options.openedAttachmentLibraryID || null,
             parentItemUri,
             openedAttachmentKey: options.openedAttachmentKey || null,
             docId: options.doc?.id || null,
@@ -110,7 +118,7 @@
               winSignal?.removeEventListener('abort', abortTab);
               abortTab();
               this.captureWorkspaceOnClose(workspaceFrame?.contentWindow);
-              Zotero.log?.('[AtlasFlow] Workspace tab closed: ' + tabTitle);
+              Zotero.log?.('[AtlasFlow] Workspace tab closed');
             },
           });
 
@@ -206,10 +214,7 @@
           'chrome,dialog=no,all,centerscreen,resizable=yes,minimizable=yes,close=yes,titlebar=yes,width=1440,height=920';
         const url = this.workspaceURL;
 
-        const serializeOpts = { includeChildren: options.mode !== 'create_from_collection' && !(Array.isArray(options.items) && options.items.length > 20) };
-        const serializedItems = Array.isArray(options.items)
-          ? options.items.map((i) => this.serializeZoteroItem(i, serializeOpts)).filter(Boolean)
-          : [];
+        const serializedItems = this.workspaceLaunchItems(options);
 
         const targetId = openTargetIdentity(options, serializedItems);
         if (!this._standaloneWindows) this._standaloneWindows = new Map();

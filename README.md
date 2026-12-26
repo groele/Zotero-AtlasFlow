@@ -2,9 +2,20 @@
 
 # Zotero AtlasFlow · 知图
 
-**v0.0.2** · 本地构建 · [English](README.en.md) · [项目仓库](https://github.com/groele/Zotero-AtlasFlow)
+**v0.0.3** · [下载 XPI](https://github.com/groele/Zotero-AtlasFlow/releases/download/v0.0.3/zotero-atlasflow-0.0.3.xpi) · [English](README.en.md) · [项目仓库](https://github.com/groele/Zotero-AtlasFlow)
 
 以研究专题为入口，整理文献、PDF 批注和自己的判断。每条证据保留出处和独立摘录，便于回到原文核对。
+
+![研究专题画布与文献导图库](docs/images/canvas.png)
+
+## 论文研读
+
+1. 选中一篇文献或关联 PDF，打开论文研读。先选择摘要、关键章节、全文、引言或结论。没有摘要时可以从 PDF 中选取段落或临时粘贴，Zotero 条目保持原样。
+2. 选择分析重点、导图模板和深度。需要全文的目标会提示补齐资料。提示词、配色和布局可以另存为预设。
+3. 核对接收模型、资料种类、字符数和预计调用次数。笔记、高亮和评论需要主动勾选。点击开始后，选中的内容和文献信息将连同分析指令交给 llm-for-zotero。服务可能计费，长文可能采样。
+4. 在本地草稿中点击 **下一条待核对** 查看原文和证据。匹配引文只代表找到了相应文字。请核查论点后再点 **归档到文献**。写入草稿失败时请保持窗口打开，重试保存无需再次请求模型。
+
+![论文研读中的分析目标和深度](docs/images/analysis-plan.png)
 
 ## 保存和归档
 
@@ -25,22 +36,22 @@
 
 ## 安装与迁移
 
-本地安装包为 `zotero-atlasflow-0.0.2.xpi`。请先保存并备份当前工作，然后进入 **工具 → 插件 → 齿轮菜单 → 从文件安装插件**，选中 XPI。重启后核对专题、导图、偏好和批注链接。
+[下载安装包](https://github.com/groele/Zotero-AtlasFlow/releases/download/v0.0.3/zotero-atlasflow-0.0.3.xpi)。请先保存并备份当前工作，然后进入 **工具 → 插件 → 齿轮菜单 → 从文件安装插件**，选中 XPI。重启后核对专题、导图、偏好和批注链接。
 
 AtlasFlow 继承 [Zotero MindFlow](https://github.com/groele/Zotero-MindFlow) 的插件 ID。旧版用户需要手动覆盖安装一次，无需卸载。两代插件共用数据和设置，不能并装。历史附件仍使用 `.mindflow` 格式。已有的独立导图文集和归档条目保留原名。
 
-本地版本尚未发布。[新版更新清单](zotero/update.json) 上线并提供后续版本后，由 Zotero 按用户设置检查更新。旧仓库的更新地址和历史标签保持原状。
+安装后，Zotero 按用户设置从 [新版更新清单](zotero/update.json) 检查后续版本。旧仓库的更新地址和历史标签保持原状。
 
 ## 验证与开发
 
-清单声明 Zotero 10.0 至 12.*，原生验证使用隔离配置。详细迁移说明、验证方法及范围见 [v0.0.2 说明](docs/releases/v0.0.2.md)。
+清单声明 Zotero 10.0 至 12.*，原生验证使用隔离配置。详细迁移说明、验证方法及范围见 [v0.0.3 说明](docs/releases/v0.0.3.md)。
 
 ```powershell
 npm ci
 npm --prefix source ci
 npm test
-python scripts/package-xpi.py --candidate --output tests/zotero-atlasflow-0.0.2.xpi --report tests/package.json
-python scripts/package-xpi.py --candidate --verify-only --output tests/zotero-atlasflow-0.0.2.xpi
+python scripts/package-xpi.py --output tests/zotero-atlasflow-0.0.3.xpi --report tests/package.json
+python scripts/package-xpi.py --verify-only --output tests/zotero-atlasflow-0.0.3.xpi
 ```
 
 本项目独立维护。详见 [维护规范](AGENTS.md)、[版本策略](docs/release-tag-policy.md)、[MIT 许可证](LICENSE) 和 [第三方说明](THIRD_PARTY.md)。

@@ -11676,7 +11676,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$114 = {
+	var __iconData$116 = {
 		name: "app-window",
 		size: 24,
 		node: [
@@ -11702,8 +11702,8 @@
 			}]
 		]
 	};
-	__iconData$114.node;
-	var AppWindow = createLucideIcon(__iconData$114);
+	__iconData$116.node;
+	var AppWindow = createLucideIcon(__iconData$116);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/archive.mjs
 	/**
@@ -11712,7 +11712,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$113 = {
+	var __iconData$115 = {
 		name: "archive",
 		size: 24,
 		node: [
@@ -11734,8 +11734,8 @@
 			}]
 		]
 	};
-	__iconData$113.node;
-	var Archive = createLucideIcon(__iconData$113);
+	__iconData$115.node;
+	var Archive = createLucideIcon(__iconData$115);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/arrow-down.mjs
 	/**
@@ -11744,7 +11744,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$112 = {
+	var __iconData$114 = {
 		name: "arrow-down",
 		size: 24,
 		node: [["path", {
@@ -11755,8 +11755,8 @@
 			key: "1idqje"
 		}]]
 	};
-	__iconData$112.node;
-	var ArrowDown = createLucideIcon(__iconData$112);
+	__iconData$114.node;
+	var ArrowDown = createLucideIcon(__iconData$114);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/arrow-left-right.mjs
 	/**
@@ -11765,7 +11765,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$111 = {
+	var __iconData$113 = {
 		name: "arrow-left-right",
 		size: 24,
 		node: [
@@ -11787,8 +11787,8 @@
 			}]
 		]
 	};
-	__iconData$111.node;
-	var ArrowLeftRight = createLucideIcon(__iconData$111);
+	__iconData$113.node;
+	var ArrowLeftRight = createLucideIcon(__iconData$113);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/arrow-left.mjs
 	/**
@@ -11797,7 +11797,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$110 = {
+	var __iconData$112 = {
 		name: "arrow-left",
 		size: 24,
 		node: [["path", {
@@ -11808,8 +11808,8 @@
 			key: "x3x0zl"
 		}]]
 	};
-	__iconData$110.node;
-	var ArrowLeft = createLucideIcon(__iconData$110);
+	__iconData$112.node;
+	var ArrowLeft = createLucideIcon(__iconData$112);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/arrow-right.mjs
 	/**
@@ -11818,7 +11818,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$109 = {
+	var __iconData$111 = {
 		name: "arrow-right",
 		size: 24,
 		node: [["path", {
@@ -11829,8 +11829,8 @@
 			key: "xquz4c"
 		}]]
 	};
-	__iconData$109.node;
-	var ArrowRight = createLucideIcon(__iconData$109);
+	__iconData$111.node;
+	var ArrowRight = createLucideIcon(__iconData$111);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/arrow-up-right.mjs
 	/**
@@ -11839,7 +11839,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$108 = {
+	var __iconData$110 = {
 		name: "arrow-up-right",
 		size: 24,
 		node: [["path", {
@@ -11850,8 +11850,8 @@
 			key: "1vkiza"
 		}]]
 	};
-	__iconData$108.node;
-	var ArrowUpRight = createLucideIcon(__iconData$108);
+	__iconData$110.node;
+	var ArrowUpRight = createLucideIcon(__iconData$110);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/book-open.mjs
 	/**
@@ -11860,7 +11860,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$107 = {
+	var __iconData$109 = {
 		name: "book-open",
 		size: 24,
 		node: [["path", {
@@ -11871,26 +11871,8 @@
 			key: "1fyvmf"
 		}]]
 	};
-	__iconData$107.node;
-	var BookOpen = createLucideIcon(__iconData$107);
-	//#endregion
-	//#region source/node_modules/lucide-react/dist/esm/icons/bookmark.mjs
-	/**
-	* @license lucide-react v1.47.0 - ISC
-	*
-	* This source code is licensed under the ISC license.
-	* See the LICENSE file in the root directory of this source tree.
-	*/
-	var __iconData$106 = {
-		name: "bookmark",
-		size: 24,
-		node: [["path", {
-			d: "M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z",
-			key: "oz39mx"
-		}]]
-	};
-	__iconData$106.node;
-	var Bookmark = createLucideIcon(__iconData$106);
+	__iconData$109.node;
+	var BookOpen = createLucideIcon(__iconData$109);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/bot.mjs
 	/**
@@ -11899,7 +11881,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$105 = {
+	var __iconData$108 = {
 		name: "bot",
 		size: 24,
 		node: [
@@ -11933,8 +11915,8 @@
 			}]
 		]
 	};
-	__iconData$105.node;
-	var Bot = createLucideIcon(__iconData$105);
+	__iconData$108.node;
+	var Bot = createLucideIcon(__iconData$108);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/braces.mjs
 	/**
@@ -11943,7 +11925,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$104 = {
+	var __iconData$107 = {
 		name: "braces",
 		size: 24,
 		node: [["path", {
@@ -11955,8 +11937,8 @@
 		}]],
 		aliases: ["curly-braces"]
 	};
-	__iconData$104.node;
-	var Braces = createLucideIcon(__iconData$104);
+	__iconData$107.node;
+	var Braces = createLucideIcon(__iconData$107);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/check.mjs
 	/**
@@ -11965,7 +11947,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$103 = {
+	var __iconData$106 = {
 		name: "check",
 		size: 24,
 		node: [["path", {
@@ -11973,8 +11955,8 @@
 			key: "1gmf2c"
 		}]]
 	};
-	__iconData$103.node;
-	var Check = createLucideIcon(__iconData$103);
+	__iconData$106.node;
+	var Check = createLucideIcon(__iconData$106);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/chevron-down.mjs
 	/**
@@ -11983,7 +11965,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$102 = {
+	var __iconData$105 = {
 		name: "chevron-down",
 		size: 24,
 		node: [["path", {
@@ -11991,8 +11973,8 @@
 			key: "qrunsl"
 		}]]
 	};
-	__iconData$102.node;
-	var ChevronDown = createLucideIcon(__iconData$102);
+	__iconData$105.node;
+	var ChevronDown = createLucideIcon(__iconData$105);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/chevron-left.mjs
 	/**
@@ -12001,7 +11983,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$101 = {
+	var __iconData$104 = {
 		name: "chevron-left",
 		size: 24,
 		node: [["path", {
@@ -12009,8 +11991,8 @@
 			key: "1wnfg3"
 		}]]
 	};
-	__iconData$101.node;
-	var ChevronLeft = createLucideIcon(__iconData$101);
+	__iconData$104.node;
+	var ChevronLeft = createLucideIcon(__iconData$104);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/chevron-right.mjs
 	/**
@@ -12019,7 +12001,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$100 = {
+	var __iconData$103 = {
 		name: "chevron-right",
 		size: 24,
 		node: [["path", {
@@ -12027,8 +12009,8 @@
 			key: "mthhwq"
 		}]]
 	};
-	__iconData$100.node;
-	var ChevronRight = createLucideIcon(__iconData$100);
+	__iconData$103.node;
+	var ChevronRight = createLucideIcon(__iconData$103);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/chevron-up.mjs
 	/**
@@ -12037,7 +12019,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$99 = {
+	var __iconData$102 = {
 		name: "chevron-up",
 		size: 24,
 		node: [["path", {
@@ -12045,8 +12027,8 @@
 			key: "153udz"
 		}]]
 	};
-	__iconData$99.node;
-	var ChevronUp = createLucideIcon(__iconData$99);
+	__iconData$102.node;
+	var ChevronUp = createLucideIcon(__iconData$102);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/circle-alert.mjs
 	/**
@@ -12055,7 +12037,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$98 = {
+	var __iconData$101 = {
 		name: "circle-alert",
 		size: 24,
 		node: [
@@ -12082,8 +12064,8 @@
 		],
 		aliases: ["alert-circle"]
 	};
-	__iconData$98.node;
-	var CircleAlert = createLucideIcon(__iconData$98);
+	__iconData$101.node;
+	var CircleAlert = createLucideIcon(__iconData$101);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/circle-check.mjs
 	/**
@@ -12092,7 +12074,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$97 = {
+	var __iconData$100 = {
 		name: "circle-check",
 		size: 24,
 		node: [["circle", {
@@ -12106,8 +12088,8 @@
 		}]],
 		aliases: ["check-circle-2"]
 	};
-	__iconData$97.node;
-	var CircleCheck = createLucideIcon(__iconData$97);
+	__iconData$100.node;
+	var CircleCheck = createLucideIcon(__iconData$100);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/circle-dot.mjs
 	/**
@@ -12116,7 +12098,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$96 = {
+	var __iconData$99 = {
 		name: "circle-dot",
 		size: 24,
 		node: [["circle", {
@@ -12131,8 +12113,8 @@
 			key: "1mglay"
 		}]]
 	};
-	__iconData$96.node;
-	var CircleDot = createLucideIcon(__iconData$96);
+	__iconData$99.node;
+	var CircleDot = createLucideIcon(__iconData$99);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/circle-plus.mjs
 	/**
@@ -12141,7 +12123,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$95 = {
+	var __iconData$98 = {
 		name: "circle-plus",
 		size: 24,
 		node: [
@@ -12162,8 +12144,8 @@
 		],
 		aliases: ["plus-circle"]
 	};
-	__iconData$95.node;
-	var CirclePlus = createLucideIcon(__iconData$95);
+	__iconData$98.node;
+	var CirclePlus = createLucideIcon(__iconData$98);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/circle-question-mark.mjs
 	/**
@@ -12172,7 +12154,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$94 = {
+	var __iconData$97 = {
 		name: "circle-question-mark",
 		size: 24,
 		node: [
@@ -12193,8 +12175,8 @@
 		],
 		aliases: ["help-circle", "circle-help"]
 	};
-	__iconData$94.node;
-	var CircleQuestionMark = createLucideIcon(__iconData$94);
+	__iconData$97.node;
+	var CircleQuestionMark = createLucideIcon(__iconData$97);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/circle.mjs
 	/**
@@ -12203,7 +12185,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$93 = {
+	var __iconData$96 = {
 		name: "circle",
 		size: 24,
 		node: [["circle", {
@@ -12213,8 +12195,49 @@
 			key: "1mglay"
 		}]]
 	};
-	__iconData$93.node;
-	var Circle = createLucideIcon(__iconData$93);
+	__iconData$96.node;
+	var Circle = createLucideIcon(__iconData$96);
+	//#endregion
+	//#region source/node_modules/lucide-react/dist/esm/icons/clipboard-pen-line.mjs
+	/**
+	* @license lucide-react v1.47.0 - ISC
+	*
+	* This source code is licensed under the ISC license.
+	* See the LICENSE file in the root directory of this source tree.
+	*/
+	var __iconData$95 = {
+		name: "clipboard-pen-line",
+		size: 24,
+		node: [
+			["rect", {
+				width: "8",
+				height: "4",
+				x: "8",
+				y: "2",
+				rx: "1",
+				key: "1oijnt"
+			}],
+			["path", {
+				d: "M8 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-.5",
+				key: "1but9f"
+			}],
+			["path", {
+				d: "M16 4h2a2 2 0 0 1 1.73 1",
+				key: "1p8n7l"
+			}],
+			["path", {
+				d: "M8 18h1",
+				key: "13wk12"
+			}],
+			["path", {
+				d: "M21.378 12.626a1 1 0 0 0-3.004-3.004l-4.01 4.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z",
+				key: "2t3380"
+			}]
+		],
+		aliases: ["clipboard-signature"]
+	};
+	__iconData$95.node;
+	var ClipboardPenLine = createLucideIcon(__iconData$95);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/clipboard-paste.mjs
 	/**
@@ -12223,7 +12246,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$92 = {
+	var __iconData$94 = {
 		name: "clipboard-paste",
 		size: 24,
 		node: [
@@ -12253,8 +12276,8 @@
 			}]
 		]
 	};
-	__iconData$92.node;
-	var ClipboardPaste = createLucideIcon(__iconData$92);
+	__iconData$94.node;
+	var ClipboardPaste = createLucideIcon(__iconData$94);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/clock-3.mjs
 	/**
@@ -12263,7 +12286,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$91 = {
+	var __iconData$93 = {
 		name: "clock-3",
 		size: 24,
 		node: [["circle", {
@@ -12276,8 +12299,8 @@
 			key: "135r8i"
 		}]]
 	};
-	__iconData$91.node;
-	var Clock3 = createLucideIcon(__iconData$91);
+	__iconData$93.node;
+	var Clock3 = createLucideIcon(__iconData$93);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/clock.mjs
 	/**
@@ -12286,7 +12309,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$90 = {
+	var __iconData$92 = {
 		name: "clock",
 		size: 24,
 		node: [["circle", {
@@ -12299,8 +12322,8 @@
 			key: "mmk7yg"
 		}]]
 	};
-	__iconData$90.node;
-	var Clock = createLucideIcon(__iconData$90);
+	__iconData$92.node;
+	var Clock = createLucideIcon(__iconData$92);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/cloud.mjs
 	/**
@@ -12309,7 +12332,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$89 = {
+	var __iconData$91 = {
 		name: "cloud",
 		size: 24,
 		node: [["path", {
@@ -12317,8 +12340,8 @@
 			key: "p7xjir"
 		}]]
 	};
-	__iconData$89.node;
-	var Cloud = createLucideIcon(__iconData$89);
+	__iconData$91.node;
+	var Cloud = createLucideIcon(__iconData$91);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/code-xml.mjs
 	/**
@@ -12327,7 +12350,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$88 = {
+	var __iconData$90 = {
 		name: "code-xml",
 		size: 24,
 		node: [
@@ -12346,8 +12369,8 @@
 		],
 		aliases: ["code-2"]
 	};
-	__iconData$88.node;
-	var CodeXml = createLucideIcon(__iconData$88);
+	__iconData$90.node;
+	var CodeXml = createLucideIcon(__iconData$90);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/command.mjs
 	/**
@@ -12356,7 +12379,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$87 = {
+	var __iconData$89 = {
 		name: "command",
 		size: 24,
 		node: [["path", {
@@ -12364,8 +12387,8 @@
 			key: "11bfej"
 		}]]
 	};
-	__iconData$87.node;
-	var Command = createLucideIcon(__iconData$87);
+	__iconData$89.node;
+	var Command = createLucideIcon(__iconData$89);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/copy.mjs
 	/**
@@ -12374,7 +12397,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$86 = {
+	var __iconData$88 = {
 		name: "copy",
 		size: 24,
 		node: [["rect", {
@@ -12390,8 +12413,8 @@
 			key: "zix9uf"
 		}]]
 	};
-	__iconData$86.node;
-	var Copy = createLucideIcon(__iconData$86);
+	__iconData$88.node;
+	var Copy = createLucideIcon(__iconData$88);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/corner-down-right.mjs
 	/**
@@ -12400,7 +12423,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$85 = {
+	var __iconData$87 = {
 		name: "corner-down-right",
 		size: 24,
 		node: [["path", {
@@ -12411,8 +12434,8 @@
 			key: "z08zvw"
 		}]]
 	};
-	__iconData$85.node;
-	var CornerDownRight = createLucideIcon(__iconData$85);
+	__iconData$87.node;
+	var CornerDownRight = createLucideIcon(__iconData$87);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/download.mjs
 	/**
@@ -12421,7 +12444,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$84 = {
+	var __iconData$86 = {
 		name: "download",
 		size: 24,
 		node: [
@@ -12439,8 +12462,8 @@
 			}]
 		]
 	};
-	__iconData$84.node;
-	var Download = createLucideIcon(__iconData$84);
+	__iconData$86.node;
+	var Download = createLucideIcon(__iconData$86);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/ellipsis.mjs
 	/**
@@ -12449,7 +12472,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$83 = {
+	var __iconData$85 = {
 		name: "ellipsis",
 		size: 24,
 		node: [
@@ -12474,8 +12497,8 @@
 		],
 		aliases: ["more-horizontal"]
 	};
-	__iconData$83.node;
-	var Ellipsis = createLucideIcon(__iconData$83);
+	__iconData$85.node;
+	var Ellipsis = createLucideIcon(__iconData$85);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/expand.mjs
 	/**
@@ -12484,7 +12507,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$82 = {
+	var __iconData$84 = {
 		name: "expand",
 		size: 24,
 		node: [
@@ -12522,8 +12545,8 @@
 			}]
 		]
 	};
-	__iconData$82.node;
-	var Expand = createLucideIcon(__iconData$82);
+	__iconData$84.node;
+	var Expand = createLucideIcon(__iconData$84);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/external-link.mjs
 	/**
@@ -12532,7 +12555,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$81 = {
+	var __iconData$83 = {
 		name: "external-link",
 		size: 24,
 		node: [
@@ -12550,8 +12573,8 @@
 			}]
 		]
 	};
-	__iconData$81.node;
-	var ExternalLink = createLucideIcon(__iconData$81);
+	__iconData$83.node;
+	var ExternalLink = createLucideIcon(__iconData$83);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/eye-off.mjs
 	/**
@@ -12560,7 +12583,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$80 = {
+	var __iconData$82 = {
 		name: "eye-off",
 		size: 24,
 		node: [
@@ -12582,8 +12605,8 @@
 			}]
 		]
 	};
-	__iconData$80.node;
-	var EyeOff = createLucideIcon(__iconData$80);
+	__iconData$82.node;
+	var EyeOff = createLucideIcon(__iconData$82);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/eye.mjs
 	/**
@@ -12592,7 +12615,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$79 = {
+	var __iconData$81 = {
 		name: "eye",
 		size: 24,
 		node: [["path", {
@@ -12605,8 +12628,36 @@
 			key: "1v7zrd"
 		}]]
 	};
-	__iconData$79.node;
-	var Eye = createLucideIcon(__iconData$79);
+	__iconData$81.node;
+	var Eye = createLucideIcon(__iconData$81);
+	//#endregion
+	//#region source/node_modules/lucide-react/dist/esm/icons/file-stack.mjs
+	/**
+	* @license lucide-react v1.47.0 - ISC
+	*
+	* This source code is licensed under the ISC license.
+	* See the LICENSE file in the root directory of this source tree.
+	*/
+	var __iconData$80 = {
+		name: "file-stack",
+		size: 24,
+		node: [
+			["path", {
+				d: "M11 21a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-8a1 1 0 0 1 1-1",
+				key: "likhh7"
+			}],
+			["path", {
+				d: "M16 16a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1",
+				key: "17ky3x"
+			}],
+			["path", {
+				d: "M21 6a2 2 0 0 0-.586-1.414l-2-2A2 2 0 0 0 17 2h-3a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1z",
+				key: "1hyeo0"
+			}]
+		]
+	};
+	__iconData$80.node;
+	var FileStack = createLucideIcon(__iconData$80);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/file-text.mjs
 	/**
@@ -12615,7 +12666,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$78 = {
+	var __iconData$79 = {
 		name: "file-text",
 		size: 24,
 		node: [
@@ -12641,8 +12692,8 @@
 			}]
 		]
 	};
-	__iconData$78.node;
-	var FileText = createLucideIcon(__iconData$78);
+	__iconData$79.node;
+	var FileText = createLucideIcon(__iconData$79);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/flag.mjs
 	/**
@@ -12651,7 +12702,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$77 = {
+	var __iconData$78 = {
 		name: "flag",
 		size: 24,
 		node: [["path", {
@@ -12659,8 +12710,8 @@
 			key: "1jaruq"
 		}]]
 	};
-	__iconData$77.node;
-	var Flag = createLucideIcon(__iconData$77);
+	__iconData$78.node;
+	var Flag = createLucideIcon(__iconData$78);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/focus.mjs
 	/**
@@ -12669,7 +12720,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$76 = {
+	var __iconData$77 = {
 		name: "focus",
 		size: 24,
 		node: [
@@ -12697,8 +12748,8 @@
 			}]
 		]
 	};
-	__iconData$76.node;
-	var Focus = createLucideIcon(__iconData$76);
+	__iconData$77.node;
+	var Focus = createLucideIcon(__iconData$77);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/folder-input.mjs
 	/**
@@ -12707,7 +12758,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$75 = {
+	var __iconData$76 = {
 		name: "folder-input",
 		size: 24,
 		node: [
@@ -12725,8 +12776,8 @@
 			}]
 		]
 	};
-	__iconData$75.node;
-	var FolderInput = createLucideIcon(__iconData$75);
+	__iconData$76.node;
+	var FolderInput = createLucideIcon(__iconData$76);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/folder-minus.mjs
 	/**
@@ -12735,7 +12786,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$74 = {
+	var __iconData$75 = {
 		name: "folder-minus",
 		size: 24,
 		node: [["path", {
@@ -12746,8 +12797,8 @@
 			key: "1kt360"
 		}]]
 	};
-	__iconData$74.node;
-	var FolderMinus = createLucideIcon(__iconData$74);
+	__iconData$75.node;
+	var FolderMinus = createLucideIcon(__iconData$75);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/folder-open.mjs
 	/**
@@ -12756,7 +12807,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$73 = {
+	var __iconData$74 = {
 		name: "folder-open",
 		size: 24,
 		node: [["path", {
@@ -12764,8 +12815,8 @@
 			key: "usdka0"
 		}]]
 	};
-	__iconData$73.node;
-	var FolderOpen = createLucideIcon(__iconData$73);
+	__iconData$74.node;
+	var FolderOpen = createLucideIcon(__iconData$74);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/folder-plus.mjs
 	/**
@@ -12774,7 +12825,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$72 = {
+	var __iconData$73 = {
 		name: "folder-plus",
 		size: 24,
 		node: [
@@ -12792,8 +12843,8 @@
 			}]
 		]
 	};
-	__iconData$72.node;
-	var FolderPlus = createLucideIcon(__iconData$72);
+	__iconData$73.node;
+	var FolderPlus = createLucideIcon(__iconData$73);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/folder.mjs
 	/**
@@ -12802,7 +12853,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$71 = {
+	var __iconData$72 = {
 		name: "folder",
 		size: 24,
 		node: [["path", {
@@ -12810,8 +12861,8 @@
 			key: "1kt360"
 		}]]
 	};
-	__iconData$71.node;
-	var Folder = createLucideIcon(__iconData$71);
+	__iconData$72.node;
+	var Folder = createLucideIcon(__iconData$72);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/funnel.mjs
 	/**
@@ -12820,7 +12871,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$70 = {
+	var __iconData$71 = {
 		name: "funnel",
 		size: 24,
 		node: [["path", {
@@ -12829,8 +12880,8 @@
 		}]],
 		aliases: ["filter"]
 	};
-	__iconData$70.node;
-	var Funnel = createLucideIcon(__iconData$70);
+	__iconData$71.node;
+	var Funnel = createLucideIcon(__iconData$71);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/git-branch.mjs
 	/**
@@ -12839,7 +12890,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$69 = {
+	var __iconData$70 = {
 		name: "git-branch",
 		size: 24,
 		node: [
@@ -12861,8 +12912,8 @@
 			}]
 		]
 	};
-	__iconData$69.node;
-	var GitBranch = createLucideIcon(__iconData$69);
+	__iconData$70.node;
+	var GitBranch = createLucideIcon(__iconData$70);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/git-fork.mjs
 	/**
@@ -12871,7 +12922,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$68 = {
+	var __iconData$69 = {
 		name: "git-fork",
 		size: 24,
 		node: [
@@ -12903,8 +12954,8 @@
 			}]
 		]
 	};
-	__iconData$68.node;
-	var GitFork = createLucideIcon(__iconData$68);
+	__iconData$69.node;
+	var GitFork = createLucideIcon(__iconData$69);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/globe.mjs
 	/**
@@ -12913,7 +12964,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$67 = {
+	var __iconData$68 = {
 		name: "globe",
 		size: 24,
 		node: [
@@ -12933,8 +12984,8 @@
 			}]
 		]
 	};
-	__iconData$67.node;
-	var Globe = createLucideIcon(__iconData$67);
+	__iconData$68.node;
+	var Globe = createLucideIcon(__iconData$68);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/graduation-cap.mjs
 	/**
@@ -12943,7 +12994,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$66 = {
+	var __iconData$67 = {
 		name: "graduation-cap",
 		size: 24,
 		node: [
@@ -12961,8 +13012,8 @@
 			}]
 		]
 	};
-	__iconData$66.node;
-	var GraduationCap = createLucideIcon(__iconData$66);
+	__iconData$67.node;
+	var GraduationCap = createLucideIcon(__iconData$67);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/grid-3x3.mjs
 	/**
@@ -12971,7 +13022,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$65 = {
+	var __iconData$66 = {
 		name: "grid-3x3",
 		size: 24,
 		node: [
@@ -13002,8 +13053,8 @@
 		],
 		aliases: ["grid", "grid-3-x-3"]
 	};
-	__iconData$65.node;
-	var Grid3x3 = createLucideIcon(__iconData$65);
+	__iconData$66.node;
+	var Grid3x3 = createLucideIcon(__iconData$66);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/hard-drive.mjs
 	/**
@@ -13012,7 +13063,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$64 = {
+	var __iconData$65 = {
 		name: "hard-drive",
 		size: 24,
 		node: [
@@ -13034,8 +13085,8 @@
 			}]
 		]
 	};
-	__iconData$64.node;
-	var HardDrive = createLucideIcon(__iconData$64);
+	__iconData$65.node;
+	var HardDrive = createLucideIcon(__iconData$65);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/image-plus.mjs
 	/**
@@ -13044,7 +13095,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$63 = {
+	var __iconData$64 = {
 		name: "image-plus",
 		size: 24,
 		node: [
@@ -13072,8 +13123,8 @@
 			}]
 		]
 	};
-	__iconData$63.node;
-	var ImagePlus = createLucideIcon(__iconData$63);
+	__iconData$64.node;
+	var ImagePlus = createLucideIcon(__iconData$64);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/image.mjs
 	/**
@@ -13082,7 +13133,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$62 = {
+	var __iconData$63 = {
 		name: "image",
 		size: 24,
 		node: [
@@ -13107,8 +13158,8 @@
 			}]
 		]
 	};
-	__iconData$62.node;
-	var Image$1 = createLucideIcon(__iconData$62);
+	__iconData$63.node;
+	var Image$1 = createLucideIcon(__iconData$63);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/import.mjs
 	/**
@@ -13117,7 +13168,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$61 = {
+	var __iconData$62 = {
 		name: "import",
 		size: 24,
 		node: [
@@ -13135,8 +13186,8 @@
 			}]
 		]
 	};
-	__iconData$61.node;
-	var Import = createLucideIcon(__iconData$61);
+	__iconData$62.node;
+	var Import = createLucideIcon(__iconData$62);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/inbox.mjs
 	/**
@@ -13145,7 +13196,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$60 = {
+	var __iconData$61 = {
 		name: "inbox",
 		size: 24,
 		node: [["polyline", {
@@ -13156,8 +13207,8 @@
 			key: "oot6mr"
 		}]]
 	};
-	__iconData$60.node;
-	var Inbox = createLucideIcon(__iconData$60);
+	__iconData$61.node;
+	var Inbox = createLucideIcon(__iconData$61);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/info.mjs
 	/**
@@ -13166,7 +13217,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$59 = {
+	var __iconData$60 = {
 		name: "info",
 		size: 24,
 		node: [
@@ -13186,8 +13237,8 @@
 			}]
 		]
 	};
-	__iconData$59.node;
-	var Info = createLucideIcon(__iconData$59);
+	__iconData$60.node;
+	var Info = createLucideIcon(__iconData$60);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/keyboard.mjs
 	/**
@@ -13196,7 +13247,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$58 = {
+	var __iconData$59 = {
 		name: "keyboard",
 		size: 24,
 		node: [
@@ -13242,8 +13293,8 @@
 			}]
 		]
 	};
-	__iconData$58.node;
-	var Keyboard = createLucideIcon(__iconData$58);
+	__iconData$59.node;
+	var Keyboard = createLucideIcon(__iconData$59);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/layers.mjs
 	/**
@@ -13252,7 +13303,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$57 = {
+	var __iconData$58 = {
 		name: "layers",
 		size: 24,
 		node: [
@@ -13271,8 +13322,8 @@
 		],
 		aliases: ["layers-3"]
 	};
-	__iconData$57.node;
-	var Layers = createLucideIcon(__iconData$57);
+	__iconData$58.node;
+	var Layers = createLucideIcon(__iconData$58);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/layout-grid.mjs
 	/**
@@ -13281,7 +13332,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$56 = {
+	var __iconData$57 = {
 		name: "layout-grid",
 		size: 24,
 		node: [
@@ -13319,8 +13370,8 @@
 			}]
 		]
 	};
-	__iconData$56.node;
-	var LayoutGrid = createLucideIcon(__iconData$56);
+	__iconData$57.node;
+	var LayoutGrid = createLucideIcon(__iconData$57);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/layout-template.mjs
 	/**
@@ -13329,7 +13380,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$55 = {
+	var __iconData$56 = {
 		name: "layout-template",
 		size: 24,
 		node: [
@@ -13359,8 +13410,8 @@
 			}]
 		]
 	};
-	__iconData$55.node;
-	var LayoutTemplate = createLucideIcon(__iconData$55);
+	__iconData$56.node;
+	var LayoutTemplate = createLucideIcon(__iconData$56);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/library-big.mjs
 	/**
@@ -13369,7 +13420,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$54 = {
+	var __iconData$55 = {
 		name: "library-big",
 		size: 24,
 		node: [
@@ -13391,8 +13442,8 @@
 			}]
 		]
 	};
-	__iconData$54.node;
-	var LibraryBig = createLucideIcon(__iconData$54);
+	__iconData$55.node;
+	var LibraryBig = createLucideIcon(__iconData$55);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/library.mjs
 	/**
@@ -13401,7 +13452,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$53 = {
+	var __iconData$54 = {
 		name: "library",
 		size: 24,
 		node: [
@@ -13423,8 +13474,8 @@
 			}]
 		]
 	};
-	__iconData$53.node;
-	var Library = createLucideIcon(__iconData$53);
+	__iconData$54.node;
+	var Library = createLucideIcon(__iconData$54);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/lightbulb.mjs
 	/**
@@ -13433,7 +13484,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$52 = {
+	var __iconData$53 = {
 		name: "lightbulb",
 		size: 24,
 		node: [
@@ -13451,8 +13502,8 @@
 			}]
 		]
 	};
-	__iconData$52.node;
-	var Lightbulb = createLucideIcon(__iconData$52);
+	__iconData$53.node;
+	var Lightbulb = createLucideIcon(__iconData$53);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/link-2.mjs
 	/**
@@ -13461,7 +13512,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$51 = {
+	var __iconData$52 = {
 		name: "link-2",
 		size: 24,
 		node: [
@@ -13482,8 +13533,8 @@
 			}]
 		]
 	};
-	__iconData$51.node;
-	var Link2 = createLucideIcon(__iconData$51);
+	__iconData$52.node;
+	var Link2 = createLucideIcon(__iconData$52);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/link.mjs
 	/**
@@ -13492,7 +13543,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$50 = {
+	var __iconData$51 = {
 		name: "link",
 		size: 24,
 		node: [["path", {
@@ -13503,8 +13554,8 @@
 			key: "19qd67"
 		}]]
 	};
-	__iconData$50.node;
-	var Link = createLucideIcon(__iconData$50);
+	__iconData$51.node;
+	var Link = createLucideIcon(__iconData$51);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/list-tree.mjs
 	/**
@@ -13513,7 +13564,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$49 = {
+	var __iconData$50 = {
 		name: "list-tree",
 		size: 24,
 		node: [
@@ -13539,8 +13590,8 @@
 			}]
 		]
 	};
-	__iconData$49.node;
-	var ListTree = createLucideIcon(__iconData$49);
+	__iconData$50.node;
+	var ListTree = createLucideIcon(__iconData$50);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/list.mjs
 	/**
@@ -13549,7 +13600,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$48 = {
+	var __iconData$49 = {
 		name: "list",
 		size: 24,
 		node: [
@@ -13579,8 +13630,8 @@
 			}]
 		]
 	};
-	__iconData$48.node;
-	var List = createLucideIcon(__iconData$48);
+	__iconData$49.node;
+	var List = createLucideIcon(__iconData$49);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/loader-circle.mjs
 	/**
@@ -13589,7 +13640,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$47 = {
+	var __iconData$48 = {
 		name: "loader-circle",
 		size: 24,
 		node: [["path", {
@@ -13598,8 +13649,8 @@
 		}]],
 		aliases: ["loader-2"]
 	};
-	__iconData$47.node;
-	var LoaderCircle = createLucideIcon(__iconData$47);
+	__iconData$48.node;
+	var LoaderCircle = createLucideIcon(__iconData$48);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/locate-fixed.mjs
 	/**
@@ -13608,7 +13659,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$46 = {
+	var __iconData$47 = {
 		name: "locate-fixed",
 		size: 24,
 		node: [
@@ -13654,8 +13705,8 @@
 			}]
 		]
 	};
-	__iconData$46.node;
-	var LocateFixed = createLucideIcon(__iconData$46);
+	__iconData$47.node;
+	var LocateFixed = createLucideIcon(__iconData$47);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/map-pin.mjs
 	/**
@@ -13664,7 +13715,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$45 = {
+	var __iconData$46 = {
 		name: "map-pin",
 		size: 24,
 		node: [["path", {
@@ -13677,8 +13728,8 @@
 			key: "ilqhr7"
 		}]]
 	};
-	__iconData$45.node;
-	var MapPin = createLucideIcon(__iconData$45);
+	__iconData$46.node;
+	var MapPin = createLucideIcon(__iconData$46);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/maximize-2.mjs
 	/**
@@ -13687,7 +13738,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$44 = {
+	var __iconData$45 = {
 		name: "maximize-2",
 		size: 24,
 		node: [
@@ -13709,8 +13760,8 @@
 			}]
 		]
 	};
-	__iconData$44.node;
-	var Maximize2 = createLucideIcon(__iconData$44);
+	__iconData$45.node;
+	var Maximize2 = createLucideIcon(__iconData$45);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/minimize-2.mjs
 	/**
@@ -13719,7 +13770,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$43 = {
+	var __iconData$44 = {
 		name: "minimize-2",
 		size: 24,
 		node: [
@@ -13741,8 +13792,8 @@
 			}]
 		]
 	};
-	__iconData$43.node;
-	var Minimize2 = createLucideIcon(__iconData$43);
+	__iconData$44.node;
+	var Minimize2 = createLucideIcon(__iconData$44);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/monitor.mjs
 	/**
@@ -13751,7 +13802,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$42 = {
+	var __iconData$43 = {
 		name: "monitor",
 		size: 24,
 		node: [
@@ -13779,8 +13830,8 @@
 			}]
 		]
 	};
-	__iconData$42.node;
-	var Monitor = createLucideIcon(__iconData$42);
+	__iconData$43.node;
+	var Monitor = createLucideIcon(__iconData$43);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/moon.mjs
 	/**
@@ -13789,7 +13840,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$41 = {
+	var __iconData$42 = {
 		name: "moon",
 		size: 24,
 		node: [["path", {
@@ -13797,8 +13848,8 @@
 			key: "kfwtm"
 		}]]
 	};
-	__iconData$41.node;
-	var Moon = createLucideIcon(__iconData$41);
+	__iconData$42.node;
+	var Moon = createLucideIcon(__iconData$42);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/network.mjs
 	/**
@@ -13807,7 +13858,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$40 = {
+	var __iconData$41 = {
 		name: "network",
 		size: 24,
 		node: [
@@ -13845,8 +13896,8 @@
 			}]
 		]
 	};
-	__iconData$40.node;
-	var Network = createLucideIcon(__iconData$40);
+	__iconData$41.node;
+	var Network = createLucideIcon(__iconData$41);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/octagon-alert.mjs
 	/**
@@ -13855,7 +13906,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$39 = {
+	var __iconData$40 = {
 		name: "octagon-alert",
 		size: 24,
 		node: [
@@ -13874,8 +13925,8 @@
 		],
 		aliases: ["alert-octagon"]
 	};
-	__iconData$39.node;
-	var OctagonAlert = createLucideIcon(__iconData$39);
+	__iconData$40.node;
+	var OctagonAlert = createLucideIcon(__iconData$40);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/palette.mjs
 	/**
@@ -13884,7 +13935,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$38 = {
+	var __iconData$39 = {
 		name: "palette",
 		size: 24,
 		node: [
@@ -13922,8 +13973,8 @@
 			}]
 		]
 	};
-	__iconData$38.node;
-	var Palette = createLucideIcon(__iconData$38);
+	__iconData$39.node;
+	var Palette = createLucideIcon(__iconData$39);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/panel-left-close.mjs
 	/**
@@ -13932,7 +13983,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$37 = {
+	var __iconData$38 = {
 		name: "panel-left-close",
 		size: 24,
 		node: [
@@ -13955,8 +14006,8 @@
 		],
 		aliases: ["sidebar-close"]
 	};
-	__iconData$37.node;
-	var PanelLeftClose = createLucideIcon(__iconData$37);
+	__iconData$38.node;
+	var PanelLeftClose = createLucideIcon(__iconData$38);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/panel-left-open.mjs
 	/**
@@ -13965,7 +14016,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$36 = {
+	var __iconData$37 = {
 		name: "panel-left-open",
 		size: 24,
 		node: [
@@ -13988,8 +14039,8 @@
 		],
 		aliases: ["sidebar-open"]
 	};
-	__iconData$36.node;
-	var PanelLeftOpen = createLucideIcon(__iconData$36);
+	__iconData$37.node;
+	var PanelLeftOpen = createLucideIcon(__iconData$37);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/panel-right.mjs
 	/**
@@ -13998,7 +14049,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$35 = {
+	var __iconData$36 = {
 		name: "panel-right",
 		size: 24,
 		node: [["rect", {
@@ -14013,8 +14064,8 @@
 			key: "14nvp0"
 		}]]
 	};
-	__iconData$35.node;
-	var PanelRight = createLucideIcon(__iconData$35);
+	__iconData$36.node;
+	var PanelRight = createLucideIcon(__iconData$36);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/panels-top-left.mjs
 	/**
@@ -14023,7 +14074,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$34 = {
+	var __iconData$35 = {
 		name: "panels-top-left",
 		size: 24,
 		node: [
@@ -14046,8 +14097,8 @@
 		],
 		aliases: ["layout"]
 	};
-	__iconData$34.node;
-	var PanelsTopLeft = createLucideIcon(__iconData$34);
+	__iconData$35.node;
+	var PanelsTopLeft = createLucideIcon(__iconData$35);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/paperclip.mjs
 	/**
@@ -14056,7 +14107,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$33 = {
+	var __iconData$34 = {
 		name: "paperclip",
 		size: 24,
 		node: [["path", {
@@ -14064,8 +14115,8 @@
 			key: "1miecu"
 		}]]
 	};
-	__iconData$33.node;
-	var Paperclip = createLucideIcon(__iconData$33);
+	__iconData$34.node;
+	var Paperclip = createLucideIcon(__iconData$34);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/pen-line.mjs
 	/**
@@ -14074,7 +14125,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$32 = {
+	var __iconData$33 = {
 		name: "pen-line",
 		size: 24,
 		node: [["path", {
@@ -14086,8 +14137,8 @@
 		}]],
 		aliases: ["edit-3"]
 	};
-	__iconData$32.node;
-	var PenLine = createLucideIcon(__iconData$32);
+	__iconData$33.node;
+	var PenLine = createLucideIcon(__iconData$33);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/pin.mjs
 	/**
@@ -14096,7 +14147,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$31 = {
+	var __iconData$32 = {
 		name: "pin",
 		size: 24,
 		node: [["path", {
@@ -14107,8 +14158,8 @@
 			key: "1nkz8b"
 		}]]
 	};
-	__iconData$31.node;
-	var Pin = createLucideIcon(__iconData$31);
+	__iconData$32.node;
+	var Pin = createLucideIcon(__iconData$32);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/plus.mjs
 	/**
@@ -14117,7 +14168,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$30 = {
+	var __iconData$31 = {
 		name: "plus",
 		size: 24,
 		node: [["path", {
@@ -14128,8 +14179,8 @@
 			key: "s699le"
 		}]]
 	};
-	__iconData$30.node;
-	var Plus = createLucideIcon(__iconData$30);
+	__iconData$31.node;
+	var Plus = createLucideIcon(__iconData$31);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/presentation.mjs
 	/**
@@ -14138,7 +14189,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$29 = {
+	var __iconData$30 = {
 		name: "presentation",
 		size: 24,
 		node: [
@@ -14156,8 +14207,8 @@
 			}]
 		]
 	};
-	__iconData$29.node;
-	var Presentation = createLucideIcon(__iconData$29);
+	__iconData$30.node;
+	var Presentation = createLucideIcon(__iconData$30);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/quote.mjs
 	/**
@@ -14166,7 +14217,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$28 = {
+	var __iconData$29 = {
 		name: "quote",
 		size: 24,
 		node: [["path", {
@@ -14177,8 +14228,8 @@
 			key: "1ymkrd"
 		}]]
 	};
-	__iconData$28.node;
-	var Quote = createLucideIcon(__iconData$28);
+	__iconData$29.node;
+	var Quote = createLucideIcon(__iconData$29);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/redo-2.mjs
 	/**
@@ -14187,7 +14238,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$27 = {
+	var __iconData$28 = {
 		name: "redo-2",
 		size: 24,
 		node: [["path", {
@@ -14198,8 +14249,8 @@
 			key: "6uklza"
 		}]]
 	};
-	__iconData$27.node;
-	var Redo2 = createLucideIcon(__iconData$27);
+	__iconData$28.node;
+	var Redo2 = createLucideIcon(__iconData$28);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/refresh-cw.mjs
 	/**
@@ -14208,7 +14259,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$26 = {
+	var __iconData$27 = {
 		name: "refresh-cw",
 		size: 24,
 		node: [
@@ -14230,8 +14281,8 @@
 			}]
 		]
 	};
-	__iconData$26.node;
-	var RefreshCw = createLucideIcon(__iconData$26);
+	__iconData$27.node;
+	var RefreshCw = createLucideIcon(__iconData$27);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/repeat.mjs
 	/**
@@ -14240,7 +14291,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$25 = {
+	var __iconData$26 = {
 		name: "repeat",
 		size: 24,
 		node: [
@@ -14262,8 +14313,8 @@
 			}]
 		]
 	};
-	__iconData$25.node;
-	var Repeat = createLucideIcon(__iconData$25);
+	__iconData$26.node;
+	var Repeat = createLucideIcon(__iconData$26);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/rotate-ccw-clock.mjs
 	/**
@@ -14272,7 +14323,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$24 = {
+	var __iconData$25 = {
 		name: "rotate-ccw-clock",
 		size: 24,
 		node: [
@@ -14291,8 +14342,8 @@
 		],
 		aliases: ["history"]
 	};
-	__iconData$24.node;
-	var RotateCcwClock = createLucideIcon(__iconData$24);
+	__iconData$25.node;
+	var RotateCcwClock = createLucideIcon(__iconData$25);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/rotate-ccw.mjs
 	/**
@@ -14301,7 +14352,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$23 = {
+	var __iconData$24 = {
 		name: "rotate-ccw",
 		size: 24,
 		node: [["path", {
@@ -14312,29 +14363,50 @@
 			key: "1xhq8a"
 		}]]
 	};
-	__iconData$23.node;
-	var RotateCcw = createLucideIcon(__iconData$23);
+	__iconData$24.node;
+	var RotateCcw = createLucideIcon(__iconData$24);
 	//#endregion
-	//#region source/node_modules/lucide-react/dist/esm/icons/rotate-cw.mjs
+	//#region source/node_modules/lucide-react/dist/esm/icons/scan-search.mjs
 	/**
 	* @license lucide-react v1.47.0 - ISC
 	*
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$22 = {
-		name: "rotate-cw",
+	var __iconData$23 = {
+		name: "scan-search",
 		size: 24,
-		node: [["path", {
-			d: "M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8",
-			key: "1p45f6"
-		}], ["path", {
-			d: "M21 3v5h-5",
-			key: "1q7to0"
-		}]]
+		node: [
+			["path", {
+				d: "M3 7V5a2 2 0 0 1 2-2h2",
+				key: "aa7l1z"
+			}],
+			["path", {
+				d: "M17 3h2a2 2 0 0 1 2 2v2",
+				key: "4qcy5o"
+			}],
+			["path", {
+				d: "M21 17v2a2 2 0 0 1-2 2h-2",
+				key: "6vwrx8"
+			}],
+			["path", {
+				d: "M7 21H5a2 2 0 0 1-2-2v-2",
+				key: "ioqczr"
+			}],
+			["circle", {
+				cx: "12",
+				cy: "12",
+				r: "3",
+				key: "1v7zrd"
+			}],
+			["path", {
+				d: "m16 16-1.9-1.9",
+				key: "1dq9hf"
+			}]
+		]
 	};
-	__iconData$22.node;
-	var RotateCw = createLucideIcon(__iconData$22);
+	__iconData$23.node;
+	var ScanSearch = createLucideIcon(__iconData$23);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/scan.mjs
 	/**
@@ -14343,7 +14415,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$21 = {
+	var __iconData$22 = {
 		name: "scan",
 		size: 24,
 		node: [
@@ -14365,8 +14437,42 @@
 			}]
 		]
 	};
+	__iconData$22.node;
+	var Scan = createLucideIcon(__iconData$22);
+	//#endregion
+	//#region source/node_modules/lucide-react/dist/esm/icons/search-x.mjs
+	/**
+	* @license lucide-react v1.47.0 - ISC
+	*
+	* This source code is licensed under the ISC license.
+	* See the LICENSE file in the root directory of this source tree.
+	*/
+	var __iconData$21 = {
+		name: "search-x",
+		size: 24,
+		node: [
+			["path", {
+				d: "m13.5 8.5-5 5",
+				key: "1cs55j"
+			}],
+			["path", {
+				d: "m8.5 8.5 5 5",
+				key: "a8mexj"
+			}],
+			["circle", {
+				cx: "11",
+				cy: "11",
+				r: "8",
+				key: "4ej97u"
+			}],
+			["path", {
+				d: "m21 21-4.3-4.3",
+				key: "1qie3q"
+			}]
+		]
+	};
 	__iconData$21.node;
-	var Scan = createLucideIcon(__iconData$21);
+	var SearchX = createLucideIcon(__iconData$21);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/search.mjs
 	/**
@@ -14391,7 +14497,7 @@
 	__iconData$20.node;
 	var Search = createLucideIcon(__iconData$20);
 	//#endregion
-	//#region source/node_modules/lucide-react/dist/esm/icons/settings.mjs
+	//#region source/node_modules/lucide-react/dist/esm/icons/send.mjs
 	/**
 	* @license lucide-react v1.47.0 - ISC
 	*
@@ -14399,6 +14505,27 @@
 	* See the LICENSE file in the root directory of this source tree.
 	*/
 	var __iconData$19 = {
+		name: "send",
+		size: 24,
+		node: [["path", {
+			d: "M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z",
+			key: "1ffxy3"
+		}], ["path", {
+			d: "m21.854 2.147-10.94 10.939",
+			key: "12cjpa"
+		}]]
+	};
+	__iconData$19.node;
+	var Send = createLucideIcon(__iconData$19);
+	//#endregion
+	//#region source/node_modules/lucide-react/dist/esm/icons/settings.mjs
+	/**
+	* @license lucide-react v1.47.0 - ISC
+	*
+	* This source code is licensed under the ISC license.
+	* See the LICENSE file in the root directory of this source tree.
+	*/
+	var __iconData$18 = {
 		name: "settings",
 		size: 24,
 		node: [["path", {
@@ -14411,8 +14538,8 @@
 			key: "1v7zrd"
 		}]]
 	};
-	__iconData$19.node;
-	var Settings = createLucideIcon(__iconData$19);
+	__iconData$18.node;
+	var Settings = createLucideIcon(__iconData$18);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/shapes.mjs
 	/**
@@ -14421,7 +14548,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$18 = {
+	var __iconData$17 = {
 		name: "shapes",
 		size: 24,
 		node: [
@@ -14445,8 +14572,8 @@
 			}]
 		]
 	};
-	__iconData$18.node;
-	var Shapes = createLucideIcon(__iconData$18);
+	__iconData$17.node;
+	var Shapes = createLucideIcon(__iconData$17);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/settings-2.mjs
 	/**
@@ -14455,7 +14582,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$17 = {
+	var __iconData$16 = {
 		name: "settings-2",
 		size: 24,
 		node: [
@@ -14481,8 +14608,8 @@
 			}]
 		]
 	};
-	__iconData$17.node;
-	var Settings2 = createLucideIcon(__iconData$17);
+	__iconData$16.node;
+	var Settings2 = createLucideIcon(__iconData$16);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/shield-check.mjs
 	/**
@@ -14491,7 +14618,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$16 = {
+	var __iconData$15 = {
 		name: "shield-check",
 		size: 24,
 		node: [["path", {
@@ -14502,8 +14629,8 @@
 			key: "dzmm74"
 		}]]
 	};
-	__iconData$16.node;
-	var ShieldCheck = createLucideIcon(__iconData$16);
+	__iconData$15.node;
+	var ShieldCheck = createLucideIcon(__iconData$15);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/sliders-horizontal.mjs
 	/**
@@ -14512,7 +14639,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$15 = {
+	var __iconData$14 = {
 		name: "sliders-horizontal",
 		size: 24,
 		node: [
@@ -14554,8 +14681,8 @@
 			}]
 		]
 	};
-	__iconData$15.node;
-	var SlidersHorizontal = createLucideIcon(__iconData$15);
+	__iconData$14.node;
+	var SlidersHorizontal = createLucideIcon(__iconData$14);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/sliders-vertical.mjs
 	/**
@@ -14564,7 +14691,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$14 = {
+	var __iconData$13 = {
 		name: "sliders-vertical",
 		size: 24,
 		node: [
@@ -14607,8 +14734,8 @@
 		],
 		aliases: ["sliders"]
 	};
-	__iconData$14.node;
-	var SlidersVertical = createLucideIcon(__iconData$14);
+	__iconData$13.node;
+	var SlidersVertical = createLucideIcon(__iconData$13);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/sparkles.mjs
 	/**
@@ -14617,7 +14744,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$13 = {
+	var __iconData$12 = {
 		name: "sparkles",
 		size: 24,
 		node: [
@@ -14642,8 +14769,8 @@
 		],
 		aliases: ["stars"]
 	};
-	__iconData$13.node;
-	var Sparkles = createLucideIcon(__iconData$13);
+	__iconData$12.node;
+	var Sparkles = createLucideIcon(__iconData$12);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/square.mjs
 	/**
@@ -14652,7 +14779,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$12 = {
+	var __iconData$11 = {
 		name: "square",
 		size: 24,
 		node: [["rect", {
@@ -14664,8 +14791,8 @@
 			key: "afitv7"
 		}]]
 	};
-	__iconData$12.node;
-	var Square = createLucideIcon(__iconData$12);
+	__iconData$11.node;
+	var Square = createLucideIcon(__iconData$11);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/star.mjs
 	/**
@@ -14674,7 +14801,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$11 = {
+	var __iconData$10 = {
 		name: "star",
 		size: 24,
 		node: [["path", {
@@ -14682,8 +14809,8 @@
 			key: "r04s7s"
 		}]]
 	};
-	__iconData$11.node;
-	var Star = createLucideIcon(__iconData$11);
+	__iconData$10.node;
+	var Star = createLucideIcon(__iconData$10);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/sun.mjs
 	/**
@@ -14692,7 +14819,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$10 = {
+	var __iconData$9 = {
 		name: "sun",
 		size: 24,
 		node: [
@@ -14736,8 +14863,8 @@
 			}]
 		]
 	};
-	__iconData$10.node;
-	var Sun = createLucideIcon(__iconData$10);
+	__iconData$9.node;
+	var Sun = createLucideIcon(__iconData$9);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/tag.mjs
 	/**
@@ -14746,7 +14873,7 @@
 	* This source code is licensed under the ISC license.
 	* See the LICENSE file in the root directory of this source tree.
 	*/
-	var __iconData$9 = {
+	var __iconData$8 = {
 		name: "tag",
 		size: 24,
 		node: [["path", {
@@ -14760,42 +14887,8 @@
 			key: "kqv944"
 		}]]
 	};
-	__iconData$9.node;
-	var Tag = createLucideIcon(__iconData$9);
-	//#endregion
-	//#region source/node_modules/lucide-react/dist/esm/icons/target.mjs
-	/**
-	* @license lucide-react v1.47.0 - ISC
-	*
-	* This source code is licensed under the ISC license.
-	* See the LICENSE file in the root directory of this source tree.
-	*/
-	var __iconData$8 = {
-		name: "target",
-		size: 24,
-		node: [
-			["circle", {
-				cx: "12",
-				cy: "12",
-				r: "10",
-				key: "1mglay"
-			}],
-			["circle", {
-				cx: "12",
-				cy: "12",
-				r: "6",
-				key: "1vlfrh"
-			}],
-			["circle", {
-				cx: "12",
-				cy: "12",
-				r: "2",
-				key: "1c9p78"
-			}]
-		]
-	};
 	__iconData$8.node;
-	var Target = createLucideIcon(__iconData$8);
+	var Tag = createLucideIcon(__iconData$8);
 	//#endregion
 	//#region source/node_modules/lucide-react/dist/esm/icons/trash.mjs
 	/**
@@ -17110,15 +17203,17 @@
 			current.size = size;
 			setContainerSize(size);
 			if (resize && previous && view && view !== fitted) {
-				setViewport({
+				current.view = {
 					...view,
 					x: view.x + (size.width - previous.width) / 2,
 					y: view.y + (size.height - previous.height) / 2
-				});
+				};
+				setViewport(current.view);
 				return;
 			}
 			const next = fit(size, bounds, minimum);
 			current.fitted = !target || target === current.bounds ? next : void 0;
+			current.view = next;
 			setViewport(next);
 		}, [
 			containerRef,
@@ -17128,6 +17223,8 @@
 		(0, import_react.useLayoutEffect)(() => {
 			const el = containerRef.current;
 			if (!el) return;
+			state.current.size = void 0;
+			state.current.fitted = void 0;
 			frame();
 			const update = () => frame(void 0, .05, true);
 			const observer = new ResizeObserver(update);
@@ -17247,14 +17344,14 @@
 	}
 	//#endregion
 	//#region source/src/services/projects/archive.ts
-	var pending = /* @__PURE__ */ new Map();
+	var pending$1 = /* @__PURE__ */ new Map();
 	var failures = /* @__PURE__ */ new Map();
 	var confirmed = /* @__PURE__ */ new Map();
 	function archivedRevision(id) {
 		return confirmed.get(id);
 	}
 	var listeners = /* @__PURE__ */ new Set();
-	var running;
+	var running$1;
 	var timer;
 	function notify() {
 		listeners.forEach((fn) => fn());
@@ -17269,33 +17366,48 @@
 	function archiveStatus() {
 		return {
 			paused: !autoArchiveEnabled(),
-			count: pending.size,
+			count: pending$1.size,
 			failure: failures.values().next().value,
-			busy: !!running
+			busy: !!running$1
 		};
 	}
 	var read = async (key) => zoteroWorkspaceStorage("get", { key });
+	async function archiveReceipt(id) {
+		const raw = await read("mindflow_receipt_" + id);
+		if (raw == null) return null;
+		const value = JSON.parse(raw);
+		if (typeof value?.key !== "string" || !/^[A-Z0-9]{8}$/.test(value.key) || !Number.isSafeInteger(value.library) || value.library <= 0 || !Number.isSafeInteger(value.revision) || value.revision <= 0 || !Number.isFinite(value.updatedAt)) throw new Error("归档记录无效，请核对原附件后重试");
+		return value;
+	}
+	function forgetArchive(id) {
+		const removed = pending$1.delete(id);
+		failures.delete(id);
+		const previous = confirmed.delete(id);
+		if (removed || previous) notify();
+	}
 	async function local(id) {
 		const raw = await read("mindflow_doc_" + id);
 		return raw ? JSON.parse(raw) : null;
 	}
 	function queueArchive(doc) {
 		if (!isZoteroWorkspace() || !managed(doc)) return;
-		if ((pending.get(doc.id)?.revision || 0) > (doc.revision || 0)) return;
-		pending.set(doc.id, doc);
+		if ((pending$1.get(doc.id)?.revision || 0) > (doc.revision || 0)) return;
+		pending$1.set(doc.id, doc);
 		failures.delete(doc.id);
 		notify();
 		clearTimeout(timer);
 		if (autoArchiveEnabled()) timer = setTimeout(() => void drain(), 750);
 	}
-	async function send(doc) {
-		const current = await local(doc.id);
-		if (!current || current.revision !== doc.revision || current.updatedAt !== doc.updatedAt) throw new Error("本地版本已变化，请刷新后核对");
-		if (isProject(doc.id) && members(doc).some((id) => pending.has(id))) throw new Error("请先完成专题内导图的归档");
+	async function send(queued, manual) {
+		const receipt = await archiveReceipt(queued.id);
+		const doc = await local(queued.id);
+		if (!doc || doc.id !== queued.id || !managed(doc) || doc.revision !== queued.revision || doc.updatedAt !== queued.updatedAt || pending$1.get(queued.id) !== queued) throw new Error("本地版本已变化，请刷新后核对");
+		if (isProject(doc.id) && members(doc).some((id) => pending$1.has(id))) throw new Error("请先完成专题内导图的归档");
 		const key = "mindflow_receipt_" + doc.id;
-		const receipt = JSON.parse(await read(key) || "null");
+		if (receipt && receipt.revision > (doc.revision || 0)) throw new Error("归档版本较新，请先核对本地导图");
 		if (receipt && doc.metadata?.zoteroAttachmentKey && (receipt.key !== doc.metadata.zoteroAttachmentKey || receipt.library !== doc.metadata.zoteroAttachmentLibraryID)) throw new Error("归档记录与源附件不一致，已停止写入");
-		if (receipt?.revision === doc.revision && receipt?.updatedAt === doc.updatedAt) return;
+		if (receipt?.revision === doc.revision && receipt?.updatedAt === doc.updatedAt) return true;
+		if (!manual && !autoArchiveEnabled()) return false;
 		const result = await saveMindMapToZoteroAttachment(receipt ? {
 			...doc,
 			metadata: {
@@ -17307,7 +17419,7 @@
 			silent: true,
 			archiveToUnlinkedContainer: true
 		});
-		if (!result.success || !result.attachmentKey || !result.attachmentLibraryID || !result.usedUnlinkedContainer) throw new Error(result.message || "无法核对归档位置");
+		if (!result.success || !result.attachmentKey || !/^[A-Z0-9]{8}$/.test(result.attachmentKey) || !result.attachmentLibraryID || !Number.isSafeInteger(result.attachmentLibraryID) || result.attachmentLibraryID < 1 || !result.usedUnlinkedContainer) throw new Error(result.message || "无法核对归档位置");
 		const value = {
 			key: result.attachmentKey,
 			library: result.attachmentLibraryID,
@@ -17315,52 +17427,55 @@
 			updatedAt: doc.updatedAt
 		};
 		await zoteroWorkspaceStorage("setMany", { items: { [key]: JSON.stringify(value) } });
+		return true;
 	}
 	async function drain(retry = false, selection) {
-		if (running) {
-			await running;
-			if (retry) return drain(true, selection);
+		if (running$1) {
+			await running$1;
+			if (retry || autoArchiveEnabled()) return drain(retry, selection);
 			return;
 		}
-		running = (async () => {
+		running$1 = (async () => {
 			const relevant = (id) => !selection || selection.has(id);
 			if (retry) {
 				for (const id of failures.keys()) if (relevant(id)) failures.delete(id);
-				for (const [id, previous] of pending) {
+				for (const [id, previous] of pending$1) {
 					if (!relevant(id) || selection) continue;
 					try {
 						const latest = await local(id);
-						if (latest && managed(latest) && pending.get(id) === previous) pending.set(id, latest);
+						if (pending$1.get(id) !== previous) continue;
+						if (!latest || !managed(latest)) forgetArchive(id);
+						else if (latest.id === id) pending$1.set(id, latest);
 					} catch (error) {
 						failures.set(id, previous.title + " · " + String(error));
 					}
 				}
 			}
 			while (retry || autoArchiveEnabled()) {
-				const next = [...pending.values()].filter((d) => relevant(d.id) && !failures.has(d.id) && (!selection || selection.get(d.id) === d)).sort((a, b) => Number(isProject(a.id)) - Number(isProject(b.id)))[0];
+				const next = [...pending$1.values()].filter((d) => relevant(d.id) && !failures.has(d.id) && (!selection || selection.get(d.id) === d)).sort((a, b) => Number(isProject(a.id)) - Number(isProject(b.id)))[0];
 				if (!next) break;
 				try {
-					await send(next);
-					if (pending.get(next.id) === next) {
+					if (!await send(next, retry)) break;
+					if (pending$1.get(next.id) === next) {
 						confirmed.set(next.id, next.revision || 0);
-						pending.delete(next.id);
+						pending$1.delete(next.id);
 					}
 				} catch (error) {
-					if (pending.get(next.id) === next) failures.set(next.id, next.title + " · " + String(error));
+					if (pending$1.get(next.id) === next) failures.set(next.id, next.title + " · " + String(error));
 				}
 			}
 		})();
 		try {
-			await running;
+			await running$1;
 		} finally {
-			running = void 0;
+			running$1 = void 0;
 			notify();
 		}
 	}
 	async function archiveNow(doc) {
 		if (!managed(doc) || !isZoteroWorkspace()) throw new Error("无法归档当前导图");
 		const current = await local(doc.id);
-		if (!current || current.revision !== doc.revision || current.updatedAt !== doc.updatedAt) throw new Error("当前专题有更新，请重新打开后再归档");
+		if (!current || current.id !== doc.id || !managed(current) || current.revision !== doc.revision || current.updatedAt !== doc.updatedAt) throw new Error("当前专题有更新，请重新打开后再归档");
 		const selected = [current];
 		if (isProject(doc.id)) for (const id of members(current)) {
 			const child = await local(id);
@@ -17384,7 +17499,7 @@
 			if (existing.has("mindflow_deleted_doc_" + id)) continue;
 			try {
 				const stamp = await read(key);
-				const done = JSON.parse(await read("mindflow_receipt_" + id) || "null");
+				const done = await archiveReceipt(id);
 				if (stamp === done?.revision + "@" + done?.updatedAt) continue;
 				const doc = await local(id);
 				if (doc && doc.id === id && stamp === doc.revision + "@" + doc.updatedAt) jobs.push(doc);
@@ -17394,7 +17509,7 @@
 		}
 		jobs.forEach(queueArchive);
 		notify();
-		if (autoArchiveEnabled() && pending.size && !jobs.length) drain();
+		if (autoArchiveEnabled() && pending$1.size && !jobs.length) drain();
 		if (errors.length) throw new Error(errors.join(" / "));
 	}
 	//#endregion
@@ -17670,15 +17785,12 @@
 			if (!isStoredDocument(parsed) || parsed.id !== id) throw new Error("导图文件名与内容 ID 不一致；已停止打开");
 			validateMindMapDocument(parsed, "本地导图");
 			if (managed(parsed) && isZoteroWorkspace() && !parsed.metadata?.zoteroAttachmentKey) try {
-				const rawReceipt = await getItem("mindflow_receipt_" + id);
-				if (rawReceipt) {
-					const receipt = JSON.parse(rawReceipt);
-					if (receipt?.key && receipt.library) parsed.metadata = {
-						...parsed.metadata,
-						zoteroAttachmentKey: receipt.key,
-						zoteroAttachmentLibraryID: receipt.library
-					};
-				}
+				const receipt = await archiveReceipt(id);
+				if (receipt && receipt.revision <= revisionOf(parsed)) parsed.metadata = {
+					...parsed.metadata,
+					zoteroAttachmentKey: receipt.key,
+					zoteroAttachmentLibraryID: receipt.library
+				};
 			} catch (error) {
 				console.warn("[AtlasFlow] Could not load archive receipt", id, error);
 			}
@@ -17740,7 +17852,8 @@
 					preserveUpdatedAt
 				});
 				this.knownRevisions.set(doc.id, revisionOf(saved));
-				if (!preserveUpdatedAt && !force && autoArchiveEnabled()) queueArchive(saved);
+				if (!managed(saved) || preserveUpdatedAt || force) forgetArchive(saved.id);
+				else if (autoArchiveEnabled()) queueArchive(saved);
 				return saved;
 			} catch (error) {
 				const message = storageErrorMessage(error);
@@ -17836,6 +17949,7 @@
 							id,
 							expectedRevision
 						});
+						forgetArchive(id);
 						if (await getItem(STORAGE_KEYS.ACTIVE_DOC_ID) === id) await removeItem(STORAGE_KEYS.ACTIVE_DOC_ID);
 					} catch (error) {
 						const message = storageErrorMessage(error);
@@ -17865,7 +17979,7 @@
 	};
 	//#endregion
 	//#region source/src/core/version.ts
-	var APP_VERSION = "0.0.2";
+	var APP_VERSION = "0.0.3";
 	//#endregion
 	//#region source/src/services/storage/inboxService.ts
 	var INBOX_STORAGE_KEY = "mindflow_inbox_items";
@@ -18230,22 +18344,25 @@
 		"research": {
 			id: "research",
 			name: "研究专题 · 纸白",
-			background: "#f8f9fb",
+			background: "#fcfdff",
 			surface: "#ffffff",
-			text: "#223648",
+			text: "#182c4b",
 			nodeBg: "#ffffff",
-			nodeBorder: "#d2dde3",
-			nodeText: "#273d4b",
-			rootBg: "#254d78",
+			nodeBorder: "#c4d7f2",
+			nodeText: "#203452",
+			rootBg: "#1267f5",
 			rootText: "#ffffff",
 			branchColors: [
-				"#21877e",
-				"#526bae",
-				"#bc7a3e",
-				"#8d69a3",
-				"#658953"
+				"#009b89",
+				"#5164ee",
+				"#ed691a",
+				"#8c49ec",
+				"#d93883",
+				"#008abc",
+				"#39934a",
+				"#df4850"
 			],
-			lineColor: "#6f949a",
+			lineColor: "#3f7afa",
 			isDark: false
 		},
 		"paper-reading": {
@@ -19559,6 +19676,9 @@
 			let workspaceReady;
 			if (hasInitialAction && !initialZoteroActionRef.current) {
 				initialZoteroActionRef.current = true;
+				const frame = window.frameElement;
+				if (frame && frame._mindflowInitialAction === initialAction) frame._mindflowInitialAction = null;
+				if (window._mindflowInitialAction === initialAction) window._mindflowInitialAction = { mode: initialAction.mode };
 				workspaceReady = (async () => {
 					try {
 						if (initialAction.mode === "import_file") {
@@ -20434,57 +20554,64 @@
 	}
 	//#endregion
 	//#region source/src/core/layout/layoutHorizontal.ts
-	function calculateSubtreeHeight(node, level, reading = false) {
-		const selfHeight = measureNode(node, level, reading).height;
-		if (!node.children || node.children.length === 0 || node.isExpanded === false) return selfHeight;
-		const childGap = reading ? 12 : 16;
-		let totalChildrenHeight = 0;
-		for (let i = 0; i < node.children.length; i++) {
-			totalChildrenHeight += calculateSubtreeHeight(node.children[i], level + 1, reading);
-			if (i < node.children.length - 1) totalChildrenHeight += childGap;
-		}
-		return Math.max(selfHeight, totalChildrenHeight);
+	function measureBranches(nodes, level, reading, axis, gap) {
+		return nodes.map((node) => {
+			const dimensions = measureNode(node, level, reading);
+			const children = node.isExpanded !== false && node.children?.length ? measureBranches(node.children, level + 1, reading, axis, gap) : [];
+			let extent = 0;
+			for (const child of children) {
+				if (extent) extent += gap;
+				extent += child.span;
+			}
+			return {
+				node,
+				...dimensions,
+				span: Math.max(dimensions[axis], extent),
+				children
+			};
+		});
 	}
 	function layoutSubtree(parentNode, children, side, level, theme, outNodes, outConnections, branchColorOffset = 0, branchColors = theme.branchColors, curveStyle = "bezier") {
 		const reading = theme.id === "paper-reading";
 		const childGap = reading ? 12 : 16;
-		const levelXGap = reading ? level === 1 ? 88 : 48 : 64;
-		const heights = children.map((c) => calculateSubtreeHeight(c, level, reading));
-		const totalHeight = heights.reduce((sum, h) => sum + h, 0) + (children.length - 1) * childGap;
-		let currentY = parentNode.y + parentNode.height / 2 - totalHeight / 2;
-		children.forEach((child, index) => {
-			const subHeight = heights[index];
-			const childDim = measureNode(child, level, theme.id === "paper-reading");
-			const branchColor = level === 1 ? branchColors[(branchColorOffset + index) % branchColors.length] : parentNode.color;
-			let childX = 0;
-			if (side === "right") childX = parentNode.x + parentNode.width + levelXGap;
-			else childX = parentNode.x - levelXGap - childDim.width;
-			const childY = currentY + (subHeight - childDim.height) / 2;
-			const childShape = child.shape || (isSafeNodeImage(child.image) || level === 1 ? "rounded" : "underline");
-			const layoutChild = {
-				id: child.id,
-				node: child,
-				x: childX,
-				y: childY,
-				width: childDim.width,
-				height: childDim.height,
-				level,
-				side,
-				color: child.color || branchColor,
-				textColor: child.textColor || theme.nodeText,
-				bgColor: theme.nodeBg,
-				borderColor: child.color || branchColor,
-				shape: childShape,
-				children: [],
-				parent: parentNode
-			};
-			parentNode.children.push(layoutChild);
-			outNodes.push(layoutChild);
-			const curve = createHorizontalCurve(parentNode, layoutChild, side, child.color || branchColor, curveStyle);
-			outConnections.push(curve);
-			if (child.children && child.children.length > 0 && child.isExpanded !== false) layoutSubtree(layoutChild, child.children, side, level + 1, theme, outNodes, outConnections, branchColorOffset, branchColors, curveStyle);
-			currentY += subHeight + childGap;
-		});
+		placeBranches(parentNode, measureBranches(children, level, reading, "height", childGap), level);
+		function placeBranches(parentNode, children, level) {
+			const levelXGap = reading ? level === 1 ? 88 : 48 : 64;
+			const totalHeight = children.reduce((sum, c) => sum + c.span, 0) + (children.length - 1) * childGap;
+			let currentY = parentNode.y + parentNode.height / 2 - totalHeight / 2;
+			children.forEach((childDim, index) => {
+				const { node: child, span: subHeight } = childDim;
+				const branchColor = level === 1 ? branchColors[(branchColorOffset + index) % branchColors.length] : parentNode.color;
+				let childX = 0;
+				if (side === "right") childX = parentNode.x + parentNode.width + levelXGap;
+				else childX = parentNode.x - levelXGap - childDim.width;
+				const childY = currentY + (subHeight - childDim.height) / 2;
+				const childShape = child.shape || (isSafeNodeImage(child.image) || level === 1 ? "rounded" : "underline");
+				const layoutChild = {
+					id: child.id,
+					node: child,
+					x: childX,
+					y: childY,
+					width: childDim.width,
+					height: childDim.height,
+					level,
+					side,
+					color: child.color || branchColor,
+					textColor: child.textColor || theme.nodeText,
+					bgColor: theme.nodeBg,
+					borderColor: child.color || branchColor,
+					shape: childShape,
+					children: [],
+					parent: parentNode
+				};
+				parentNode.children.push(layoutChild);
+				outNodes.push(layoutChild);
+				const curve = createHorizontalCurve(parentNode, layoutChild, side, child.color || branchColor, curveStyle);
+				outConnections.push(curve);
+				if (childDim.children.length) placeBranches(layoutChild, childDim.children, level + 1);
+				currentY += subHeight + childGap;
+			});
+		}
 	}
 	function createHorizontalCurve(from, to, side, color, curveStyle = "bezier") {
 		let x1 = 0, y1 = 0, x2 = 0, y2 = 0;
@@ -20595,29 +20722,17 @@
 		};
 		outNodes.push(rootNode);
 		if (!root.children || root.children.length === 0 || root.isExpanded === false) return;
-		layoutOrgSubtree(rootNode, root.children, 1, theme, outNodes, outConnections, branchColors, curveStyle);
+		layoutOrgSubtree(rootNode, measureBranches(root.children, 1, theme.id === "paper-reading", "width", ORG_CHILD_GAP), 1, theme, outNodes, outConnections, branchColors, curveStyle);
 	}
-	function calculateOrgSubtreeWidth(node, level, reading = false) {
-		const selfWidth = measureNode(node, level, reading).width;
-		if (!node.children || node.children.length === 0 || node.isExpanded === false) return selfWidth;
-		const childGap = 24;
-		let totalChildWidth = 0;
-		for (let i = 0; i < node.children.length; i++) {
-			totalChildWidth += calculateOrgSubtreeWidth(node.children[i], level + 1, reading);
-			if (i < node.children.length - 1) totalChildWidth += childGap;
-		}
-		return Math.max(selfWidth, totalChildWidth);
-	}
+	var ORG_CHILD_GAP = 24;
 	function layoutOrgSubtree(parentNode, children, level, theme, outNodes, outConnections, branchColors = theme.branchColors, curveStyle = "bezier") {
-		const childGap = 24;
+		const childGap = ORG_CHILD_GAP;
 		const levelYGap = 54;
-		const widths = children.map((c) => calculateOrgSubtreeWidth(c, level, theme.id === "paper-reading"));
-		const totalWidth = widths.reduce((sum, w) => sum + w, 0) + (children.length - 1) * childGap;
+		const totalWidth = children.reduce((sum, c) => sum + c.span, 0) + (children.length - 1) * childGap;
 		let currentX = parentNode.x + parentNode.width / 2 - totalWidth / 2;
 		const childY = parentNode.y + parentNode.height + levelYGap;
-		children.forEach((child, index) => {
-			const subWidth = widths[index];
-			const childDim = measureNode(child, level, theme.id === "paper-reading");
+		children.forEach((childDim, index) => {
+			const { node: child, span: subWidth } = childDim;
 			const branchColor = level === 1 ? branchColors[index % branchColors.length] : parentNode.color;
 			const childX = currentX + (subWidth - childDim.width) / 2;
 			const layoutChild = {
@@ -20660,7 +20775,7 @@
 				color: child.color || branchColor,
 				strokeWidth: Math.max(1.5, 3 - level * .4)
 			});
-			if (child.children && child.children.length > 0 && child.isExpanded !== false) layoutOrgSubtree(layoutChild, child.children, level + 1, theme, outNodes, outConnections, branchColors, curveStyle);
+			if (childDim.children.length) layoutOrgSubtree(layoutChild, childDim.children, level + 1, theme, outNodes, outConnections, branchColors, curveStyle);
 			currentX += subWidth + childGap;
 		});
 	}
@@ -20683,7 +20798,8 @@
 		const connections = [];
 		const reading = theme.id === "paper-reading";
 		const curveStyle = reading ? "rounded" : options?.curveStyle || "bezier";
-		const branchColors = !reading && theme.id !== "research" && options?.rainbowBranches ? RAINBOW_BRANCH_COLORS : theme.branchColors;
+		const research = theme.id === "research";
+		const branchColors = research && options?.rainbowBranches === false ? [theme.rootBg] : !reading && !research && options?.rainbowBranches ? RAINBOW_BRANCH_COLORS : theme.branchColors;
 		switch (layoutType) {
 			case "mindmap":
 				computeMindmapLayout(root, theme, nodes, connections, branchColors, curveStyle);
@@ -20699,7 +20815,18 @@
 				if (measured.lines && (reading || measured.lines.length > 1)) n.textLines = measured.lines;
 			}
 			n.readingStyle = reading;
-			n.researchStyle = theme.id === "research";
+			n.researchStyle = research;
+			if (research && n.level === 1 && n.shape !== "underline" && !n.node.textColor && /^#[0-9a-f]{6}$/i.test(n.color)) {
+				const channel = (offset) => parseInt(n.color.slice(offset, offset + 2), 16);
+				const blend = (weight, base) => "#" + [
+					1,
+					3,
+					5
+				].map((i) => Math.round(channel(i) * weight + base * (1 - weight)).toString(16).padStart(2, "0")).join("");
+				n.bgColor = blend(.12, 255);
+				n.textColor = blend(.51, 21);
+				n.borderColor = blend(.78, 255);
+			}
 			if (reading) {
 				n.bgColor = n.level === 0 ? theme.rootBg : n.level === 1 ? "#e2efea" : "transparent";
 				n.borderColor = n.level === 1 ? "#c7ded6" : "transparent";
@@ -22326,17 +22453,12 @@
 	//#endregion
 	//#region source/src/pages/app/useAppAiResearch.ts
 	var useAppAiResearch = (ctx) => {
-		const { setDoc, doc, setSelectedId, setSelectedIds, isZoteroMode, setIsAiAnalyzing, aiAnalyzingRef, analyzeRequestRef, aiAbortRef, aiRequestTokenRef, setAiWorkflow, aiWorkflow, setIsArchivingAiDraft, aiArchivingRef, setIsWelcomeOpen, setRelationships, settings, setSaveStatus, cleanDocRef, cleanRelationshipsRef, latestDocRef, latestRelationshipsRef, currentDocIdRef, zoteroSyncQueueRef, historyRef, syncHistoryState, centerCanvas, flushCurrentDocument, persistArchiveAssociation, handleOpenSettings } = ctx;
-		const centerTimerRef = (0, import_react.useRef)(null);
+		const { setDoc, doc, setSelectedId, setSelectedIds, isZoteroMode, setIsAiAnalyzing, aiAnalyzingRef, analyzeRequestRef, aiAbortRef, aiRequestTokenRef, setAiWorkflow, aiWorkflow, setIsArchivingAiDraft, aiArchivingRef, setIsWelcomeOpen, setRelationships, settings, setSaveStatus, cleanDocRef, cleanRelationshipsRef, latestDocRef, latestRelationshipsRef, currentDocIdRef, zoteroSyncQueueRef, historyRef, syncHistoryState, flushCurrentDocument, persistArchiveAssociation, handleOpenSettings } = ctx;
 		(0, import_react.useEffect)(() => () => {
 			++aiRequestTokenRef.current;
 			aiAbortRef.current?.abort();
 			aiAbortRef.current = null;
 			aiAnalyzingRef.current = false;
-			if (centerTimerRef.current) {
-				clearTimeout(centerTimerRef.current);
-				centerTimerRef.current = null;
-			}
 		}, []);
 		const handleCreateAiResearchFromSelection = (0, import_react.useCallback)(() => {
 			if (!isZoteroMode) {
@@ -22372,15 +22494,15 @@
 				return;
 			}
 			const selected = getSelectedZoteroItems();
-			if (!referenceOverride && selected.length > 1) {
+			const boundReference = !latestDocRef.current?.metadata?.mindflowUnlinkedContainer ? latestDocRef.current?.metadata?.zoteroUri || latestDocRef.current?.metadata?.zoteroItemKey : void 0;
+			if (!referenceOverride && !boundReference && selected.length > 1) {
 				setSaveStatus({
 					state: "warning",
 					message: "AI 论文分析一次只能处理一篇文献；请只选中一篇。"
 				});
 				return;
 			}
-			const boundReference = !latestDocRef.current?.metadata?.mindflowUnlinkedContainer ? latestDocRef.current?.metadata?.zoteroUri || latestDocRef.current?.metadata?.zoteroItemKey : void 0;
-			const reference = referenceOverride || selected[0]?.zoteroUri || boundReference;
+			const reference = referenceOverride || boundReference || selected[0]?.zoteroUri;
 			if (!reference) {
 				setSaveStatus({
 					state: "warning",
@@ -22395,6 +22517,7 @@
 			setIsAiAnalyzing(true);
 			setAiWorkflow({
 				reference,
+				readingMode,
 				stage: "preparing",
 				preview: null,
 				progress: null,
@@ -22411,6 +22534,7 @@
 				if (controller.signal.aborted || token !== aiRequestTokenRef.current) return;
 				setAiWorkflow({
 					reference,
+					readingMode,
 					stage: "ready",
 					preview,
 					progress: null,
@@ -22425,6 +22549,7 @@
 				const message = String(error?.message || error);
 				setAiWorkflow({
 					reference,
+					readingMode,
 					stage: "error",
 					preview: null,
 					progress: null,
@@ -22473,48 +22598,56 @@
 			aiAbortRef.current = controller;
 			aiAnalyzingRef.current = true;
 			setIsAiAnalyzing(true);
+			let pendingSave = workflow.pendingSave;
 			setAiWorkflow({
 				...workflow,
-				stage: "running",
+				stage: pendingSave ? "saving" : "running",
 				progress: null,
 				error: ""
 			});
 			setSaveStatus({
 				state: "saving",
-				message: "正在分析论文；导图尚未创建。"
+				message: pendingSave ? "正在重新保存本地草稿…" : "正在分析论文，导图尚未创建。"
 			});
 			try {
-				const analysis = await requestResearchAnalysis(workflow.reference, {
-					preparedId: workflow.preview.preparedId,
-					mode,
-					sources,
-					...model,
-					signal: controller.signal,
-					expectedCalls: mode === "deep" && sources.pdf && workflow.preview.readingMode === "full" ? workflow.preview.deepCalls : 1,
-					onProgress: (progress) => {
-						if (token === aiRequestTokenRef.current) setAiWorkflow((current) => current ? {
-							...current,
-							progress
-						} : current);
-					}
-				});
-				if (controller.signal.aborted || token !== aiRequestTokenRef.current) return;
-				setAiWorkflow((current) => current ? {
-					...current,
-					stage: "saving"
-				} : current);
-				const newDoc = createResearchDocument(analysis, appearance);
-				newDoc.metadata = {
-					...newDoc.metadata,
-					aiPresentation: { ...appearance }
-				};
-				const generatedBounds = computeLayout(newDoc.root, newDoc.layoutType, getTheme(newDoc.themeId), {
-					rainbowBranches: settings.rainbowBranches,
-					curveStyle: settings.curveStyle
-				}).bounds;
+				if (!pendingSave) {
+					const analysis = await requestResearchAnalysis(workflow.reference, {
+						preparedId: workflow.preview.preparedId,
+						mode,
+						sources,
+						...model,
+						signal: controller.signal,
+						expectedCalls: mode === "deep" && sources.pdf && workflow.preview.readingMode === "full" ? workflow.preview.deepCalls : 1,
+						onProgress: (progress) => {
+							if (token === aiRequestTokenRef.current) setAiWorkflow((current) => current ? {
+								...current,
+								progress
+							} : current);
+						}
+					});
+					if (controller.signal.aborted || token !== aiRequestTokenRef.current) return;
+					setAiWorkflow((current) => current ? {
+						...current,
+						stage: "saving"
+					} : current);
+					const created = createResearchDocument(analysis, appearance);
+					created.metadata = {
+						...created.metadata,
+						aiPresentation: { ...appearance }
+					};
+					pendingSave = {
+						doc: created,
+						committed: false
+					};
+				}
+				const newDoc = pendingSave.doc;
 				if (!await flushCurrentDocument()) throw new Error("当前导图尚未保存，请稍后重试。");
 				if (controller.signal.aborted || token !== aiRequestTokenRef.current) return;
-				const savedDoc = await StorageService.saveDocument(newDoc);
+				const savedDoc = pendingSave.committed ? newDoc : await StorageService.saveDocument(newDoc);
+				pendingSave = {
+					doc: savedDoc,
+					committed: true
+				};
 				if (controller.signal.aborted || token !== aiRequestTokenRef.current) return;
 				await StorageService.setActiveDocumentId(savedDoc.id);
 				if (controller.signal.aborted || token !== aiRequestTokenRef.current) return;
@@ -22530,11 +22663,6 @@
 				historyRef.current.clear();
 				syncHistoryState();
 				setIsWelcomeOpen(false);
-				if (centerTimerRef.current) clearTimeout(centerTimerRef.current);
-				centerTimerRef.current = setTimeout(() => {
-					centerTimerRef.current = null;
-					centerCanvas(generatedBounds, .05);
-				}, 60);
 				setAiWorkflow(null);
 				const evidenceCount = Number(newDoc.metadata?.aiEvidenceCount) || 0;
 				const reviewCount = Number(newDoc.metadata?.aiReviewCount) || 0;
@@ -22548,7 +22676,21 @@
 			} catch (error) {
 				if (controller.signal.aborted || token !== aiRequestTokenRef.current) return;
 				const message = String(error?.message || error);
-				const previewInvalid = message.includes("预览已过期") || message.includes("配置已变化") || message.includes("读取范围已变化");
+				if (pendingSave) {
+					setAiWorkflow({
+						...workflow,
+						pendingSave,
+						stage: "save-error",
+						progress: null,
+						error: message
+					});
+					setSaveStatus({
+						state: "error",
+						message: "草稿保存未完成，可在当前窗口重试保存。"
+					});
+					return;
+				}
+				const previewInvalid = message.includes("重新读取资料") || message.includes("预览已过期") || message.includes("配置已变化") || message.includes("读取范围已变化");
 				setAiWorkflow((current) => current ? {
 					...current,
 					stage: "error",
@@ -22568,7 +22710,6 @@
 			}
 		}, [
 			aiWorkflow,
-			centerCanvas,
 			flushCurrentDocument,
 			settings.defaultThemeId,
 			settings.defaultLayout,
@@ -22603,10 +22744,10 @@
 				if (currentDocIdRef.current !== current.id) return;
 				setSaveStatus(archived.noteRequested && !archived.savedNote ? {
 					state: "warning",
-					message: `导图附件已归档，但 Zotero 大纲笔记保存失败：${archived.noteError || "请检查 Zotero 日志"}。本地草稿状态正在保存。`
+					message: `导图附件已归档，但 Zotero 大纲笔记保存失败：${archived.noteError || "请检查 Zotero 日志"}。本地关联已保存。`
 				} : {
-					state: "saving",
-					message: "导图附件已归档至 Zotero；正在保存本地归档状态，后续编辑将自动同步。"
+					state: "saved",
+					message: "已归档到文献并保存本地关联，后续编辑将自动同步。"
 				});
 			} catch (error) {
 				if (currentDocIdRef.current === targetId) setSaveStatus({
@@ -22618,6 +22759,7 @@
 				setIsArchivingAiDraft(false);
 			}
 		}, [
+			doc?.id,
 			doc?.metadata?.aiDraft,
 			flushCurrentDocument,
 			persistArchiveAssociation
@@ -23289,7 +23431,7 @@ ${renderOutline(root, "    ")}  </body>
 			ctx.shadowColor = "rgba(0, 0, 0, 0.08)";
 			ctx.shadowBlur = 8;
 			ctx.shadowOffsetY = 2;
-			ctx.fillStyle = n.level === 0 ? n.bgColor : theme.surface;
+			ctx.fillStyle = n.level === 0 || n.researchStyle ? n.bgColor : theme.surface;
 			roundRect(ctx, 0, 0, n.width, n.height, rx);
 			ctx.fill();
 			ctx.shadowColor = "transparent";
@@ -23345,7 +23487,7 @@ ${renderOutline(root, "    ")}  </body>
 			}
 			const fontSize = n.level === 0 ? 16 : n.level === 1 ? 14 : 12;
 			ctx.font = `${n.level === 0 ? "bold" : "500"} ${fontSize}px system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif`;
-			ctx.fillStyle = n.level === 0 ? n.textColor : theme.nodeText;
+			ctx.fillStyle = n.level === 0 || n.researchStyle ? n.textColor : theme.nodeText;
 			ctx.textAlign = align;
 			ctx.textBaseline = "middle";
 			if (n.node.task?.status === "done") ctx.globalAlpha = .75;
@@ -23445,10 +23587,10 @@ ${renderOutline(root, "    ")}  </body>
 			}
 			const rx = n.level === 0 ? 12 : n.shape === "pill" ? 16 : 8;
 			const stroke = n.level === 0 ? "none" : safeColor(n.borderColor, "#cbd5e1");
-			const fill = n.level === 0 ? safeColor(n.bgColor, "#ffffff") : safeColor(theme.surface, "#ffffff");
+			const fill = n.level === 0 || n.researchStyle ? safeColor(n.bgColor, "#ffffff") : safeColor(theme.surface, "#ffffff");
 			const fontSize = n.level === 0 ? 16 : n.level === 1 ? 14 : 12;
 			const fontWeight = n.level === 0 ? "bold" : n.level === 1 ? "600" : "normal";
-			const textColor = n.level === 0 ? safeColor(n.textColor, "#0f172a") : safeColor(theme.nodeText, "#0f172a");
+			const textColor = n.level === 0 || n.researchStyle ? safeColor(n.textColor, "#0f172a") : safeColor(theme.nodeText, "#0f172a");
 			const image = isSafeNodeImage(n.node.image) ? n.node.image : null;
 			const textY = image ? n.height - 12 : n.height / 2 + fontSize / 3;
 			let taskSvg = "";
@@ -24007,6 +24149,184 @@ ${renderOutline(root, "    ")}  </body>
 		return ctx;
 	};
 	//#endregion
+	//#region source/node_modules/react/cjs/react-jsx-runtime.production.js
+	/**
+	* @license React
+	* react-jsx-runtime.production.js
+	*
+	* Copyright (c) Meta Platforms, Inc. and affiliates.
+	*
+	* This source code is licensed under the MIT license found in the
+	* LICENSE file in the root directory of this source tree.
+	*/
+	var require_react_jsx_runtime_production = /* @__PURE__ */ __commonJSMin(((exports) => {
+		var REACT_ELEMENT_TYPE = Symbol.for("react.transitional.element");
+		var REACT_FRAGMENT_TYPE = Symbol.for("react.fragment");
+		function jsxProd(type, config, maybeKey) {
+			var key = null;
+			void 0 !== maybeKey && (key = "" + maybeKey);
+			void 0 !== config.key && (key = "" + config.key);
+			if ("key" in config) {
+				maybeKey = {};
+				for (var propName in config) "key" !== propName && (maybeKey[propName] = config[propName]);
+			} else maybeKey = config;
+			config = maybeKey.ref;
+			return {
+				$$typeof: REACT_ELEMENT_TYPE,
+				type,
+				key,
+				ref: void 0 !== config ? config : null,
+				props: maybeKey
+			};
+		}
+		exports.Fragment = REACT_FRAGMENT_TYPE;
+		exports.jsx = jsxProd;
+		exports.jsxs = jsxProd;
+	}));
+	//#endregion
+	//#region source/src/pages/app/MapPreview.tsx
+	var import_jsx_runtime = (/* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = require_react_jsx_runtime_production();
+	})))();
+	var pending = /* @__PURE__ */ new Map();
+	var watched = /* @__PURE__ */ new WeakMap();
+	var observer;
+	var running = 0;
+	function pump() {
+		while (running < 3 && pending.size) {
+			const entry = pending.entries().next().value;
+			if (!entry) return;
+			const [el, task] = entry;
+			pending.delete(el);
+			watched.delete(el);
+			observer?.unobserve(el);
+			running++;
+			task().finally(() => {
+				running--;
+				pump();
+			});
+		}
+	}
+	function observePreview(el, task) {
+		const box = el.getBoundingClientRect();
+		if (box.width && box.bottom >= 0 && box.top < window.innerHeight) {
+			pending.set(el, task);
+			pump();
+		} else {
+			observer ??= new IntersectionObserver((entries) => {
+				for (const entry of entries) {
+					const load = watched.get(entry.target);
+					if (!load) continue;
+					if (entry.isIntersecting) pending.set(entry.target, load);
+					else pending.delete(entry.target);
+				}
+				pump();
+			}, { rootMargin: "100px" });
+			watched.set(el, task);
+			observer.observe(el);
+		}
+		return () => {
+			pending.delete(el);
+			watched.delete(el);
+			observer?.unobserve(el);
+		};
+	}
+	function thumbnail(doc) {
+		const queue = [doc.root];
+		for (let i = 0; i < queue.length; i++) {
+			if (queue.length + queue[i].children.length > 100) return null;
+			if (queue[i].isExpanded !== false) queue.push(...queue[i].children);
+		}
+		const { nodes, connections, bounds: b } = computeLayout(doc.root, doc.layoutType, getTheme(doc.themeId));
+		const width = Math.max(340, b.maxX - b.minX + 60);
+		const height = Math.max(150, b.maxY - b.minY + 46);
+		const box = [
+			(b.maxX + b.minX - width) / 2,
+			(b.maxY + b.minY - height) / 2,
+			width,
+			height
+		].join(" ");
+		return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("svg", {
+			viewBox: box,
+			width: "100%",
+			height: "100%",
+			"aria-hidden": "true",
+			children: [connections.map((c, i) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+				d: c.path,
+				fill: "none",
+				stroke: c.color,
+				strokeWidth: "2.5"
+			}, i)), nodes.map((n) => {
+				const label = Array.from(n.node.text.trim());
+				const max = Math.max(3, Math.floor((n.width - 14) / 14));
+				return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("g", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+					x: n.x,
+					y: n.y,
+					width: n.width,
+					height: n.height,
+					rx: Math.min(10, n.height / 3),
+					stroke: n.level ? n.borderColor : n.bgColor,
+					fill: n.bgColor === "transparent" ? "var(--mf-paper)" : n.bgColor,
+					strokeWidth: "1.5"
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
+					x: n.x + n.width / 2,
+					y: n.y + n.height / 2,
+					textAnchor: "middle",
+					dominantBaseline: "central",
+					fontSize: "14",
+					fontWeight: n.level ? 500 : 650,
+					fill: n.bgColor === "transparent" ? "var(--mf-text)" : n.textColor,
+					children: label.length > max ? label.slice(0, max - 1).join("") + "…" : label.join("")
+				})] }, n.id);
+			})]
+		});
+	}
+	var MapPreview = (0, import_react.memo)(function MapPreview({ map }) {
+		const ref = (0, import_react.useRef)(null);
+		const [picture, setPicture] = (0, import_react.useState)(null);
+		(0, import_react.useEffect)(() => {
+			let active = true;
+			setPicture(null);
+			async function read() {
+				try {
+					const doc = await StorageService.getDocument(map.id, { trackRevision: false });
+					if (active && doc) setPicture(thumbnail(doc));
+				} catch {}
+			}
+			if (!ref.current || map.corrupt) return;
+			const stop = observePreview(ref.current, read);
+			return () => {
+				active = false;
+				stop();
+			};
+		}, [
+			map.id,
+			map.updatedAt,
+			map.corrupt
+		]);
+		return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+			ref,
+			className: "mf-preview",
+			"aria-hidden": "true",
+			children: picture || /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Workflow, { size: 32 })
+		});
+	});
+	//#endregion
+	//#region chrome/content/icons/icon.svg?inline
+	var icon_default = "data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20128%20128'%20fill='none'%3e%3ctitle%3eZotero%20AtlasFlow%3c/title%3e%3cdefs%3e%3clinearGradient%20id='page'%20x1='8'%20y1='20'%20x2='50'%20y2='111'%20gradientUnits='userSpaceOnUse'%3e%3cstop%20stop-color='%237B8AFF'/%3e%3cstop%20offset='.56'%20stop-color='%234E60ED'/%3e%3cstop%20offset='1'%20stop-color='%23294BC5'/%3e%3c/linearGradient%3e%3clinearGradient%20id='idea'%20x1='5'%20y1='22'%20x2='54'%20y2='112'%20gradientUnits='userSpaceOnUse'%3e%3cstop%20stop-color='%2327D5CB'/%3e%3cstop%20offset='.55'%20stop-color='%230CB3A2'/%3e%3cstop%20offset='1'%20stop-color='%2300817D'/%3e%3c/linearGradient%3e%3clinearGradient%20id='spark'%20x1='58'%20y1='9'%20x2='72'%20y2='33'%20gradientUnits='userSpaceOnUse'%3e%3cstop%20stop-color='%23FFC745'/%3e%3cstop%20offset='1'%20stop-color='%23FF782B'/%3e%3c/linearGradient%3e%3c/defs%3e%3cpath%20fill='url(%23page)'%20d='M60%20115C47%20104%2032%2099%2016%2097Q6%2096%206%2085V30Q6%2019%2017%2021C43%2026%2060%2039%2060%2055V78Q53%2069%2041%2061A11%2011%200%201%200%2036%2068Q53%2079%2060%20100Z'/%3e%3cpath%20fill='url(%23idea)'%20transform='translate(128%200)%20scale(-1%201)'%20d='M60%20115C47%20104%2032%2099%2016%2097Q6%2096%206%2085V30Q6%2019%2017%2021C43%2026%2060%2039%2060%2055V78Q53%2069%2041%2061A11%2011%200%201%200%2036%2068Q53%2079%2060%20100Z'/%3e%3ccircle%20fill='url(%23spark)'%20cx='64'%20cy='23'%20r='13'/%3e%3c/svg%3e";
+	//#endregion
+	//#region source/src/components/brand/MindFlowMark.tsx
+	function MindFlowMark({ className = "" }) {
+		return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
+			alt: "",
+			"aria-hidden": "true",
+			src: icon_default,
+			className,
+			width: 32,
+			height: 32
+		});
+	}
+	//#endregion
 	//#region source/src/services/projects/messages.ts
 	function msg(key) {
 		return {
@@ -24117,7 +24437,193 @@ ${renderOutline(root, "    ")}  </body>
 				"map-library": "切换导图",
 				"source-link": "定位文献",
 				"archive-note": "只归档当前专题和自建导图，原文献附件保持不变。",
-				"delete-map": "删除导图"
+				"delete-map": "删除导图",
+				"ai-title": "论文研读",
+				"ai-step-source": "论文资料",
+				"ai-step-plan": "分析目标",
+				"ai-step-review": "确认发送",
+				"ai-local": "本地准备",
+				"ai-ready": "尚未发送",
+				"ai-secure": "仅在开始分析后调用模型",
+				"ai-close": "关闭",
+				"ai-refresh": "重新读取",
+				"ai-scope": "读取范围",
+				"ai-abstract": "摘要",
+				"ai-introduction": "引言",
+				"ai-conclusion": "结论",
+				"ai-key-sections": "关键章节",
+				"ai-full": "全文",
+				"ai-section-hint": "提取摘要、引言和结论。未识别的章节不会自动替换为全文。",
+				"ai-pdf": "PDF 正文",
+				"ai-notes": "笔记",
+				"ai-highlights": "高亮",
+				"ai-comments": "评论",
+				"ai-chars": "字符",
+				"ai-send-list": "选取资料",
+				"ai-none": "暂无可用正文",
+				"ai-no-text": "没有识别到摘要",
+				"ai-local-help": "粘贴摘要即可继续。只用于本次分析，不改写 Zotero 条目。",
+				"ai-not-downloaded": "请在 Zotero 下载 PDF 后重新读取，或直接粘贴摘要。",
+				"ai-no-pdf": "没有关联 PDF。可在 Zotero 添加附件后重新读取。",
+				"ai-no-match": "未识别到所选章节。可切换到全文或自行补充摘要。",
+				"ai-partial": "资料有截取或缺失",
+				"ai-missing": "未识别",
+				"ai-trim": "超长内容已截取，分析后请核对原文。",
+				"ai-omitted": "未纳入的笔记和批注",
+				"ai-read-errors": "读取失败的笔记和批注",
+				"ai-source-more": "查看读取详情",
+				"ai-read-full": "读取全文",
+				"ai-check-one": "请至少选择一项资料",
+				"ai-add": "补充摘要",
+				"ai-edit": "核对摘要",
+				"ai-select": "选取 PDF 摘要",
+				"ai-excerpt": "PDF 前页文字仅供本地选取，未选部分不会发送。",
+				"ai-use-text": "使用选中文字",
+				"ai-draft": "本次摘要",
+				"ai-draft-hint": "请粘贴 50–12,000 个字符的摘要正文",
+				"ai-apply": "确认摘要",
+				"ai-keep": "暂不使用",
+				"ai-manual": "手动补充，待核对",
+				"ai-from-pdf": "提取自 PDF",
+				"ai-from-item": "来自 Zotero 条目",
+				"ai-from-selection": "来自选中段落",
+				"ai-paper-info": "文献标题、作者、年份、期刊及 DOI 会随选中资料一起发送。",
+				"ai-choose": "选择分析目标",
+				"ai-review": "核对发送内容",
+				"ai-back": "上一步",
+				"ai-cancel": "取消",
+				"ai-retry": "重试",
+				"ai-start": "开始分析",
+				"ai-retry-send": "重试分析",
+				"ai-plan": "分析框架",
+				"ai-template": "导图模板",
+				"ai-outline": "查看导图结构",
+				"ai-focus": "分析重点",
+				"ai-all": "综合研读",
+				"ai-methods": "实验方法",
+				"ai-results": "关键结果",
+				"ai-discussion": "机理讨论",
+				"ai-goal-abstract": "摘要主旨",
+				"ai-goal-conclusion": "结论与贡献",
+				"ai-need-full": "此目标需要 PDF 全文。请先读取并选中正文。",
+				"ai-need-abstract": "此目标需要选中摘要。",
+				"ai-need-conclusion": "请包含可用的结论章节或全文。",
+				"ai-go-source": "调整资料",
+				"ai-depth": "分析深度",
+				"ai-quick": "速读",
+				"ai-quick-hint": "归纳核心问题与发现",
+				"ai-standard": "标准",
+				"ai-standard-hint": "梳理主张与原文依据",
+				"ai-deep": "深入",
+				"ai-deep-hint": "长文分段，综合核对",
+				"ai-advanced": "提示词与导图样式",
+				"ai-custom": "已设置附加提示词",
+				"ai-model": "分析模型",
+				"ai-model-settings": "模型设置",
+				"ai-no-model": "尚无可用模型",
+				"ai-setup": "请启用 llm-for-zotero 并配置模型。返回后重新检测，已选资料和分析目标会保留。",
+				"ai-recheck": "重新检测",
+				"ai-reasoning": "推理强度",
+				"ai-default": "模型默认",
+				"ai-destination": "发送至",
+				"ai-on-device": "本机模型",
+				"ai-via": "由 llm-for-zotero 处理",
+				"ai-source-total": "选中资料",
+				"ai-calls": "预计调用",
+				"ai-times": "次",
+				"ai-included": "本次包含",
+				"ai-excluded": "不发送",
+				"ai-instructions": "附加提示词",
+				"ai-review-note": "仅发送选中资料和分析指令，长文可能节选。调用费用由模型服务决定。",
+				"ai-result": "生成后自动保存到本地草稿，核对原文后可手动归档。",
+				"ai-loading": "正在本机整理资料",
+				"ai-running": "正在分析论文",
+				"ai-running-note": "取消会停止后续请求。模型服务可能已对发出的请求计费。",
+				"ai-saving": "正在保存本地草稿",
+				"ai-saved-note": "保存后将打开画布供你核对原文。",
+				"ai-error": "未完成分析",
+				"ai-error-read": "资料读取未完成",
+				"ai-progress": "分析进度",
+				"ai-local-draft": "本地草稿",
+				"ai-matched": "有匹配引文",
+				"ai-pending": "待核对",
+				"ai-jump": "定位待核对节点",
+				"ai-archive": "归档到文献",
+				"ai-archiving": "正在归档",
+				"ai-form": "分析设置",
+				"ai-text": "核对原文",
+				"ai-original": "查看原文",
+				"ai-wait-editor": "请先确认摘要或暂不使用",
+				"ai-retain": "已保留未提交的摘要",
+				"ai-missing-source": "该范围没有可用文字",
+				"ai-estimated": "为本次选中量，不含提示词",
+				"ai-type": "论文类型",
+				"ai-experimental": "实验研究",
+				"ai-theoretical": "理论与计算",
+				"ai-mechanism": "机理辨析",
+				"ai-review-type": "综述与对比",
+				"link-existing": "加入已有导图",
+				"linked": "已关联",
+				"map-unavailable": "导图无法读取",
+				"outline": "结构化大纲",
+				"tags": "标签聚焦",
+				"inbox": "灵感与收集箱",
+				"backup": "数据安全与备份",
+				"collapse": "收起工作台",
+				"ai-save-error": "草稿保存未完成",
+				"ai-save-help": "结果已保留在当前窗口。重试保存不会再次调用模型，关闭后无法从此窗口恢复。",
+				"ai-retry-save": "重试保存",
+				"ai-next-claim": "下一条待核对",
+				"ai-initial-match": "生成时匹配原文",
+				"ai-unverified": "待核对标记",
+				"ai-preset-library": "我的预设",
+				"ai-preset-current": "本次自定义",
+				"ai-preset-manage": "编辑与管理",
+				"ai-preset-title": "研读预设",
+				"ai-preset-style": "导图样式",
+				"ai-preset-theme": "配色",
+				"ai-preset-layout": "布局",
+				"ai-preset-custom": "自选配色与布局",
+				"ai-preset-mindmap": "双侧思维导图",
+				"ai-preset-logic-right": "向右逻辑图",
+				"ai-preset-org-down": "向下层级图",
+				"ai-preset-name": "预设名称",
+				"ai-preset-save": "另存为新预设",
+				"ai-preset-update": "更新预设",
+				"ai-preset-delete": "删除预设",
+				"ai-preset-confirm": "确认删除",
+				"ai-preset-default": "默认",
+				"ai-preset-set": "设为默认",
+				"ai-preset-unset": "取消默认",
+				"ai-preset-saved": "预设已保存",
+				"ai-preset-removed": "预设已删除，本次编辑内容仍保留",
+				"ai-preset-apply": "应用到本次研读",
+				"ai-preset-tip": "补充提示词会随选中资料发送给模型。",
+				"ai-preset-chips": "追加要求",
+				"ai-preset-limit": "已达到字数上限，请缩短后再添加。",
+				"ai-preset-reset": "恢复本次设置",
+				"ai-preset-inherit": "沿用当前导图",
+				"ai-preset-reading": "论文精读",
+				"ai-preset-academic": "学术报告",
+				"ai-preset-outline": "研究大纲",
+				"ai-preset-general": "通用精读",
+				"ai-preset-presentation": "组会汇报",
+				"ai-preset-evidence": "证据核验",
+				"ai-preset-reproduce": "实验复现",
+				"ai-scope-notes": "可只选笔记或批注，也可补充摘要。",
+				"ai-unsent": "仅用于本次研读，不改写 Zotero 条目",
+				"ai-preview-failed": "请核对资料并重新读取",
+				"ai-check-abstract": "查看将发送的摘要",
+				"ai-cancelled": "已取消，未生成或归档导图",
+				"ai-no-content": "未找到可用内容",
+				"ai-choose-model": "请选择可用模型",
+				"ai-preset-numbers": "定量数值与单位",
+				"ai-preset-mechanism": "因果机理",
+				"ai-preset-controls": "对照实验",
+				"ai-preset-distinguish": "区分证据与解释",
+				"ai-preset-limits": "局限与未解问题",
+				"ai-preset-terms": "中文术语",
+				"ai-invalid-focus": "请选择有效的分析目标"
 			},
 			"en-US": {
 				"overview": "Overview",
@@ -24226,157 +24732,195 @@ ${renderOutline(root, "    ")}  </body>
 				"map-library": "Switch map",
 				"source-link": "Reveal paper",
 				"archive-note": "Archive only this topic and its managed maps. Linked papers keep their own attachments.",
-				"delete-map": "Delete map"
+				"delete-map": "Delete map",
+				"ai-title": "Paper analysis",
+				"ai-step-source": "Sources",
+				"ai-step-plan": "Analysis",
+				"ai-step-review": "Review",
+				"ai-local": "Local only",
+				"ai-ready": "Not sent yet",
+				"ai-secure": "The model runs only after you start",
+				"ai-close": "Close",
+				"ai-refresh": "Reload",
+				"ai-scope": "Reading scope",
+				"ai-abstract": "Abstract",
+				"ai-introduction": "Introduction",
+				"ai-conclusion": "Conclusion",
+				"ai-key-sections": "Key sections",
+				"ai-full": "Full text",
+				"ai-section-hint": "Extract the abstract, introduction and conclusion. Missing sections do not trigger full-text submission.",
+				"ai-pdf": "PDF text",
+				"ai-notes": "Notes",
+				"ai-highlights": "Highlights",
+				"ai-comments": "Comments",
+				"ai-chars": "characters",
+				"ai-send-list": "Include in analysis",
+				"ai-none": "No usable text",
+				"ai-no-text": "No abstract detected",
+				"ai-local-help": "Paste an abstract for this analysis. The Zotero item stays unchanged.",
+				"ai-not-downloaded": "Download the PDF in Zotero and reload, or paste an abstract.",
+				"ai-no-pdf": "No PDF attached. Add a PDF in Zotero, then reload.",
+				"ai-no-match": "Section not detected. Choose full text or enter an abstract.",
+				"ai-partial": "Some material was omitted or shortened",
+				"ai-missing": "Not detected",
+				"ai-trim": "Long passages were shortened. Check the original after analysis.",
+				"ai-omitted": "Notes and annotations omitted",
+				"ai-read-errors": "Notes and annotations that could not be read",
+				"ai-source-more": "Reading details",
+				"ai-read-full": "Read full text",
+				"ai-check-one": "Select at least one source",
+				"ai-add": "Add abstract",
+				"ai-edit": "Check abstract",
+				"ai-select": "Select from PDF",
+				"ai-excerpt": "Select text from the first PDF pages locally. Unselected passages are excluded.",
+				"ai-use-text": "Use selection",
+				"ai-draft": "Abstract for this analysis",
+				"ai-draft-hint": "Paste an abstract of 50–12,000 characters",
+				"ai-apply": "Use abstract",
+				"ai-keep": "Leave out for now",
+				"ai-manual": "Manually supplied, unverified",
+				"ai-from-pdf": "From PDF",
+				"ai-from-item": "From Zotero",
+				"ai-from-selection": "Selected passage",
+				"ai-paper-info": "Title, authors, year, publication and DOI accompany your selected sources.",
+				"ai-choose": "Choose analysis",
+				"ai-review": "Review request",
+				"ai-back": "Back",
+				"ai-cancel": "Cancel",
+				"ai-retry": "Retry",
+				"ai-start": "Start analysis",
+				"ai-retry-send": "Retry analysis",
+				"ai-plan": "Framework",
+				"ai-template": "Map template",
+				"ai-outline": "Preview structure",
+				"ai-focus": "Focus",
+				"ai-all": "Balanced",
+				"ai-methods": "Methods",
+				"ai-results": "Results",
+				"ai-discussion": "Discussion",
+				"ai-goal-abstract": "Abstract summary",
+				"ai-goal-conclusion": "Conclusions",
+				"ai-need-full": "Read and include the PDF text for this focus.",
+				"ai-need-abstract": "Include the abstract to use this focus.",
+				"ai-need-conclusion": "Include an identified conclusion or the full text.",
+				"ai-go-source": "Edit sources",
+				"ai-depth": "Depth",
+				"ai-quick": "Quick",
+				"ai-quick-hint": "Main questions and findings",
+				"ai-standard": "Standard",
+				"ai-standard-hint": "Claims with evidence",
+				"ai-deep": "Deep",
+				"ai-deep-hint": "Segment long papers",
+				"ai-advanced": "Instructions and style",
+				"ai-custom": "Additional instructions",
+				"ai-model": "Model",
+				"ai-model-settings": "Model settings",
+				"ai-no-model": "No model available",
+				"ai-setup": "Enable llm-for-zotero and configure a model. Check again when ready. Your selections will be kept.",
+				"ai-recheck": "Check again",
+				"ai-reasoning": "Reasoning",
+				"ai-default": "Model default",
+				"ai-destination": "Send to",
+				"ai-on-device": "Local model",
+				"ai-via": "Via llm-for-zotero",
+				"ai-source-total": "Selected material",
+				"ai-calls": "Estimated calls",
+				"ai-times": "calls",
+				"ai-included": "Included",
+				"ai-excluded": "Excluded",
+				"ai-instructions": "Additional instructions",
+				"ai-review-note": "Only selected content and analysis instructions are sent. Long texts may be sampled. Provider fees may apply.",
+				"ai-result": "A local draft is saved automatically. Check sources before archiving.",
+				"ai-loading": "Preparing local sources",
+				"ai-running": "Analyzing paper",
+				"ai-running-note": "Cancel to stop further requests. Sent requests may already incur charges.",
+				"ai-saving": "Saving local draft",
+				"ai-saved-note": "The canvas will open for review.",
+				"ai-error": "Analysis incomplete",
+				"ai-error-read": "Could not load sources",
+				"ai-progress": "Analysis progress",
+				"ai-local-draft": "Local draft",
+				"ai-matched": "with matching excerpts",
+				"ai-pending": "to check",
+				"ai-jump": "Review next claim",
+				"ai-archive": "Archive to paper",
+				"ai-archiving": "Archiving",
+				"ai-form": "Analysis settings",
+				"ai-text": "Check original",
+				"ai-original": "Open source",
+				"ai-wait-editor": "Confirm the abstract or leave it out",
+				"ai-retain": "Unused abstract retained",
+				"ai-missing-source": "No usable text in this scope",
+				"ai-estimated": "Excludes prompt text",
+				"ai-type": "Paper type",
+				"ai-experimental": "Experimental",
+				"ai-theoretical": "Theory and computation",
+				"ai-mechanism": "Mechanism",
+				"ai-review-type": "Review and comparison",
+				"link-existing": "Add existing maps",
+				"linked": "Linked",
+				"map-unavailable": "Map unavailable",
+				"outline": "Outline",
+				"tags": "Tags",
+				"inbox": "Inbox",
+				"backup": "Backup and recovery",
+				"collapse": "Collapse sidebar",
+				"ai-save-error": "Draft could not be saved",
+				"ai-save-help": "The result is held in this window. Retry without calling the model again. Closing discards this recovery option.",
+				"ai-retry-save": "Retry save",
+				"ai-next-claim": "Next to review",
+				"ai-initial-match": "Matched at generation",
+				"ai-unverified": "Review flags",
+				"ai-preset-library": "My presets",
+				"ai-preset-current": "This analysis",
+				"ai-preset-manage": "Edit and manage",
+				"ai-preset-title": "Analysis presets",
+				"ai-preset-style": "Map style",
+				"ai-preset-theme": "Theme",
+				"ai-preset-layout": "Layout",
+				"ai-preset-custom": "Custom theme and layout",
+				"ai-preset-mindmap": "Two-sided map",
+				"ai-preset-logic-right": "Right-facing tree",
+				"ai-preset-org-down": "Top-down tree",
+				"ai-preset-name": "Preset name",
+				"ai-preset-save": "Save as new",
+				"ai-preset-update": "Update preset",
+				"ai-preset-delete": "Delete preset",
+				"ai-preset-confirm": "Confirm deletion",
+				"ai-preset-default": "Default",
+				"ai-preset-set": "Set as default",
+				"ai-preset-unset": "Clear default",
+				"ai-preset-saved": "Preset saved",
+				"ai-preset-removed": "Preset deleted. Your current draft is unchanged.",
+				"ai-preset-apply": "Apply to this analysis",
+				"ai-preset-tip": "These instructions are sent with the selected sources.",
+				"ai-preset-chips": "Add instructions",
+				"ai-preset-limit": "Shorten the instructions before adding more.",
+				"ai-preset-reset": "Restore current settings",
+				"ai-preset-inherit": "Use current map style",
+				"ai-preset-reading": "Paper reading",
+				"ai-preset-academic": "Academic report",
+				"ai-preset-outline": "Research outline",
+				"ai-preset-general": "General reading",
+				"ai-preset-presentation": "Research presentation",
+				"ai-preset-evidence": "Evidence review",
+				"ai-preset-reproduce": "Reproducibility",
+				"ai-scope-notes": "Select notes or annotations alone, or supply an abstract.",
+				"ai-unsent": "For this analysis only. The item stays unchanged.",
+				"ai-preview-failed": "Check your sources and reload",
+				"ai-check-abstract": "Review the abstract",
+				"ai-cancelled": "Cancelled. No map was created or archived.",
+				"ai-no-content": "No content found",
+				"ai-choose-model": "Choose an available model",
+				"ai-preset-numbers": "Values and units",
+				"ai-preset-mechanism": "Causal mechanisms",
+				"ai-preset-controls": "Control experiments",
+				"ai-preset-distinguish": "Evidence vs. interpretation",
+				"ai-preset-limits": "Limitations and open questions",
+				"ai-preset-terms": "Chinese terminology",
+				"ai-invalid-focus": "Choose a valid focus"
 			}
 		}[uiText("zh-CN", "en-US")][key] || key;
-	}
-	//#endregion
-	//#region source/node_modules/react/cjs/react-jsx-runtime.production.js
-	/**
-	* @license React
-	* react-jsx-runtime.production.js
-	*
-	* Copyright (c) Meta Platforms, Inc. and affiliates.
-	*
-	* This source code is licensed under the MIT license found in the
-	* LICENSE file in the root directory of this source tree.
-	*/
-	var require_react_jsx_runtime_production = /* @__PURE__ */ __commonJSMin(((exports) => {
-		var REACT_ELEMENT_TYPE = Symbol.for("react.transitional.element");
-		var REACT_FRAGMENT_TYPE = Symbol.for("react.fragment");
-		function jsxProd(type, config, maybeKey) {
-			var key = null;
-			void 0 !== maybeKey && (key = "" + maybeKey);
-			void 0 !== config.key && (key = "" + config.key);
-			if ("key" in config) {
-				maybeKey = {};
-				for (var propName in config) "key" !== propName && (maybeKey[propName] = config[propName]);
-			} else maybeKey = config;
-			config = maybeKey.ref;
-			return {
-				$$typeof: REACT_ELEMENT_TYPE,
-				type,
-				key,
-				ref: void 0 !== config ? config : null,
-				props: maybeKey
-			};
-		}
-		exports.Fragment = REACT_FRAGMENT_TYPE;
-		exports.jsx = jsxProd;
-		exports.jsxs = jsxProd;
-	}));
-	//#endregion
-	//#region source/src/pages/app/MapPreview.tsx
-	var import_jsx_runtime = (/* @__PURE__ */ __commonJSMin(((exports, module) => {
-		module.exports = require_react_jsx_runtime_production();
-	})))();
-	function thumbnail(doc) {
-		const queue = [doc.root];
-		for (let i = 0; i < queue.length; i++) {
-			if (queue.length + queue[i].children.length > 100) return null;
-			if (queue[i].isExpanded !== false) queue.push(...queue[i].children);
-		}
-		const { nodes, connections, bounds: b } = computeLayout(doc.root, doc.layoutType, getTheme(doc.themeId));
-		const width = Math.max(340, b.maxX - b.minX + 60);
-		const height = Math.max(150, b.maxY - b.minY + 46);
-		const box = [
-			(b.maxX + b.minX - width) / 2,
-			(b.maxY + b.minY - height) / 2,
-			width,
-			height
-		].join(" ");
-		return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("svg", {
-			viewBox: box,
-			width: "100%",
-			height: "100%",
-			"aria-hidden": "true",
-			children: [connections.map((c, i) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
-				d: c.path,
-				fill: "none",
-				stroke: c.color,
-				strokeWidth: "2.5"
-			}, i)), nodes.map((n) => {
-				const label = Array.from(n.node.text.trim());
-				const max = Math.max(3, Math.floor((n.width - 14) / 14));
-				return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("g", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
-					x: n.x,
-					y: n.y,
-					width: n.width,
-					height: n.height,
-					rx: Math.min(10, n.height / 3),
-					stroke: n.level ? n.borderColor : n.bgColor,
-					fill: n.bgColor === "transparent" ? "var(--mf-paper)" : n.bgColor,
-					strokeWidth: "1.5"
-				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("text", {
-					x: n.x + n.width / 2,
-					y: n.y + n.height / 2,
-					textAnchor: "middle",
-					dominantBaseline: "central",
-					fontSize: "14",
-					fontWeight: n.level ? 500 : 650,
-					fill: n.bgColor === "transparent" ? "var(--mf-text)" : n.textColor,
-					children: label.length > max ? label.slice(0, max - 1).join("") + "…" : label.join("")
-				})] }, n.id);
-			})]
-		});
-	}
-	var MapPreview = (0, import_react.memo)(function MapPreview({ map }) {
-		const ref = (0, import_react.useRef)(null);
-		const [picture, setPicture] = (0, import_react.useState)(null);
-		(0, import_react.useEffect)(() => {
-			let active = true;
-			setPicture(null);
-			async function read() {
-				try {
-					const doc = await StorageService.getDocument(map.id, { trackRevision: false });
-					if (active && doc) setPicture(thumbnail(doc));
-				} catch {}
-			}
-			if (!ref.current || map.corrupt) return;
-			const box = ref.current.getBoundingClientRect();
-			if (box.width && box.bottom >= 0 && box.top < window.innerHeight) {
-				read();
-				return () => {
-					active = false;
-				};
-			}
-			const observer = new IntersectionObserver((entries) => {
-				if (entries.some((e) => e.isIntersecting)) {
-					observer.disconnect();
-					read();
-				}
-			}, { rootMargin: "100px" });
-			observer.observe(ref.current);
-			return () => {
-				active = false;
-				observer.disconnect();
-			};
-		}, [
-			map.id,
-			map.updatedAt,
-			map.corrupt
-		]);
-		return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-			ref,
-			className: "mf-preview",
-			"aria-hidden": "true",
-			children: [picture || /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Workflow, { size: 32 }), map.corrupt && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: msg("unavailable") })]
-		});
-	});
-	//#endregion
-	//#region chrome/content/icons/icon.svg?inline
-	var icon_default = "data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20128%20128'%20fill='none'%3e%3ctitle%3eZotero%20AtlasFlow%3c/title%3e%3cdefs%3e%3clinearGradient%20id='page'%20x1='8'%20y1='20'%20x2='50'%20y2='111'%20gradientUnits='userSpaceOnUse'%3e%3cstop%20stop-color='%237B8AFF'/%3e%3cstop%20offset='.56'%20stop-color='%234E60ED'/%3e%3cstop%20offset='1'%20stop-color='%23294BC5'/%3e%3c/linearGradient%3e%3clinearGradient%20id='idea'%20x1='5'%20y1='22'%20x2='54'%20y2='112'%20gradientUnits='userSpaceOnUse'%3e%3cstop%20stop-color='%2327D5CB'/%3e%3cstop%20offset='.55'%20stop-color='%230CB3A2'/%3e%3cstop%20offset='1'%20stop-color='%2300817D'/%3e%3c/linearGradient%3e%3clinearGradient%20id='spark'%20x1='58'%20y1='9'%20x2='72'%20y2='33'%20gradientUnits='userSpaceOnUse'%3e%3cstop%20stop-color='%23FFC745'/%3e%3cstop%20offset='1'%20stop-color='%23FF782B'/%3e%3c/linearGradient%3e%3c/defs%3e%3cpath%20fill='url(%23page)'%20d='M60%20115C47%20104%2032%2099%2016%2097Q6%2096%206%2085V30Q6%2019%2017%2021C43%2026%2060%2039%2060%2055V78Q53%2069%2041%2061A11%2011%200%201%200%2036%2068Q53%2079%2060%20100Z'/%3e%3cpath%20fill='url(%23idea)'%20transform='translate(128%200)%20scale(-1%201)'%20d='M60%20115C47%20104%2032%2099%2016%2097Q6%2096%206%2085V30Q6%2019%2017%2021C43%2026%2060%2039%2060%2055V78Q53%2069%2041%2061A11%2011%200%201%200%2036%2068Q53%2079%2060%20100Z'/%3e%3ccircle%20fill='url(%23spark)'%20cx='64'%20cy='23'%20r='13'/%3e%3c/svg%3e";
-	//#endregion
-	//#region source/src/components/brand/MindFlowMark.tsx
-	function MindFlowMark({ className = "" }) {
-		return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
-			alt: "",
-			"aria-hidden": "true",
-			src: icon_default,
-			className,
-			width: 32,
-			height: 32
-		});
 	}
 	//#endregion
 	//#region source/src/services/projects/evidence.ts
@@ -24909,6 +25453,12 @@ ${renderOutline(root, "    ")}  </body>
 		]
 	];
 	var latest = "mindflow_last_topic";
+	var modified$1 = new Intl.DateTimeFormat(void 0, {
+		month: "short",
+		day: "numeric",
+		hour: "2-digit",
+		minute: "2-digit"
+	});
 	var remember = (value) => {
 		try {
 			safeStorage.setItem(latest, value);
@@ -24944,11 +25494,20 @@ ${renderOutline(root, "    ")}  </body>
 		const [status, setStatus] = (0, import_react.useState)(archiveStatus);
 		const sequence = (0, import_react.useRef)(0);
 		const topic = topics.find((d) => d.id === active);
-		const ids = topic ? members(topic) : [];
-		const membership = new Set(ids);
-		const assigned = (0, import_react.useMemo)(() => new Set(topics.flatMap(members)), [topics]);
-		const maps = all.filter((d) => !isProject(d.id));
-		const filtered = view !== "overview" ? [] : maps.slice().sort((a, b) => b.updatedAt - a.updatedAt).filter((d) => (mode === "all" || (mode === "unfiled" ? !assigned.has(d.id) : membership.has(d.id))) && d.title.toLowerCase().includes(query.trim().toLowerCase()));
+		const byTopic = (0, import_react.useMemo)(() => new Map(topics.map((t) => [t.id, members(t)])), [topics]);
+		const ids = (0, import_react.useMemo)(() => byTopic.get(active) || [], [active, byTopic]);
+		const membership = (0, import_react.useMemo)(() => new Set(ids), [ids]);
+		const assigned = (0, import_react.useMemo)(() => new Set([...byTopic.values()].flat()), [byTopic]);
+		const maps = (0, import_react.useMemo)(() => all.filter((d) => !isProject(d.id)).sort((a, b) => b.updatedAt - a.updatedAt), [all]);
+		const term = query.trim().toLocaleLowerCase();
+		const filtered = (0, import_react.useMemo)(() => view !== "overview" ? [] : maps.filter((d) => (mode === "all" || (mode === "unfiled" ? !assigned.has(d.id) : membership.has(d.id))) && (!term || [d.title, d.zoteroItemTitle].some((value) => typeof value === "string" && value.toLocaleLowerCase().includes(term)))), [
+			maps,
+			assigned,
+			membership,
+			term,
+			mode,
+			view
+		]);
 		const selectable = new Set(filtered.filter((m) => !m.corrupt && (mode === "members" || !membership.has(m.id))).map((m) => m.id));
 		const selected = new Set(checked.filter((id) => selectable.has(id)));
 		const panel = view !== "map" && !ctx.isZenMode && !ctx.isGraphOpen;
@@ -25006,10 +25565,13 @@ ${renderOutline(root, "    ")}  </body>
 			});
 			const controller = new AbortController();
 			window.addEventListener("keydown", (e) => {
-				if (e.key === "Escape") {
+				if (e.key === "Escape" && !e.isComposing) {
 					e.preventDefault();
-					setCreating(null);
-					setView("map");
+					if (creating) setCreating(null);
+					else if (query) {
+						setQuery("");
+						setChecked([]);
+					} else setView("map");
 				}
 				e.stopPropagation();
 			}, {
@@ -25022,7 +25584,24 @@ ${renderOutline(root, "    ")}  </body>
 					el.inert = false;
 				});
 			};
-		}, [panel]);
+		}, [
+			panel,
+			creating,
+			!!query
+		]);
+		function browse(next) {
+			setMode(next);
+			setView("overview");
+			setChecked([]);
+			setCreating(null);
+			setQuery("");
+			setReport("");
+		}
+		function newTopic() {
+			browse("members");
+			setCreating("topic");
+			setName("");
+		}
 		async function run(action) {
 			if (busy) return;
 			setBusy(true);
@@ -25161,8 +25740,10 @@ ${renderOutline(root, "    ")}  </body>
 			epoch
 		]);
 		const rows = panel && view === "writing" ? outline(current.root) : [];
-		const available = new Set(maps.map((m) => m.id));
-		const broken = ids.filter((id) => !available.has(id));
+		const broken = (0, import_react.useMemo)(() => {
+			const available = new Set(maps.filter((m) => !m.corrupt).map((m) => m.id));
+			return ids.filter((id) => !available.has(id));
+		}, [maps, ids]);
 		if (ctx.isZenMode) return null;
 		return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("nav", {
@@ -25193,7 +25774,7 @@ ${renderOutline(root, "    ")}  </body>
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Network, { size: 16 }), msg("graph")]
 					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "mf-flex" }),
-					current.revision && archivedRevision(current.id) === current.revision && ctx.cleanDocRef.current === current && status.count === 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("small", {
+					!!current.revision && archivedRevision(current.id) === current.revision && ctx.cleanDocRef.current === current && status.count === 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("small", {
 						role: "status",
 						children: msg("archived")
 					}),
@@ -25224,6 +25805,7 @@ ${renderOutline(root, "    ")}  </body>
 				className: "mf-alert",
 				role: "alert",
 				children: [error, /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+					"aria-label": msg("ai-close"),
 					onClick: () => setError(""),
 					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(X, { size: 15 })
 				})]
@@ -25234,11 +25816,8 @@ ${renderOutline(root, "    ")}  </body>
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("aside", { children: [
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 						className: "mf-new",
-						onClick: () => {
-							setCreating("topic");
-							setView("overview");
-							setName("");
-						},
+						disabled: busy || creating === "topic",
+						onClick: newTopic,
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Plus, { size: 16 }), msg("new")]
 					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("h3", { children: [
@@ -25247,35 +25826,28 @@ ${renderOutline(root, "    ")}  </body>
 						topics.length
 					] }),
 					topics.map((t) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-						"aria-pressed": active === t.id && mode === "members",
+						disabled: busy,
+						title: t.title,
+						"aria-pressed": active === t.id && (view === "papers" || mode === "members"),
 						onClick: () => {
 							run(async () => {
 								await position?.(t, false);
 								setActive(t.id);
 								remember(t.id);
+								browse("members");
 							});
-							setMode("members");
-							setView("overview");
-							setChecked([]);
-							setCreating(null);
-							setQuery("");
 						},
 						children: [
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FolderOpen, { size: 15 }),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t.title }),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("small", { children: members(t).length })
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("small", { children: byTopic.get(t.id)?.length })
 						]
 					}, t.id)),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", { children: msg("maps") }),
 					["unfiled", "all"].map((k) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-						"aria-pressed": mode === k,
-						onClick: () => {
-							setMode(k);
-							setView("overview");
-							setChecked([]);
-							setCreating(null);
-							setQuery("");
-						},
+						disabled: busy,
+						"aria-pressed": mode === k && view === "overview",
+						onClick: () => browse(k),
 						children: [
 							k === "all" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Layers, { size: 15 }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(FolderInput, { size: 15 }),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: k === "all" ? msg("all") : msg("unfiled") }),
@@ -25287,7 +25859,7 @@ ${renderOutline(root, "    ")}  </body>
 					children: [
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 							className: "mf-heading",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", { children: view === "writing" ? current.title : view === "papers" ? msg("project-papers") : mode === "unfiled" ? msg("unfiled") : mode === "all" ? msg("all") : topic?.title || msg("start") }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", { children: creating === "topic" ? msg("new") : view === "writing" ? current.title : view === "papers" ? [msg("project-papers"), topic?.title].filter(Boolean).join(" · ") : mode === "unfiled" ? msg("unfiled") : mode === "all" ? msg("all") : topic?.title || msg("start") }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 								className: "mf-back",
 								title: msg("back"),
 								"aria-label": msg("back"),
@@ -25298,7 +25870,7 @@ ${renderOutline(root, "    ")}  </body>
 						creating && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("form", {
 							onSubmit: (e) => {
 								e.preventDefault();
-								run(create);
+								if (name.trim()) run(create);
 							},
 							children: [
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
@@ -25306,6 +25878,7 @@ ${renderOutline(root, "    ")}  </body>
 									required: true,
 									maxLength: 120,
 									value: name,
+									"aria-label": msg(creating === "topic" ? "project-name" : "map-name"),
 									placeholder: creating === "topic" ? msg("project-name") : msg("map-name"),
 									onChange: (e) => setName(e.target.value)
 								}),
@@ -25320,9 +25893,9 @@ ${renderOutline(root, "    ")}  </body>
 									children: msg("cancel")
 								})
 							]
-						}),
-						view === "overview" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
-							topic && mode === "members" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						}, creating),
+						view === "overview" && creating !== "topic" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+							topic && mode === "members" && !creating && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 								className: "mf-actions",
 								children: [
 									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
@@ -25408,10 +25981,30 @@ ${renderOutline(root, "    ")}  </body>
 									] })
 								]
 							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "mf-tools",
+							topic && mode !== "members" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "af-target",
+								title: topic.title,
+								children: [
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FolderInput, { size: 15 }),
+									msg("add"),
+									" ",
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("b", { children: topic.title }),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+										onClick: () => browse("members"),
+										children: [msg("overview"), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChevronRight, { size: 14 })]
+									})
+								]
+							}),
+							(topic || mode !== "members") && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "mf-tools af-map-tools",
 								children: [
 									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("h3", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Clock3, { size: 15 }), msg("recent")] }),
+									topic && mode === "members" && maps.some((m) => !m.corrupt && !membership.has(m.id)) && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+										className: "af-link-existing",
+										disabled: busy,
+										onClick: () => browse("all"),
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FolderPlus, { size: 15 }), msg("link-existing")]
+									}),
 									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 										className: "mf-search",
 										children: [
@@ -25459,20 +26052,34 @@ ${renderOutline(root, "    ")}  </body>
 										onClick: () => void run(async () => {
 											await editTopic((d) => linkMaps(d, maps.filter((m) => selected.has(m.id)), mode === "members"));
 											setChecked([]);
+											if (mode !== "members") browse("members");
 										}),
 										children: [
-											mode === "members" ? msg("remove") : msg("add") + " " + topic.title,
+											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: mode === "members" ? msg("remove") : msg("add") + " " + topic.title }),
 											" · ",
 											selected.size
 										]
 									})
 								]
 							}),
-							!topic && mode === "members" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: msg("first") }),
-							topic && mode === "members" && !filtered.length && !query && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: msg("empty") }),
-							!filtered.length && (query || mode !== "members") && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+							!filtered.length && !creating && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 								className: "mf-empty",
-								children: msg(query ? "no-results" : "no-maps")
+								role: "status",
+								children: [
+									term ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SearchX, { size: 24 }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(FolderOpen, { size: 24 }),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: msg(term ? "no-results" : mode !== "members" ? "no-maps" : topic ? "empty" : "first") }),
+									term ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+										onClick: () => setQuery(""),
+										children: msg("clear")
+									}) : !topic ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+										className: "mf-primary",
+										onClick: newTopic,
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Plus, { size: 15 }), msg("new")]
+									}) : mode === "unfiled" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+										onClick: () => browse("all"),
+										children: msg("all")
+									})
+								]
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 								className: grid ? "mf-catalog is-grid" : "mf-catalog is-list",
@@ -25497,12 +26104,7 @@ ${renderOutline(root, "    ")}  </body>
 												className: "mf-map-title",
 												children: m.title
 											}),
-											/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("small", { children: [m.id === current.id && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("em", { children: msg("current") }), new Date(m.updatedAt).toLocaleString(void 0, {
-												month: "short",
-												day: "numeric",
-												hour: "2-digit",
-												minute: "2-digit"
-											})] })
+											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("small", { children: m.corrupt ? msg("map-unavailable") : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [mode !== "members" && membership.has(m.id) ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("em", { children: msg("linked") }) : m.id === current.id && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("em", { children: msg("current") }), Math.abs(m.updatedAt) <= 864e13 && modified$1.format(m.updatedAt)] }) })
 										]
 									})]
 								}, m.id))
@@ -25527,7 +26129,18 @@ ${renderOutline(root, "    ")}  </body>
 									link: evidence.uri
 								})
 							})))
-						}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: msg("no-topic") }) }),
+						}) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "mf-empty",
+							children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(LibraryBig, { size: 24 }),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: msg("no-topic") }),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+									className: "mf-primary",
+									onClick: newTopic,
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Plus, { size: 15 }), msg("new")]
+								})
+							]
+						}) }),
 						view === "writing" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 							className: "mf-actions",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
@@ -25567,6 +26180,127 @@ ${renderOutline(root, "    ")}  </body>
 				}, view + mode + active)]
 			})
 		] });
+	}
+	//#endregion
+	//#region src/common/researchScope.ts
+	/** Shared between the Zotero host and the editor. No UI or provider dependencies. */
+	var AI_READING_MODES = [
+		"abstract",
+		"key-sections",
+		"full",
+		"introduction",
+		"conclusion"
+	];
+	var researchGoals = [
+		"all",
+		"abstract",
+		"methods",
+		"results",
+		"discussion",
+		"conclusion"
+	];
+	var researchDepths = [
+		"quick",
+		"standard",
+		"deep"
+	];
+	var researchSources = [
+		"abstract",
+		"pdf",
+		"notes",
+		"highlights",
+		"comments"
+	];
+	function selectedResearchSources(requested, characters) {
+		const enabled = (key) => (characters[key] || 0) > 0 && (requested == null ? key === "abstract" || key === "pdf" : requested[key] === true);
+		return {
+			abstract: enabled("abstract"),
+			pdf: enabled("pdf"),
+			notes: enabled("notes"),
+			highlights: enabled("highlights"),
+			comments: enabled("comments")
+		};
+	}
+	/** Validate against text actually selected. Section mode alone is insufficient. */
+	function researchFocusIssue(focus, mode, pdf, abstract, missing = []) {
+		switch (focus) {
+			case "abstract": return abstract ? "" : "need-abstract";
+			case "methods":
+			case "results":
+			case "discussion": return mode === "full" && pdf ? "" : "need-full";
+			case "conclusion": return pdf && (mode === "full" || (mode === "key-sections" || mode === "conclusion") && !missing.includes("conclusion")) ? "" : "need-conclusion";
+			case "all": return "";
+			default: return "invalid-focus";
+		}
+	}
+	//#endregion
+	//#region source/src/components/modal/aiResearchModalUtils.ts
+	var text = (key) => msg("ai-" + key);
+	var getProgressPercent = (progress) => progress && Number.isFinite(progress.total) && Number.isFinite(progress.completed) && progress.total > 0 ? Math.min(100, Math.max(0, Math.round(progress.completed / progress.total * 100))) : null;
+	var getLiveStatus = (stage, progress, error) => stage === "running" ? progress?.phase || text("running") : stage === "error" ? error || text("error") : text(stage === "preparing" ? "loading" : stage);
+	function focusUnavailableReason(focus, readingMode, pdf, abstract, missing) {
+		const issue = researchFocusIssue(focus, readingMode, pdf, abstract, missing);
+		return issue ? text(issue) : "";
+	}
+	//#endregion
+	//#region source/src/pages/app/AiDraftReview.tsx
+	function AiDraftReview({ ctx }) {
+		const { doc, selectedId, isArchivingAiDraft, handleArchiveAiDraft, handleSelectAndCenterNode, setIsPropertySidebarOpen } = ctx;
+		const pending = (0, import_react.useMemo)(() => outline(doc.root).filter(({ node }) => node.icons?.some((icon) => icon === "flag" || icon === "question")).map(({ node }) => node.id), [doc.root]);
+		const locate = () => {
+			const id = pending[(pending.indexOf(selectedId) + 1) % pending.length];
+			handleSelectAndCenterNode(id);
+			const target = ctx.layout.nodes.find((node) => node.id === id);
+			if (target) ctx.centerCanvas({
+				minX: target.x,
+				minY: target.y,
+				maxX: target.x + target.width,
+				maxY: target.y + target.height
+			});
+			setIsPropertySidebarOpen(true);
+		};
+		const metadata = doc.metadata;
+		const linkClass = "inline-flex min-h-8 items-center gap-1.5 rounded-md px-2 font-medium text-blue-700 hover:bg-blue-100 dark:text-blue-200 dark:hover:bg-blue-900";
+		return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+			className: "af-draft flex flex-wrap items-center gap-2 border-b border-blue-200 bg-blue-50 px-4 py-2 text-[13px] text-slate-800 dark:border-blue-900 dark:bg-blue-950 dark:text-slate-100",
+			children: [
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+					className: "mr-auto",
+					role: "status",
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", { children: text("local-draft") }),
+						" · ",
+						text("initial-match"),
+						" ",
+						metadata?.aiEvidenceCount || 0,
+						" · ",
+						text("unverified"),
+						" ",
+						pending.length
+					]
+				}),
+				pending.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+					type: "button",
+					onClick: locate,
+					className: linkClass,
+					"data-next-claim": "",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Flag, { size: 14 }), text("next-claim")]
+				}),
+				metadata?.zoteroItemKey && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+					type: "button",
+					className: linkClass,
+					onClick: () => void openItemPdfInZotero(metadata.zoteroItemKey, metadata.zoteroItemTitle),
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(BookOpen, { size: 15 }), text("original")]
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+					type: "button",
+					onClick: () => void handleArchiveAiDraft(),
+					disabled: isArchivingAiDraft || !metadata?.zoteroItemKey,
+					className: "inline-flex min-h-8 items-center gap-1.5 rounded-md bg-blue-600 px-3 font-semibold text-white hover:bg-blue-700 disabled:opacity-60",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Archive, { size: 15 }), text(isArchivingAiDraft ? "archiving" : "archive")]
+				})
+			]
+		});
 	}
 	//#endregion
 	//#region source/src/components/toolbar/useToolbarPopup.ts
@@ -26619,7 +27353,7 @@ ${renderOutline(root, "    ")}  </body>
 	//#endregion
 	//#region source/src/pages/app/AppToolbar.tsx
 	var AppToolbar = ({ ctx }) => {
-		const { isSidepanelMode, doc, setDoc, selectedId, isZoteroMode, isAiAnalyzing, isArchivingAiDraft, viewport, setViewport, isWorkbenchOpen, workbenchTab, setIsShortcutsOpen, setIsCommandPaletteOpen, setIsTemplateModalOpen, isZenMode, setIsZenMode, setIsSearchOpen, isGraphOpen, setIsGraphOpen, setIsPresentationOpen, settings, saveStatus, canUndo, canRedo, centerCanvas, showWorkbenchTab, toggleZen, layout, handleAddChild, handleAddSibling, handleDeleteNode, handleImportNodeImage, handleUndo, handleRedo, handleCollapseByLevel, handleOpenSettings, handleCreateFromZoteroItems, handleAnalyzeZoteroPaper, handleArchiveAiDraft, handleAppendZoteroItems, handleSaveToZoteroNote, handleSaveToZoteroAttachment, handleExportCurrentDocument, handleImportFile } = ctx;
+		const { isSidepanelMode, doc, setDoc, selectedId, isZoteroMode, isAiAnalyzing, viewport, setViewport, isWorkbenchOpen, workbenchTab, setIsShortcutsOpen, setIsCommandPaletteOpen, setIsTemplateModalOpen, isZenMode, setIsZenMode, setIsSearchOpen, isGraphOpen, setIsGraphOpen, setIsPresentationOpen, settings, saveStatus, canUndo, canRedo, centerCanvas, showWorkbenchTab, toggleZen, layout, handleAddChild, handleAddSibling, handleDeleteNode, handleImportNodeImage, handleUndo, handleRedo, handleCollapseByLevel, handleOpenSettings, handleCreateFromZoteroItems, handleAnalyzeZoteroPaper, handleAppendZoteroItems, handleSaveToZoteroNote, handleSaveToZoteroAttachment, handleExportCurrentDocument, handleImportFile } = ctx;
 		const boundTargetKey = !doc.metadata?.mindflowUnlinkedContainer ? doc.metadata?.zoteroItemKey : void 0;
 		const boundTargetTitle = boundTargetKey ? doc.metadata?.zoteroItemTitle : void 0;
 		return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
@@ -26731,19 +27465,7 @@ ${renderOutline(root, "    ")}  </body>
 					openItemPdfInZotero(boundTargetKey, boundTargetTitle);
 				} : void 0
 			}),
-			isZoteroMode && doc.metadata?.aiDraft && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				role: "status",
-				className: "flex flex-wrap items-center justify-between gap-2 border-b border-blue-200 bg-blue-50 px-4 py-2 text-xs text-blue-950 dark:border-blue-800 dark:bg-blue-950/50 dark:text-blue-100",
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", { children: "AI 研究导图草稿" }), " · 已保存到本机。请在画布修改节点、核对原文后归档到关联文献。"] }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-					type: "button",
-					onClick: () => {
-						handleArchiveAiDraft();
-					},
-					disabled: isArchivingAiDraft,
-					className: "rounded-lg bg-blue-600 px-3 py-1.5 font-semibold text-white hover:bg-blue-700 disabled:opacity-60",
-					children: isArchivingAiDraft ? "正在归档…" : "归档到 Zotero"
-				})]
-			}),
+			isZoteroMode && doc.metadata?.aiDraft && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(AiDraftReview, { ctx }),
 			isZenMode && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 				onClick: () => setIsZenMode(false),
 				title: "退出禅模式 (Esc)",
@@ -26881,17 +27603,6 @@ ${renderOutline(root, "    ")}  </body>
 		}) });
 	};
 	//#endregion
-	//#region source/src/components/sidebar/LeftWorkbenchUtils.ts
-	var formatSize$1 = (bytes) => {
-		if (bytes < 1024) return bytes + " B";
-		if (bytes < 1048576) return (bytes / 1024).toFixed(1) + " KB";
-		return (bytes / 1048576).toFixed(2) + " MB";
-	};
-	var formatDate = (ts) => {
-		const d = new Date(ts);
-		return `${d.getMonth() + 1}月${d.getDate()}日 ${d.getHours().toString().padStart(2, "0")}:${d.getMinutes().toString().padStart(2, "0")}`;
-	};
-	//#endregion
 	//#region source/src/components/sidebar/LeftWorkbenchDocs.tsx
 	var filters = [
 		"all",
@@ -26900,51 +27611,102 @@ ${renderOutline(root, "    ")}  </body>
 		"free"
 	];
 	var kind = (d) => isProject(d.id) ? "project" : d.zoteroItemKey ? "library" : "free";
+	var modified = new Intl.DateTimeFormat(void 0, {
+		month: "short",
+		day: "numeric",
+		hour: "2-digit",
+		minute: "2-digit"
+	});
 	var LeftWorkbenchDocs = ({ ctx }) => {
 		const { activeTab, onNewDoc, docSearch, setDocSearch, docList, currentDoc, onSelectDoc, handleDeleteDoc } = ctx;
 		const [filter, setFilter] = (0, import_react.useState)("all");
-		if (activeTab !== "docs") return null;
 		const query = docSearch.toLocaleLowerCase().trim();
-		const matches = docList.filter((d) => (filter === "all" || kind(d) === filter) && [d.title, d.zoteroItemTitle].some((text) => text?.toLocaleLowerCase().includes(query)));
+		const { matches, counts } = (0, import_react.useMemo)(() => {
+			const counts = {
+				all: 0,
+				project: 0,
+				library: 0,
+				free: 0
+			};
+			return {
+				matches: activeTab !== "docs" ? [] : docList.filter((d) => {
+					if (query && ![d.title, d.zoteroItemTitle].some((text) => typeof text === "string" && text.toLocaleLowerCase().includes(query))) return false;
+					counts.all++;
+					counts[kind(d)]++;
+					return filter === "all" || kind(d) === filter;
+				}),
+				counts
+			};
+		}, [
+			activeTab,
+			docList,
+			filter,
+			query
+		]);
+		if (activeTab !== "docs") return null;
 		return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 			className: "af-library",
 			children: [
 				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 					className: "af-filters",
+					role: "group",
+					"aria-label": msg("maps"),
 					children: filters.map((key) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 						"aria-pressed": filter === key,
+						title: msg(key + "-docs") + " · " + counts[key],
 						onClick: () => setFilter(key),
 						children: msg(key + "-docs")
 					}, key))
 				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 					className: "af-find",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Search, { size: 14 }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
-						value: docSearch,
-						type: "search",
-						onChange: (e) => setDocSearch(e.target.value),
-						"aria-label": msg("filter-hint"),
-						placeholder: msg("filter-hint")
-					})]
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Search, { size: 14 }),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+							value: docSearch,
+							type: "search",
+							onChange: (e) => setDocSearch(e.target.value),
+							"aria-label": msg("filter-hint"),
+							placeholder: msg("filter-hint")
+						}),
+						docSearch && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							"aria-label": msg("clear"),
+							title: msg("clear"),
+							onClick: () => setDocSearch(""),
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(X, { size: 14 })
+						})
+					]
 				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 					className: "af-list",
-					children: [matches.length === 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: msg("empty-filter") }), matches.map((d) => {
+					children: [matches.length === 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "af-no-results",
+						role: "status",
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SearchX, { size: 24 }),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: msg(docList.length ? "empty-filter" : "no-maps") }),
+							docList.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								onClick: () => {
+									setDocSearch("");
+									setFilter("all");
+								},
+								children: msg(query && filter === "all" ? "clear" : "all")
+							})
+						]
+					}), matches.map((d) => {
 						const Icon = kind(d) === "project" ? FolderOpen : d.zoteroItemKey ? BookOpen : FileText;
 						return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 							className: "af-entry",
+							"data-kind": kind(d),
 							"data-document": d.id === currentDoc.id ? "active" : "idle",
 							children: [
 								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 									className: "af-main",
 									"aria-current": d.id === currentDoc.id ? "page" : void 0,
-									title: d.title,
+									disabled: !!d.corrupt,
+									title: [d.title, d.zoteroItemTitle].filter(Boolean).join(" · "),
 									onClick: () => onSelectDoc(d.id),
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon, { size: 16 }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("b", { children: d.title }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("small", { children: [
-										msg(kind(d) + "-docs"),
-										" · ",
-										formatDate(d.updatedAt)
-									] })] })]
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon, { size: 16 }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("b", { children: d.title }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("small", { children: d.corrupt ? msg("map-unavailable") : msg(kind(d) + "-docs") + (Math.abs(d.updatedAt) <= 864e13 ? " · " + modified.format(d.updatedAt) : "") })] })]
 								}),
 								d.zoteroItemKey && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 									title: msg("source-link"),
@@ -27166,6 +27928,17 @@ ${renderOutline(root, "    ")}  </body>
 		}) });
 	};
 	//#endregion
+	//#region source/src/components/sidebar/LeftWorkbenchUtils.ts
+	var formatSize$1 = (bytes) => {
+		if (bytes < 1024) return bytes + " B";
+		if (bytes < 1048576) return (bytes / 1024).toFixed(1) + " KB";
+		return (bytes / 1048576).toFixed(2) + " MB";
+	};
+	var formatDate = (ts) => {
+		const d = new Date(ts);
+		return `${d.getMonth() + 1}月${d.getDate()}日 ${d.getHours().toString().padStart(2, "0")}:${d.getMinutes().toString().padStart(2, "0")}`;
+	};
+	//#endregion
 	//#region source/src/components/sidebar/LeftWorkbenchBackup.tsx
 	var LeftWorkbenchBackup = ({ ctx }) => {
 		const { activeTab, backupNotice, quota, operationBusy, handleExportWorkspace, backupFileRef, handleImportWorkspace, snapshots, handleCreateSnapshot, handleRestoreSnapshot, handleDeleteSnapshot } = ctx;
@@ -27299,19 +28072,40 @@ ${renderOutline(root, "    ")}  </body>
 						className: "text-xs font-bold text-slate-800 dark:text-slate-100 flex items-center gap-1.5 ",
 						children: [
 							activeTab === "docs" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FolderOpen, { className: "w-4 h-4 text-slate-500" }),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FolderOpen, { size: 16 }),
 								" ",
-								msg("maps")
+								msg("maps"),
+								" ",
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("small", {
+									className: "af-doc-count",
+									children: ctx.docList.length
+								})
 							] }),
-							activeTab === "outline" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ListTree, { className: "w-4 h-4 text-slate-500" }), " 结构化大纲"] }),
-							activeTab === "tags" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Tag, { className: "w-4 h-4 text-slate-500" }), " 标签聚焦"] }),
-							activeTab === "inbox" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Inbox, { className: "w-4 h-4 text-slate-500" }), " 灵感与收集箱"] }),
-							activeTab === "backup" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ShieldCheck, { className: "w-4 h-4 text-slate-500" }), " 数据安全与备份"] })
+							activeTab === "outline" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ListTree, { size: 16 }),
+								" ",
+								msg("outline")
+							] }),
+							activeTab === "tags" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Tag, { size: 16 }),
+								" ",
+								msg("tags")
+							] }),
+							activeTab === "inbox" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Inbox, { size: 16 }),
+								" ",
+								msg("inbox")
+							] }),
+							activeTab === "backup" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ShieldCheck, { size: 16 }),
+								" ",
+								msg("backup")
+							] })
 						]
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 						onClick: onToggleOpen,
-						"aria-label": "收起工作台",
-						title: "收起工作台",
+						"aria-label": msg("collapse"),
+						title: msg("collapse"),
 						className: "p-1 rounded-md text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800",
 						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(X, { className: "w-3.5 h-3.5" })
 					})]
@@ -27644,7 +28438,7 @@ ${renderOutline(root, "    ")}  </body>
 	//#endregion
 	//#region source/src/core/layout/viewportCull.ts
 	function computeWorldViewport(viewport, containerWidth, containerHeight, overscanPx = 400) {
-		if (!Number.isFinite(containerWidth) || !Number.isFinite(containerHeight) || containerWidth <= 0 || containerHeight <= 0 || !Number.isFinite(viewport.scale) || viewport.scale <= 0) return null;
+		if (!Number.isFinite(containerWidth) || !Number.isFinite(containerHeight) || containerWidth <= 0 || containerHeight <= 0 || !Number.isFinite(viewport.x) || !Number.isFinite(viewport.y) || !Number.isFinite(viewport.scale) || viewport.scale <= 0) return null;
 		const pad = overscanPx / viewport.scale;
 		return {
 			minX: -viewport.x / viewport.scale - pad,
@@ -27662,87 +28456,154 @@ ${renderOutline(root, "    ")}  </body>
 		const pinned = options.pinnedIds;
 		return nodes.filter((n) => Boolean(pinned?.has(n.id)) || rectsIntersect(n.x, n.y, n.x + n.width, n.y + n.height, worldBounds));
 	}
-	function cullViewportConnections(connections, nodes, worldBounds, threshold = 120) {
-		if (!worldBounds || nodes.length <= threshold) return connections;
+	function createConnectionCuller(connections, nodes, threshold = 120) {
+		if (nodes.length <= threshold || !connections.length) return () => connections;
 		const byId = /* @__PURE__ */ new Map();
 		for (const n of nodes) byId.set(n.id, n);
-		return connections.filter((conn) => {
+		const edges = [];
+		for (const conn of connections) {
 			const from = byId.get(conn.fromId);
 			const to = byId.get(conn.toId);
-			if (!from || !to) return false;
-			return rectsIntersect(Math.min(from.x, to.x), Math.min(from.y, to.y), Math.max(from.x + from.width, to.x + to.width), Math.max(from.y + from.height, to.y + to.height), worldBounds);
-		});
+			if (!from || !to) continue;
+			edges.push({
+				connection: conn,
+				minX: Math.min(from.x, to.x),
+				minY: Math.min(from.y, to.y),
+				maxX: Math.max(from.x + from.width, to.x + to.width),
+				maxY: Math.max(from.y + from.height, to.y + to.height)
+			});
+		}
+		return (bounds) => {
+			if (!bounds) return connections;
+			const visible = [];
+			for (const edge of edges) if (rectsIntersect(edge.minX, edge.minY, edge.maxX, edge.maxY, bounds)) visible.push(edge.connection);
+			return visible;
+		};
 	}
 	//#endregion
 	//#region source/src/components/canvas/CanvasTouch.ts
-	var useCanvasTouch = (containerRef, viewport, onViewportChange) => {
-		const touchStateRef = (0, import_react.useRef)({
-			isPanning: false,
-			isPinching: false,
-			startX: 0,
-			startY: 0,
-			initialDistance: 0,
-			initialScale: 1,
-			pinchCenterX: 0,
-			pinchCenterY: 0
+	function zoomAround(start, factor, anchor, destination = anchor) {
+		const scale = Math.min(Math.max(start.scale * factor, .05), 3);
+		return {
+			x: destination.x - (anchor.x - start.x) * (scale / start.scale),
+			y: destination.y - (anchor.y - start.y) * (scale / start.scale),
+			scale
+		};
+	}
+	function midpoint(a, b, origin) {
+		return {
+			x: (a.clientX + b.clientX) / 2 - origin.x,
+			y: (a.clientY + b.clientY) / 2 - origin.y
+		};
+	}
+	function bindCanvasGestures(el, view, onViewportChange, zoomStep) {
+		const lifecycle = new AbortController();
+		const signal = lifecycle.signal;
+		let gesture;
+		const apply = (next) => {
+			view.current = next;
+			onViewportChange(next);
+		};
+		el.addEventListener("wheel", (e) => {
+			e.preventDefault();
+			const current = view.current;
+			if (e.ctrlKey || e.metaKey) {
+				if (!e.deltaY) return;
+				const rect = el.getBoundingClientRect();
+				const next = zoomAround(current, e.deltaY < 0 ? 1 + zoomStep : 1 / (1 + zoomStep), {
+					x: e.clientX - rect.left,
+					y: e.clientY - rect.top
+				});
+				if (next.scale !== current.scale) apply(next);
+			} else {
+				const unit = e.deltaMode === 1 ? 16 : 1;
+				apply({
+					x: current.x - e.deltaX * (e.deltaMode === 2 ? el.clientWidth : unit),
+					y: current.y - e.deltaY * (e.deltaMode === 2 ? el.clientHeight : unit),
+					scale: current.scale
+				});
+			}
+		}, {
+			passive: false,
+			signal
 		});
+		function begin(touches) {
+			const [a, b] = touches;
+			if (touches.length === 1) gesture = {
+				kind: "pan",
+				offset: {
+					x: a.clientX - view.current.x,
+					y: a.clientY - view.current.y
+				}
+			};
+			else if (touches.length === 2) {
+				const rect = el.getBoundingClientRect();
+				const origin = {
+					x: rect.left,
+					y: rect.top
+				};
+				gesture = {
+					kind: "pinch",
+					start: view.current,
+					origin,
+					center: midpoint(a, b, origin),
+					distance: Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY) || 1
+				};
+			} else gesture = void 0;
+		}
+		el.addEventListener("touchstart", (e) => {
+			const target = e.target;
+			if (target === el || target?.classList?.contains("canvas-background") || target?.tagName?.toLowerCase() === "svg" || target?.id === "canvas-svg-layer" || gesture) begin(e.touches);
+		}, {
+			passive: true,
+			signal
+		});
+		el.addEventListener("touchmove", (e) => {
+			if (!gesture) return;
+			const [a, b] = e.touches;
+			if (gesture.kind === "pinch" && e.touches.length === 2) {
+				if (e.cancelable) e.preventDefault();
+				const distance = Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
+				apply(zoomAround(gesture.start, distance / gesture.distance, gesture.center, midpoint(a, b, gesture.origin)));
+			} else if (gesture.kind === "pan" && e.touches.length === 1) {
+				if (e.cancelable) e.preventDefault();
+				apply({
+					x: a.clientX - gesture.offset.x,
+					y: a.clientY - gesture.offset.y,
+					scale: view.current.scale
+				});
+			}
+		}, {
+			passive: false,
+			signal
+		});
+		el.addEventListener("touchend", (e) => {
+			if (gesture) begin(e.touches);
+		}, {
+			passive: true,
+			signal
+		});
+		el.addEventListener("touchcancel", () => {
+			gesture = void 0;
+		}, {
+			passive: true,
+			signal
+		});
+		return () => lifecycle.abort();
+	}
+	var useCanvasTouch = (containerRef, viewport, onViewportChange, zoomStep = .15) => {
+		const view = (0, import_react.useRef)(viewport);
+		(0, import_react.useLayoutEffect)(() => {
+			view.current = viewport;
+		}, [viewport]);
 		(0, import_react.useEffect)(() => {
 			const el = containerRef.current;
-			if (!el) return;
-			const onTouchStart = (e) => {
-				const target = e.target;
-				const isCanvasBg = target === el || Boolean(target?.classList?.contains("canvas-background")) || target?.tagName?.toLowerCase() === "svg" || target?.id === "canvas-svg-layer";
-				if (e.touches.length === 1 && isCanvasBg) {
-					touchStateRef.current.isPanning = true;
-					touchStateRef.current.isPinching = false;
-					touchStateRef.current.startX = e.touches[0].clientX - viewport.x;
-					touchStateRef.current.startY = e.touches[0].clientY - viewport.y;
-				} else if (e.touches.length === 2 && isCanvasBg) {
-					touchStateRef.current.isPanning = false;
-					touchStateRef.current.isPinching = true;
-					touchStateRef.current.initialDistance = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY) || 1;
-					touchStateRef.current.initialScale = viewport.scale;
-					const rect = el.getBoundingClientRect();
-					touchStateRef.current.pinchCenterX = (e.touches[0].clientX + e.touches[1].clientX) / 2 - rect.left;
-					touchStateRef.current.pinchCenterY = (e.touches[0].clientY + e.touches[1].clientY) / 2 - rect.top;
-				}
-			};
-			const onTouchMove = (e) => {
-				if (touchStateRef.current.isPinching && e.touches.length === 2) {
-					if (e.cancelable) e.preventDefault();
-					const factor = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY) / touchStateRef.current.initialDistance;
-					const newScale = Math.min(Math.max(touchStateRef.current.initialScale * factor, .05), 3);
-					const midX = touchStateRef.current.pinchCenterX;
-					const midY = touchStateRef.current.pinchCenterY;
-					onViewportChange({
-						x: midX - (midX - viewport.x) * (newScale / viewport.scale),
-						y: midY - (midY - viewport.y) * (newScale / viewport.scale),
-						scale: newScale
-					});
-				} else if (touchStateRef.current.isPanning && e.touches.length === 1) {
-					if (e.cancelable) e.preventDefault();
-					onViewportChange({
-						x: e.touches[0].clientX - touchStateRef.current.startX,
-						y: e.touches[0].clientY - touchStateRef.current.startY,
-						scale: viewport.scale
-					});
-				}
-			};
-			const onTouchEnd = (e) => {
-				if (e.touches.length < 2) touchStateRef.current.isPinching = false;
-				if (e.touches.length === 0) touchStateRef.current.isPanning = false;
-			};
-			el.addEventListener("touchstart", onTouchStart, { passive: true });
-			el.addEventListener("touchmove", onTouchMove, { passive: false });
-			el.addEventListener("touchend", onTouchEnd, { passive: true });
-			el.addEventListener("touchcancel", onTouchEnd, { passive: true });
-			return () => {
-				el.removeEventListener("touchstart", onTouchStart);
-				el.removeEventListener("touchmove", onTouchMove);
-				el.removeEventListener("touchend", onTouchEnd);
-				el.removeEventListener("touchcancel", onTouchEnd);
-			};
-		}, [viewport, onViewportChange]);
+			if (el) return bindCanvasGestures(el, view, onViewportChange, zoomStep);
+		}, [
+			containerRef,
+			onViewportChange,
+			zoomStep
+		]);
 	};
 	//#endregion
 	//#region source/src/components/canvas/CanvasInteractions.ts
@@ -27768,7 +28629,7 @@ ${renderOutline(root, "    ")}  </body>
 		});
 		const [connectingFromId, setConnectingFromId] = (0, import_react.useState)(null);
 		const [showQuickColors, setShowQuickColors] = (0, import_react.useState)(false);
-		const curves = (0, import_react.useMemo)(() => relationshipCurves(nodes, relationships), [nodes, relationships]);
+		const curves = (0, import_react.useMemo)(() => relationships.length ? relationshipCurves(nodes, relationships) : [], [nodes, relationships]);
 		(0, import_react.useEffect)(() => {
 			const handleKeyDown = (e) => {
 				if (e.code === "Space") {
@@ -27783,44 +28644,27 @@ ${renderOutline(root, "    ")}  </body>
 			const handleKeyUp = (e) => {
 				if (e.code === "Space") isSpacePressedRef.current = false;
 			};
-			window.addEventListener("keydown", handleKeyDown);
-			window.addEventListener("keyup", handleKeyUp);
-			return () => {
-				window.removeEventListener("keydown", handleKeyDown);
-				window.removeEventListener("keyup", handleKeyUp);
+			const lifecycle = new AbortController();
+			const cancelDrag = () => {
+				setIsDraggingCanvas(false);
+				setIsSelectingBox(false);
 			};
-		}, [connectingFromId]);
-		const handleWheel = (0, import_react.useCallback)((e) => {
-			e.preventDefault();
-			if (!containerRef.current) return;
-			if (e.ctrlKey || e.metaKey) {
-				const rect = containerRef.current.getBoundingClientRect();
-				const mouseX = e.clientX - rect.left;
-				const mouseY = e.clientY - rect.top;
-				const zoomFactor = e.deltaY < 0 ? 1 + zoomStep : 1 / (1 + zoomStep);
-				const newScale = Math.min(Math.max(viewport.scale * zoomFactor, .05), 3);
-				onViewportChange({
-					x: mouseX - (mouseX - viewport.x) * (newScale / viewport.scale),
-					y: mouseY - (mouseY - viewport.y) * (newScale / viewport.scale),
-					scale: newScale
-				});
-			} else onViewportChange({
-				x: viewport.x - e.deltaX,
-				y: viewport.y - e.deltaY,
-				scale: viewport.scale
+			window.addEventListener("keydown", handleKeyDown, { signal: lifecycle.signal });
+			window.addEventListener("keyup", handleKeyUp, { signal: lifecycle.signal });
+			window.addEventListener("mouseup", (e) => {
+				const canvas = containerRef.current;
+				if (canvas && !e.composedPath().includes(canvas)) cancelDrag();
+			}, {
+				capture: true,
+				signal: lifecycle.signal
 			});
-		}, [
-			viewport,
-			onViewportChange,
-			zoomStep
-		]);
-		(0, import_react.useEffect)(() => {
-			const el = containerRef.current;
-			if (!el) return;
-			el.addEventListener("wheel", handleWheel, { passive: false });
-			return () => el.removeEventListener("wheel", handleWheel);
-		}, [handleWheel]);
-		useCanvasTouch(containerRef, viewport, onViewportChange);
+			window.addEventListener("blur", () => {
+				isSpacePressedRef.current = false;
+				cancelDrag();
+			}, { signal: lifecycle.signal });
+			return () => lifecycle.abort();
+		}, [connectingFromId]);
+		useCanvasTouch(containerRef, viewport, onViewportChange, zoomStep);
 		const handleMouseDown = (e) => {
 			if (e.button !== 0 && e.button !== 1) return;
 			if (e.shiftKey && e.button === 0 && containerRef.current) {
@@ -27953,20 +28797,18 @@ ${renderOutline(root, "    ")}  </body>
 			editingId,
 			connectingFromId
 		]);
+		const visibleNodes = (0, import_react.useMemo)(() => cullViewportNodes(nodes, worldViewport, { pinnedIds }), [
+			nodes,
+			worldViewport,
+			pinnedIds
+		]);
+		const cullConnections = (0, import_react.useMemo)(() => createConnectionCuller(connections, nodes), [connections, nodes]);
 		return {
 			nodes,
-			visibleNodes: (0, import_react.useMemo)(() => cullViewportNodes(nodes, worldViewport, { pinnedIds }), [
-				nodes,
-				worldViewport,
-				pinnedIds
-			]),
+			visibleNodes,
 			containerSize,
 			connections,
-			visibleConnections: (0, import_react.useMemo)(() => cullViewportConnections(connections, nodes, worldViewport), [
-				connections,
-				nodes,
-				worldViewport
-			]),
+			visibleConnections: (0, import_react.useMemo)(() => cullConnections(worldViewport), [cullConnections, worldViewport]),
 			relationships,
 			theme,
 			selectedId,
@@ -28019,7 +28861,6 @@ ${renderOutline(root, "    ")}  </body>
 			showQuickColors,
 			setShowQuickColors,
 			curves,
-			handleWheel,
 			handleMouseDown,
 			handleMouseMove,
 			handleMouseUp,
@@ -28370,7 +29211,7 @@ ${renderOutline(root, "    ")}  </body>
 			nodeStyle.color = layoutNode.textColor;
 		} else if (shape === "underline") {
 			nodeStyle.borderWidth = 0;
-			nodeStyle.borderBottomWidth = layoutNode.researchStyle ? 1 : 2;
+			nodeStyle.borderBottomWidth = 2;
 			nodeStyle.borderBottomColor = color;
 			nodeStyle.color = layoutNode.textColor;
 		} else {
@@ -28381,7 +29222,11 @@ ${renderOutline(root, "    ")}  </body>
 		if (layoutNode.researchStyle) {
 			if (isLevel1) nodeStyle.fontWeight = 600;
 			if (shape === "underline") nodeStyle.fontWeight = 400;
-			if (isLevel1 && !isSelected) nodeStyle.borderColor = "color-mix(in srgb, " + color + " 62%, transparent)";
+			if (isLevel1 && !isSelected) nodeStyle.borderColor = layoutNode.borderColor;
+			if (isRoot && !isSearchMatched && !isDragOverTarget && !isTagMatched) {
+				const glow = "0 4px 12px #1267f530, inset 0 1px #ffffff38";
+				nodeStyle.boxShadow = isSelected ? "0 0 0 3px white, 0 0 0 5px #498cff, " + glow : glow;
+			}
 		}
 		if (reading) {
 			nodeStyle.backgroundColor = layoutNode.bgColor;
@@ -33897,38 +34742,6 @@ ${renderOutline(root, "    ")}  </body>
 	};
 	//#endregion
 	//#region source/src/components/modal/ResearchPromptEditorTypes.ts
-	var FOCUS_OPTIONS = [
-		{
-			id: "all",
-			label: "全文综合",
-			icon: "🌟"
-		},
-		{
-			id: "methods",
-			label: "方法与实验",
-			icon: "🔬"
-		},
-		{
-			id: "discussion",
-			label: "讨论与机理",
-			icon: "💡"
-		},
-		{
-			id: "results",
-			label: "结果与数据",
-			icon: "📊"
-		},
-		{
-			id: "conclusion",
-			label: "结论与贡献",
-			icon: "🎯"
-		},
-		{
-			id: "abstract",
-			label: "摘要与主旨",
-			icon: "📝"
-		}
-	];
 	var PROMPT_CHIPS = [
 		"提取定量数值与单位",
 		"重点辨析因果机理",
@@ -33938,705 +34751,511 @@ ${renderOutline(root, "    ")}  </body>
 		"规范学术中文术语"
 	];
 	//#endregion
-	//#region source/src/components/modal/ResearchPromptEditorModal.tsx
-	var ResearchPromptEditorModal = ({ isOpen, value, onClose, onApply }) => {
-		const [store, setStore] = (0, import_react.useState)({
-			version: 1,
-			defaultId: "",
-			presets: []
-		});
-		const [activeTab, setActiveTab] = (0, import_react.useState)("general");
-		const [editingConfig, setEditingConfig] = (0, import_react.useState)(value);
-		const [name, setName] = (0, import_react.useState)("");
-		const [message, setMessage] = (0, import_react.useState)("");
-		const [isError, setIsError] = (0, import_react.useState)(false);
-		const loadStore = () => {
-			try {
-				const s = ResearchPresetService.read();
-				setStore(s);
-				setIsError(false);
-				return s;
-			} catch (err) {
-				setIsError(true);
-				setMessage(err.message || "加载预设失败");
-				return {
-					version: 1,
-					defaultId: "",
-					presets: []
-				};
-			}
-		};
-		(0, import_react.useLayoutEffect)(() => {
-			if (!isOpen) return;
-			loadStore();
-			setEditingConfig(value);
-			const matched = builtinResearchPrompts.find((p) => p.text === value.customPrompt && p.focus === value.focus);
-			if (matched) {
-				setActiveTab(matched.id);
-				setName(matched.name);
-			} else {
-				setActiveTab("custom");
-				setName("自定义提示词");
-			}
-			setMessage("");
-		}, [isOpen]);
-		if (!isOpen) return null;
-		const handleSelectBuiltin = (prompt) => {
-			setActiveTab(prompt.id);
-			setName(prompt.name);
-			setEditingConfig({
-				...editingConfig,
-				customPrompt: prompt.text,
-				focus: prompt.focus,
-				category: prompt.category
-			});
-			setMessage(`已切换为【${prompt.name}】功能属性提示词。`);
-			setIsError(false);
-		};
-		const handleSelectUserPreset = (presetId) => {
-			const p = store.presets.find((item) => item.id === presetId);
-			if (!p) return;
-			setActiveTab(p.id);
-			setName(p.name);
-			setEditingConfig({ ...p });
-			setMessage(`已载入用户自定义预设【${p.name}】。`);
-			setIsError(false);
-		};
-		const handleInsertChip = (chip) => {
-			const current = editingConfig.customPrompt || "";
-			const prefix = current.trim() ? current.endsWith("。") || current.endsWith("\n") ? current : current + "；" : "";
-			const nextText = `${prefix}${prefix ? " " : ""}请${chip}。`;
-			if (nextText.length <= 6e3) setEditingConfig({
-				...editingConfig,
-				customPrompt: nextText
-			});
-		};
-		const handleSaveAsNew = () => {
-			try {
-				if (!name.trim()) throw new Error("请为新预设输入名称。");
-				const updatedStore = ResearchPresetService.save(name, editingConfig);
-				setStore(updatedStore);
-				setActiveTab(updatedStore.presets[updatedStore.presets.length - 1].id);
-				setIsError(false);
-				setMessage(`已另存为新预设【${name.trim()}】。`);
-			} catch (err) {
-				setIsError(true);
-				setMessage(err.message || "保存失败");
-			}
-		};
-		const handleUpdateCurrent = () => {
-			try {
-				if (!name.trim()) throw new Error("预设名称不能为空。");
-				setStore(ResearchPresetService.save(name, editingConfig, activeTab));
-				setIsError(false);
-				setMessage(`已更新预设【${name.trim()}】。`);
-			} catch (err) {
-				setIsError(true);
-				setMessage(err.message || "更新失败");
-			}
-		};
-		const handleDelete = () => {
-			try {
-				setStore(ResearchPresetService.remove(activeTab));
-				setActiveTab("general");
-				const fb = builtinResearchPrompts[0];
-				setEditingConfig({
-					...editingConfig,
-					customPrompt: fb.text,
-					focus: fb.focus
-				});
-				setName(fb.name);
-				setIsError(false);
-				setMessage("预设已删除。");
-			} catch (err) {
-				setIsError(true);
-				setMessage(err.message || "删除失败");
-			}
-		};
-		const handleSetDefault = () => {
-			try {
-				setStore(ResearchPresetService.setDefault(activeTab));
-				setIsError(false);
-				setMessage("已设为默认预设。");
-			} catch (err) {
-				setIsError(true);
-				setMessage(err.message || "设置默认失败");
-			}
-		};
-		const isUserPreset = store.presets.some((p) => p.id === activeTab);
-		const isDefault = store.defaultId === activeTab;
-		return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-			className: "fixed inset-0 z-[110] flex items-center justify-center bg-slate-950/60 p-3 sm:p-5",
-			role: "presentation",
-			children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
-				role: "dialog",
-				"aria-modal": "true",
-				"aria-labelledby": "prompt-editor-title",
-				className: "flex max-h-[min(800px,95vh)] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl dark:border-slate-700 dark:bg-slate-900",
-				children: [
-					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("header", {
-						className: "flex items-center justify-between border-b border-slate-200 px-5 py-3 dark:border-slate-700",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "flex items-center gap-2 text-blue-600 dark:text-blue-400",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SlidersVertical, { size: 17 }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
-								id: "prompt-editor-title",
-								className: "text-base font-bold text-slate-900 dark:text-white",
-								children: "提示词与功能预设工作台"
-							})]
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-							type: "button",
-							onClick: onClose,
-							"aria-label": "关闭",
-							className: "rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-600 dark:hover:bg-slate-800 dark:hover:text-slate-200",
-							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(X, { size: 18 })
-						})]
-					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "flex flex-1 min-h-0 flex-col md:flex-row overflow-hidden",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "w-full md:w-64 shrink-0 border-b md:border-b-0 md:border-r border-slate-200 dark:border-slate-700 bg-slate-50/60 dark:bg-slate-800/40 p-3 overflow-y-auto space-y-2.5",
-							children: [
-								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									className: "flex items-center justify-between px-1",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-										className: "text-xs font-semibold text-slate-500 uppercase tracking-wider",
-										children: "学术功能预设"
-									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-										type: "button",
-										onClick: () => {
-											setActiveTab("custom");
-											setName("新自定义预设");
-											setEditingConfig({
-												...editingConfig,
-												customPrompt: "",
-												focus: "all"
-											});
-											setMessage("已进入新预设编辑模式。");
-										},
-										className: "inline-flex items-center gap-0.5 text-[11px] font-medium text-blue-600 hover:underline dark:text-blue-400",
-										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Plus, { size: 11 }), "新建"]
-									})]
-								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-									className: "space-y-1",
-									children: builtinResearchPrompts.map((p) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-										type: "button",
-										onClick: () => handleSelectBuiltin(p),
-										className: `w-full text-left rounded-xl p-2 transition-all text-xs flex items-center justify-between border ${activeTab === p.id ? "bg-blue-50 border-blue-200 text-blue-900 font-medium dark:bg-blue-950/50 dark:border-blue-800 dark:text-blue-200 shadow-xs" : "border-transparent hover:bg-slate-100 dark:hover:bg-slate-800/70 text-slate-700 dark:text-slate-300"}`,
-										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-											className: "flex items-center gap-2 truncate",
-											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-												className: "shrink-0 text-sm leading-none",
-												children: FOCUS_OPTIONS.find((f) => f.id === p.focus)?.icon || "📖"
-											}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-												className: "truncate",
-												children: p.name
-											})]
-										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-											className: "shrink-0 text-[10px] px-1 py-0.2 rounded bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300",
-											children: p.badge
-										})]
-									}, p.id))
-								}),
-								store.presets.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-									className: "px-1 pt-1.5 border-t border-slate-200 dark:border-slate-700",
-									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-										className: "text-xs font-semibold text-slate-500 uppercase tracking-wider",
-										children: "我的预设"
-									})
-								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-									className: "space-y-1",
-									children: store.presets.map((p) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-										type: "button",
-										onClick: () => handleSelectUserPreset(p.id),
-										className: `w-full text-left rounded-xl p-2 transition-all text-xs flex items-center justify-between border ${activeTab === p.id ? "bg-emerald-50 border-emerald-200 text-emerald-900 font-medium dark:bg-emerald-950/50 dark:border-emerald-800 dark:text-emerald-200 shadow-xs" : "border-transparent hover:bg-slate-100 dark:hover:bg-slate-800/70 text-slate-700 dark:text-slate-300"}`,
-										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-											className: "flex items-center gap-1.5 truncate",
-											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Bookmark, {
-												size: 12,
-												className: "text-emerald-600 shrink-0"
-											}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-												className: "truncate",
-												children: p.name
-											})]
-										}), store.defaultId === p.id && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-											className: "shrink-0 text-[10px] px-1 rounded bg-amber-100 dark:bg-amber-900/60 text-amber-700 dark:text-amber-300 font-medium",
-											children: "默认"
-										})]
-									}, p.id))
-								})] })
-							]
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "flex-1 min-h-0 overflow-y-auto p-4 space-y-3.5",
-							children: [
-								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									className: "grid gap-3 sm:grid-cols-2",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", {
-										className: "block text-xs font-semibold text-slate-900 dark:text-white",
-										children: ["预设名称", /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
-											type: "text",
-											maxLength: 60,
-											value: name,
-											onChange: (e) => setName(e.target.value),
-											placeholder: "例如：重点方法与定量复现",
-											className: "mt-1 w-full rounded-lg border border-slate-300 bg-white p-2 text-xs font-normal dark:border-slate-600 dark:bg-slate-800"
-										})]
-									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
-										className: "block text-xs font-semibold text-slate-900 dark:text-white mb-1",
-										children: "重点分析侧重（模型研读焦点）"
-									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-										className: "flex flex-wrap gap-1",
-										children: FOCUS_OPTIONS.map((opt) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-											type: "button",
-											onClick: () => setEditingConfig({
-												...editingConfig,
-												focus: opt.id
-											}),
-											className: `inline-flex items-center gap-1 px-2 py-1 rounded-lg text-xs transition-colors border ${(editingConfig.focus || "all") === opt.id ? "bg-blue-600 border-blue-600 text-white font-medium shadow-xs" : "border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-100"}`,
-											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: opt.icon }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: opt.label })]
-										}, opt.id))
-									})] })]
-								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									className: "flex items-center justify-between mb-1",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", {
-										className: "text-xs font-semibold text-slate-900 dark:text-white flex items-center gap-1.5",
-										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FileText, {
-											size: 13,
-											className: "text-blue-600 dark:text-blue-400"
-										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "可编辑补充提示词" })]
-									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-										className: "text-[11px] text-slate-400",
-										children: [
-											editingConfig.customPrompt.length,
-											" / ",
-											MAX_RESEARCH_PROMPT_LENGTH,
-											" 字符"
-										]
-									})]
-								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("textarea", {
-									rows: 5,
-									maxLength: MAX_RESEARCH_PROMPT_LENGTH,
-									value: editingConfig.customPrompt,
-									onChange: (e) => setEditingConfig({
-										...editingConfig,
-										customPrompt: e.target.value
-									}),
-									placeholder: "在此输入或微调学术指导词。例如：重点提炼实验方法、材料配比、测量条件与对照设计，保留数值、单位与原文线索...",
-									className: "w-full rounded-xl border border-slate-300 bg-white p-2.5 text-xs font-normal leading-relaxed dark:border-slate-600 dark:bg-slate-800 focus:border-blue-500 focus:ring-1 focus:ring-blue-500"
-								})] }),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-									className: "text-[11px] text-slate-400 block mb-1",
-									children: "快捷插入学术分析要求："
-								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-									className: "flex flex-wrap gap-1",
-									children: PROMPT_CHIPS.map((chip) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-										type: "button",
-										onClick: () => handleInsertChip(chip),
-										className: "inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded text-[11px] bg-slate-100 hover:bg-blue-50 hover:text-blue-700 dark:bg-slate-800 dark:hover:bg-blue-950/60 dark:hover:text-blue-300 text-slate-600 dark:text-slate-300 transition-colors border border-slate-200/60 dark:border-slate-700/60",
-										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Plus, { size: 10 }), chip]
-									}, chip))
-								})] }),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", {
-									className: "block text-xs font-semibold text-slate-900 dark:text-white",
-									children: ["绑定导图生成外观模板", /* @__PURE__ */ (0, import_jsx_runtime.jsx)("select", {
-										value: builtinResearchPresentations.find((p) => JSON.stringify(p.value) === JSON.stringify(editingConfig.presentation))?.id || "inherit",
-										onChange: (e) => {
-											const chosen = builtinResearchPresentations.find((p) => p.id === e.target.value);
-											setEditingConfig({
-												...editingConfig,
-												presentation: chosen ? chosen.value : null
-											});
-										},
-										className: "mt-1 w-full rounded-lg border border-slate-300 bg-white p-2 text-xs font-normal dark:border-slate-600 dark:bg-slate-800",
-										children: builtinResearchPresentations.map((p) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", {
-											value: p.id,
-											children: p.name
-										}, p.id))
-									})]
-								}),
-								message && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-									role: isError ? "alert" : "status",
-									className: `text-xs px-2.5 py-1.5 rounded-lg border ${isError ? "bg-rose-50 border-rose-200 text-rose-700 dark:bg-rose-950/40 dark:border-rose-900 dark:text-rose-300" : "bg-emerald-50 border-emerald-200 text-emerald-700 dark:bg-emerald-950/40 dark:border-emerald-900 dark:text-emerald-300"}`,
-									children: message
-								})
-							]
-						})]
-					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("footer", {
-						className: "flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 px-5 py-3 dark:border-slate-700 bg-slate-50/60 dark:bg-slate-800/40",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "flex items-center gap-1.5",
-							children: [
-								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-									type: "button",
-									onClick: handleSaveAsNew,
-									disabled: !name.trim(),
-									className: "inline-flex items-center gap-1 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-2.5 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 disabled:opacity-40",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Bookmark, { size: 12 }), "另存为新预设"]
-								}),
-								isUserPreset && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-									type: "button",
-									onClick: handleUpdateCurrent,
-									className: "rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-2.5 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100",
-									children: "更新预设"
-								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-									type: "button",
-									onClick: handleDelete,
-									className: "inline-flex items-center gap-1 rounded-lg border border-rose-200 dark:border-rose-900 bg-white dark:bg-slate-800 px-2.5 py-1.5 text-xs font-medium text-rose-600 hover:bg-rose-50",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Trash, { size: 12 }), "删除"]
-								})] }),
-								activeTab && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-									type: "button",
-									onClick: handleSetDefault,
-									disabled: isDefault,
-									className: "inline-flex items-center gap-1 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-2.5 py-1.5 text-xs text-slate-600 dark:text-slate-300 hover:bg-slate-100 disabled:opacity-40",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Star, {
-										size: 12,
-										className: isDefault ? "fill-amber-400 text-amber-500" : ""
-									}), isDefault ? "当前已为默认" : "设为默认"]
-								})
-							]
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "flex items-center gap-2",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-								type: "button",
-								onClick: onClose,
-								className: "rounded-lg border border-slate-300 dark:border-slate-600 px-3 py-1.5 text-xs text-slate-600 dark:text-slate-300 hover:bg-slate-100",
-								children: "取消"
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-								type: "button",
-								onClick: () => {
-									onApply(editingConfig);
-									onClose();
-								},
-								className: "inline-flex items-center gap-1.5 rounded-lg bg-blue-600 px-4 py-1.5 text-xs font-medium text-white hover:bg-blue-700 shadow-xs",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Check, { size: 13 }), "应用此配置"]
-							})]
-						})]
-					})
-				]
-			})
-		});
-	};
+	//#region source/src/components/modal/AIResearchConfigFieldsets.tsx
+	var icons = [
+		ScanSearch,
+		Layers,
+		FileStack
+	];
+	var focusLabel = (key) => text(["abstract", "conclusion"].includes(key) ? "goal-" + key : key);
+	function AIResearchConfigFieldsets({ ctx }) {
+		const { template, templateId, setTemplateId, mode, setMode, focus, setFocus, focusIssue, go } = ctx;
+		return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
+				className: "ar-pair",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", { children: [text("type"), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("select", {
+					value: template.family,
+					onChange: (e) => setTemplateId(e.target.value === "experimental" ? defaultResearchTemplateId : e.target.value),
+					children: [
+						"experimental",
+						"theoretical",
+						"mechanism",
+						"review"
+					].map((key) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", {
+						value: key,
+						children: text(key === "review" ? "review-type" : key)
+					}, key))
+				})] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", { children: [text("template"), template.family === "experimental" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("select", {
+					value: templateId,
+					onChange: (e) => setTemplateId(e.target.value),
+					children: researchTemplates.filter((item) => item.family === template.family).map((item) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", {
+						value: item.id,
+						children: item.name
+					}, item.id))
+				}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+					className: "ar-static",
+					children: template.name
+				})] })]
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("details", {
+				className: "ar-details",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("summary", { children: [
+					text("outline"),
+					" · ",
+					template.name
+				] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", { children: [
+					template.description,
+					" ",
+					template.framework
+				] }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+					className: "ar-chips",
+					children: template.keys.map((key) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: researchSectionDefinitions[key].label }, key))
+				})] })]
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", { children: [
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", { children: text("focus") }),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+					className: "ar-goals",
+					role: "group",
+					"aria-label": text("focus"),
+					children: researchGoals.map((id) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+						"data-goal": id,
+						"aria-pressed": focus === id,
+						onClick: () => setFocus(id),
+						children: focusLabel(id)
+					}, id))
+				}),
+				focusIssue && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "ar-notice",
+					role: "status",
+					children: [focusIssue, /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+						className: "ar-link",
+						onClick: () => go(0),
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowLeft, { size: 14 }), text("go-source")]
+					})]
+				})
+			] }),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", { children: text("depth") }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				className: "ar-depth",
+				role: "group",
+				"aria-label": text("depth"),
+				children: researchDepths.map((id, index) => {
+					const Icon = icons[index];
+					return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+						"data-intensity": id,
+						"aria-pressed": mode === id,
+						onClick: () => setMode(id),
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon, { size: 15 }), text(id)] }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("small", { children: text(id + "-hint") })]
+					}, id);
+				})
+			})] })
+		] });
+	}
 	//#endregion
-	//#region source/src/components/modal/ResearchPresetsPanel.tsx
-	var ResearchPresetsPanel = ({ isOpen, value, onChange }) => {
+	//#region source/src/components/modal/ResearchPromptEditorModal.tsx
+	var styles = builtinResearchPresentations;
+	var layouts = [
+		"mindmap",
+		"logic-right",
+		"org-down"
+	];
+	var chips = [
+		"numbers",
+		"mechanism",
+		"controls",
+		"distinguish",
+		"limits",
+		"terms"
+	];
+	var sameStyle = (a, b) => a?.themeId === b?.themeId && a?.layoutType === b?.layoutType;
+	var sameConfig = (a, b) => a.templateId === b.templateId && a.customPrompt === b.customPrompt && (a.focus || "all") === (b.focus || "all") && sameStyle(a.presentation, b.presentation);
+	function PresetPicker({ store, active, value, select, reset }) {
+		return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", { children: [text("preset-library"), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("select", {
+			value: active,
+			onChange: (e) => {
+				const id = e.target.value;
+				const saved = store.presets.find((p) => p.id === id);
+				const builtin = builtinResearchPrompts.find((p) => p.id === id);
+				if (saved) select(id, saved, saved.name);
+				else if (builtin) select(id, {
+					...value,
+					customPrompt: builtin.text,
+					category: builtin.category
+				}, text("preset-" + id));
+				else reset?.();
+			},
+			children: [
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", {
+					value: "",
+					disabled: !reset,
+					children: text("preset-current")
+				}),
+				builtinResearchPrompts.map((p) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", {
+					value: p.id,
+					children: text("preset-" + p.id)
+				}, p.id)),
+				store.presets.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("optgroup", {
+					label: text("preset-library"),
+					children: store.presets.map((p) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("option", {
+						value: p.id,
+						children: [p.name, p.id === store.defaultId ? " · " + text("preset-default") : ""]
+					}, p.id))
+				})
+			]
+		})] });
+	}
+	function PromptFields({ value, change, expanded = false }) {
+		const style = value.presentation;
+		const id = styles.find((p) => sameStyle(p.value, style))?.id || "custom";
+		const applyStyle = (presentation) => change({
+			...value,
+			presentation
+		});
+		return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", {
+			className: "rp-prompt",
+			children: [
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [text("instructions"), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("small", { children: [
+					value.customPrompt.length,
+					" / ",
+					MAX_RESEARCH_PROMPT_LENGTH,
+					" ",
+					text("chars")
+				] })] }),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("textarea", {
+					rows: expanded ? 6 : 3,
+					maxLength: MAX_RESEARCH_PROMPT_LENGTH,
+					"aria-label": text("instructions"),
+					value: value.customPrompt,
+					onChange: (e) => change({
+						...value,
+						customPrompt: e.target.value
+					})
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("small", { children: text("preset-tip") })
+			]
+		}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+			className: "rp-styles",
+			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", { children: [text("preset-style"), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("select", {
+				value: id,
+				onChange: (e) => {
+					const option = styles.find((p) => p.id === e.target.value);
+					applyStyle(option ? option.value : {
+						themeId: "classic-blue",
+						layoutType: "mindmap"
+					});
+				},
+				children: [styles.map((p) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", {
+					value: p.id,
+					children: text("preset-" + p.id)
+				}, p.id)), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", {
+					value: "custom",
+					children: text("preset-custom")
+				})]
+			})] }), style && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", { children: [text("preset-theme"), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("select", {
+				value: style.themeId,
+				onChange: (e) => applyStyle({
+					...style,
+					themeId: e.target.value
+				}),
+				children: Object.values(THEMES).map((theme) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", {
+					value: theme.id,
+					children: theme.name
+				}, theme.id))
+			})] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", { children: [text("preset-layout"), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("select", {
+				value: style.layoutType,
+				onChange: (e) => applyStyle({
+					...style,
+					layoutType: e.target.value
+				}),
+				children: layouts.map((layout) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", {
+					value: layout,
+					children: text("preset-" + layout)
+				}, layout))
+			})] })] })]
+		})] });
+	}
+	function ResearchPromptEditorModal({ isOpen, value, onClose, onApply }) {
+		const ref = (0, import_react.useRef)(null);
 		const [store, setStore] = (0, import_react.useState)({
 			version: 1,
 			defaultId: "",
 			presets: []
 		});
-		const [selectedId, setSelectedId] = (0, import_react.useState)("");
+		const [draft, setDraft] = (0, import_react.useState)(value);
 		const [name, setName] = (0, import_react.useState)("");
+		const [active, setActive] = (0, import_react.useState)("");
 		const [message, setMessage] = (0, import_react.useState)("");
-		const [failed, setFailed] = (0, import_react.useState)(false);
-		const [isEditorOpen, setIsEditorOpen] = (0, import_react.useState)(false);
-		const run = (action) => {
+		const [error, setError] = (0, import_react.useState)("");
+		const [confirm, setConfirm] = (0, import_react.useState)(false);
+		const selected = store.presets.find((p) => p.id === active);
+		const isDefault = selected && store.defaultId === active;
+		function clear() {
+			setConfirm(false);
+			setError("");
+			setMessage("");
+		}
+		function change(next) {
+			clear();
+			setDraft(next);
+		}
+		function select(id, next, label) {
+			change(next);
+			setActive(id);
+			setName(label);
+		}
+		function run(action) {
+			clear();
 			try {
 				action();
-				setFailed(false);
-			} catch (error) {
-				setFailed(true);
-				setMessage(String(error.message));
+			} catch (err) {
+				setError(err instanceof Error ? err.message : String(err));
 			}
-		};
+		}
 		(0, import_react.useLayoutEffect)(() => {
-			if (!isOpen) return;
+			const dialog = ref.current;
+			if (!isOpen || !dialog) return;
+			const opener = document.activeElement instanceof HTMLElement ? document.activeElement : null;
 			run(() => {
 				const next = ResearchPresetService.read();
 				setStore(next);
-				const preset = next.presets.find((p) => p.id === next.defaultId);
-				setSelectedId(preset?.id || "");
-				setName(preset?.name || "");
-				setMessage("");
-				if (preset) onChange(preset);
+				const match = next.presets.find((p) => sameConfig(p, value));
+				select(match?.id || "", value, match?.name || "");
 			});
+			dialog.showModal();
+			return () => {
+				dialog.close();
+				if (opener?.isConnected) opener.focus({ preventScroll: true });
+			};
 		}, [isOpen]);
-		const activeFocus = value.focus || "all";
-		const handleSelectQuickPrompt = (promptItem) => {
-			onChange({
-				...value,
-				customPrompt: promptItem.text,
-				category: promptItem.category
+		function save(id) {
+			run(() => {
+				const next = ResearchPresetService.save(name, draft, id);
+				setStore(next);
+				setActive(id || next.presets[next.presets.length - 1].id);
+				setName(name.trim());
+				setMessage(text("preset-saved"));
 			});
-			setMessage(`已应用【${promptItem.name}】学术预设提示词。`);
-		};
-		const inputClass = "mt-1 w-full rounded-lg border border-slate-300 bg-white p-2 text-sm dark:border-slate-600 dark:bg-slate-800";
-		const buttonClass = "rounded-lg border border-slate-300 px-3 py-1.5 text-xs disabled:opacity-40 dark:border-slate-600";
-		const presentationId = builtinResearchPresentations.find((p) => JSON.stringify(p.value) === JSON.stringify(value.presentation))?.id || "custom";
-		return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("fieldset", {
-			className: "space-y-3.5 rounded-xl border border-slate-200 p-4 dark:border-slate-700",
+		}
+		if (!isOpen) return null;
+		return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("dialog", {
+			ref,
+			className: "rp-dialog",
+			role: "dialog",
+			"aria-modal": "true",
+			"aria-labelledby": "prompt-editor-title",
+			onCancel: (e) => {
+				e.preventDefault();
+				onClose();
+			},
 			children: [
-				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "flex items-center justify-between",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("legend", {
-						className: "px-1 font-semibold text-slate-900 dark:text-white flex items-center gap-1.5",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Sparkles, {
-							size: 14,
-							className: "text-blue-600 dark:text-blue-400"
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "提示词与呈现预设" })]
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("header", {
+					className: "ar-head",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
+						id: "prompt-editor-title",
+						children: text("preset-title")
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 						type: "button",
-						onClick: () => setIsEditorOpen(true),
-						className: "inline-flex items-center gap-1.5 rounded-lg border border-blue-200 dark:border-blue-800 bg-blue-50 dark:bg-blue-950/40 px-2.5 py-1 text-xs font-medium text-blue-700 dark:text-blue-300 hover:bg-blue-100 transition-colors shadow-xs",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SlidersVertical, { size: 13 }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "打开可编辑视窗 / 预设工作台" })]
-					})]
-				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-					className: "text-xs leading-5 text-slate-500",
-					children: "快捷点击下方功能属性卡片可直观切换专属提示词；点击右上角工作台可全屏编辑或自定义保存。"
-				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-					className: "text-xs font-semibold text-slate-700 dark:text-slate-300 block mb-1.5",
-					children: "学术功能属性快速切换："
-				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-					className: "grid grid-cols-2 sm:grid-cols-4 gap-2",
-					children: builtinResearchPrompts.map((p) => {
-						const isSelected = value.customPrompt === p.text || value.focus === p.focus && !value.customPrompt && !p.text;
-						return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-							type: "button",
-							onClick: () => handleSelectQuickPrompt(p),
-							className: `p-2 rounded-xl text-left border transition-all text-xs flex flex-col justify-between ${isSelected ? "border-blue-500 bg-blue-50/80 dark:bg-blue-950/60 dark:border-blue-700 text-blue-900 dark:text-blue-200 shadow-xs ring-1 ring-blue-400/50" : "border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800/60 text-slate-700 dark:text-slate-300"}`,
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "flex items-center justify-between gap-1 mb-1",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-									className: "font-medium truncate",
-									children: p.name
-								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-									className: "text-[10px] px-1 py-0.2 rounded bg-slate-100 dark:bg-slate-800 text-slate-500",
-									children: p.badge
-								})]
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-								className: "text-[10px] text-slate-400 line-clamp-1 leading-tight",
-								children: p.description
-							})]
-						}, p.id);
-					})
-				})] }),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [
-					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "flex items-center justify-between mb-1",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
-							className: "block text-xs font-medium text-slate-700 dark:text-slate-300",
-							children: "当前生效的补充提示词（可直接在下方编辑微调）"
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-							type: "button",
-							onClick: () => setIsEditorOpen(true),
-							className: "text-[11px] text-blue-600 hover:underline dark:text-blue-400 inline-flex items-center gap-1",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(PenLine, { size: 11 }), "在工作台中编辑"]
-						})]
-					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("textarea", {
-						"aria-label": "补充提示词",
-						rows: 3,
-						maxLength: MAX_RESEARCH_PROMPT_LENGTH,
-						value: value.customPrompt,
-						onChange: (e) => onChange({
-							...value,
-							customPrompt: e.target.value
-						}),
-						className: inputClass,
-						placeholder: "例如：重点分析材料体系、温度依赖和对照实验，保留数值、单位与原文线索。"
-					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "mt-1 flex items-center justify-between text-xs text-slate-500",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [
-							value.customPrompt.length,
-							"/",
-							MAX_RESEARCH_PROMPT_LENGTH,
-							" 字符。提示词随资料发送给模型。"
-						] }), activeFocus !== "all" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-							className: "text-blue-600 dark:text-blue-400 font-medium",
-							children: ["当前重点侧重：", builtinResearchPrompts.find((p) => p.focus === activeFocus)?.name || activeFocus]
-						})]
-					})
-				] }),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "grid gap-3 sm:grid-cols-2 pt-1 border-t border-slate-200 dark:border-slate-700",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", {
-						className: "block text-xs",
-						children: ["我的预设", /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("select", {
-							"aria-label": "我的导图预设",
-							className: inputClass,
-							value: selectedId,
-							onChange: (e) => run(() => {
-								const next = ResearchPresetService.read();
-								setStore(next);
-								const preset = next.presets.find((p) => p.id === e.target.value);
-								setSelectedId(preset?.id || "");
-								setName(preset?.name || "");
-								setMessage("");
-								if (preset) onChange(preset);
-							}),
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", {
-								value: "",
-								children: "本次自定义"
-							}), store.presets.map((p) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("option", {
-								value: p.id,
-								children: [p.name, store.defaultId === p.id ? "（默认）" : ""]
-							}, p.id))]
-						})]
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", {
-						className: "block text-xs",
-						children: ["呈现模板", /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("select", {
-							"aria-label": "呈现模板",
-							className: inputClass,
-							value: presentationId,
-							onChange: (e) => {
-								const chosen = builtinResearchPresentations.find((p) => p.id === e.target.value);
-								onChange({
-									...value,
-									presentation: chosen ? chosen.value : {
-										themeId: "classic-blue",
-										layoutType: "mindmap"
-									}
-								});
-							},
-							children: [builtinResearchPresentations.map((p) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", {
-								value: p.id,
-								children: p.name
-							}, p.id)), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", {
-								value: "custom",
-								children: "自选主题与布局"
-							})]
-						})]
-					})]
-				}),
-				value.presentation && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "grid gap-3 sm:grid-cols-2",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", {
-						className: "text-xs",
-						children: ["主题", /* @__PURE__ */ (0, import_jsx_runtime.jsx)("select", {
-							"aria-label": "预设主题",
-							className: inputClass,
-							value: value.presentation.themeId,
-							onChange: (e) => onChange({
-								...value,
-								presentation: {
-									...value.presentation,
-									themeId: e.target.value
-								}
-							}),
-							children: Object.values(THEMES).map((theme) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", {
-								value: theme.id,
-								children: theme.name
-							}, theme.id))
-						})]
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", {
-						className: "text-xs",
-						children: ["布局", /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("select", {
-							"aria-label": "预设布局",
-							className: inputClass,
-							value: value.presentation.layoutType,
-							onChange: (e) => onChange({
-								...value,
-								presentation: {
-									...value.presentation,
-									layoutType: e.target.value
-								}
-							}),
-							children: [
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", {
-									value: "mindmap",
-									children: "双侧思维导图"
-								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", {
-									value: "logic-right",
-									children: "向右逻辑图"
-								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", {
-									value: "org-down",
-									children: "向下层级图"
-								})
-							]
-						})]
+						className: "ar-close",
+						"aria-label": text("close"),
+						onClick: onClose,
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(X, { size: 18 })
 					})]
 				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "flex flex-wrap items-center gap-2 pt-1",
+					className: "rp-panel rp-body",
 					children: [
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
-							"aria-label": "预设名称",
-							maxLength: 60,
-							value: name,
-							onChange: (e) => setName(e.target.value),
-							className: "rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs dark:border-slate-600 dark:bg-slate-800 flex-1 min-w-[140px]",
-							placeholder: "另存预设名称..."
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "rp-tools",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(PresetPicker, {
+								store,
+								active,
+								value: draft,
+								select,
+								reset: () => select("", value, "")
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								className: "ar-link",
+								onClick: () => select("", value, ""),
+								children: text("preset-reset")
+							})]
 						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-							type: "button",
-							className: buttonClass,
-							disabled: !name.trim(),
-							onClick: () => run(() => {
-								const next = ResearchPresetService.save(name, value);
-								setStore(next);
-								setSelectedId(next.presets[next.presets.length - 1].id);
-								setMessage("已另存为新预设。");
-							}),
-							children: "另存为新预设"
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "rp-styles",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", { children: [text("preset-name"), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+								value: name,
+								maxLength: 60,
+								onChange: (e) => {
+									clear();
+									setName(e.target.value);
+								}
+							})] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", { children: [text("focus"), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("select", {
+								value: draft.focus || "all",
+								onChange: (e) => change({
+									...draft,
+									focus: e.target.value
+								}),
+								children: researchGoals.map((id) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", {
+									value: id,
+									children: focusLabel(id)
+								}, id))
+							})] })]
 						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-							type: "button",
-							className: buttonClass,
-							disabled: !selectedId || !name.trim(),
-							onClick: () => run(() => {
-								setStore(ResearchPresetService.save(name, value, selectedId));
-								setMessage("已更新预设。");
-							}),
-							children: "更新所选预设"
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(PromptFields, {
+							value: draft,
+							change,
+							expanded: true
 						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-							type: "button",
-							className: buttonClass,
-							disabled: !selectedId,
-							onClick: () => run(() => {
-								setStore(ResearchPresetService.setDefault(selectedId));
-								setMessage("下次打开分析窗口时自动载入已保存的默认预设。");
-							}),
-							children: "设为默认"
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+							role: "group",
+							className: "rp-chips",
+							"aria-label": text("preset-chips"),
+							children: PROMPT_CHIPS.map((chip, i) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+								type: "button",
+								onClick: () => {
+									const next = [draft.customPrompt.trimEnd(), chip].filter(Boolean).join("\n");
+									if (next.length > 6e3) {
+										clear();
+										setError(text("preset-limit"));
+										return;
+									}
+									change({
+										...draft,
+										customPrompt: next
+									});
+								},
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Plus, { size: 12 }), text("preset-" + chips[i])]
+							}, chip))
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "rp-commands",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								disabled: !name.trim(),
+								onClick: () => save(),
+								children: text("preset-save")
+							}), selected && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+									type: "button",
+									disabled: !name.trim(),
+									onClick: () => save(active),
+									children: text("preset-update")
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+									type: "button",
+									"aria-pressed": !!isDefault,
+									onClick: () => run(() => {
+										setStore(ResearchPresetService.setDefault(isDefault ? "" : active));
+										setMessage(text("preset-saved"));
+									}),
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Star, { size: 14 }), text(isDefault ? "preset-unset" : "preset-set")]
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+									type: "button",
+									className: "rp-remove",
+									onClick: () => {
+										if (!confirm) {
+											setConfirm(true);
+											return;
+										}
+										run(() => {
+											setStore(ResearchPresetService.remove(active));
+											setActive("");
+											setMessage(text("preset-removed"));
+										});
+									},
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Trash, { size: 14 }), text(confirm ? "preset-confirm" : "preset-delete")]
+								})
+							] })]
+						}),
+						(message || error) && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+							role: error ? "alert" : "status",
+							children: error || message
 						})
 					]
 				}),
-				message && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-					role: failed ? "alert" : "status",
-					className: failed ? "text-xs text-red-600" : "text-xs text-emerald-700 dark:text-emerald-400",
-					children: message
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("footer", {
+					className: "ar-foot",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+						type: "button",
+						className: "ar-secondary",
+						onClick: onClose,
+						children: text("cancel")
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+						type: "button",
+						className: "ar-primary",
+						onClick: () => {
+							onApply(draft);
+							onClose();
+						},
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Check, { size: 15 }), text("preset-apply")]
+					})]
+				})
+			]
+		});
+	}
+	//#endregion
+	//#region source/src/components/modal/ResearchPresetsPanel.tsx
+	function ResearchPresetsPanel({ isOpen, value, onChange }) {
+		const [store, setStore] = (0, import_react.useState)({
+			version: 1,
+			defaultId: "",
+			presets: []
+		});
+		const [error, setError] = (0, import_react.useState)("");
+		const [editing, setEditing] = (0, import_react.useState)(false);
+		const opened = (0, import_react.useRef)(false);
+		const refresh = (initialize = false) => {
+			try {
+				const next = ResearchPresetService.read();
+				setStore(next);
+				setError("");
+				const saved = next.presets.find((p) => p.id === next.defaultId);
+				if (initialize && saved && sameConfig(value, defaultResearchPresetConfig())) onChange(saved);
+			} catch (err) {
+				setError(err instanceof Error ? err.message : String(err));
+			}
+		};
+		(0, import_react.useLayoutEffect)(() => {
+			if (!isOpen) {
+				opened.current = false;
+				setEditing(false);
+				return;
+			}
+			if (!opened.current) {
+				opened.current = true;
+				refresh(true);
+			}
+		}, [isOpen]);
+		const selected = store.presets.find((p) => sameConfig(p, value));
+		const builtin = builtinResearchPrompts.find((p) => p.text === value.customPrompt);
+		return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
+			className: "rp-panel",
+			children: [
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "rp-tools",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(PresetPicker, {
+						store,
+						active: selected?.id || builtin?.id || "",
+						value,
+						select: (_, next) => onChange(next)
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+						type: "button",
+						className: "ar-link",
+						"aria-haspopup": "dialog",
+						onClick: () => setEditing(true),
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SlidersHorizontal, { size: 15 }), text("preset-manage")]
+					})]
 				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ResearchPromptEditorModal, {
-					isOpen: isEditorOpen,
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(PromptFields, {
 					value,
-					onClose: () => setIsEditorOpen(false),
-					onApply: (newConfig) => {
-						onChange(newConfig);
-						setMessage(`已应用预设配置。`);
+					change: onChange
+				}),
+				error && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+					role: "alert",
+					children: error
+				}),
+				editing && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ResearchPromptEditorModal, {
+					isOpen: true,
+					value,
+					onApply: onChange,
+					onClose: () => {
+						setEditing(false);
+						refresh();
 					}
 				})
 			]
 		});
-	};
-	//#endregion
-	//#region source/src/components/modal/aiResearchModalUtils.ts
-	var getProgressPercent = (progress) => progress && Number.isFinite(progress.total) && Number.isFinite(progress.completed) && progress.total > 0 ? Math.min(100, Math.max(0, Math.round(progress.completed / progress.total * 100))) : null;
-	var getLiveStatus = (stage, progress, error) => stage === "preparing" ? "正在整理所选论文资料，尚未向模型发送内容。" : stage === "running" ? progress?.phase || "正在分析论文。" : stage === "saving" ? "分析结果已生成，正在保存可编辑草稿。" : stage === "error" ? `分析失败：${error || "请检查设置后重试。"}` : "论文资料已准备，请确认发送范围后开始分析。";
-	/**
-	* A focus may only emphasise material that was actually read and sent. The
-	* host enforces the same rule; the UI mirrors it so impossible states cannot
-	* be selected. Returns '' when available, otherwise the reason.
-	*/
-	var focusUnavailableReason = (focus, readingMode, pdfSent) => {
-		if ([
-			"methods",
-			"results",
-			"discussion"
-		].includes(focus)) return readingMode === "full" && pdfSent ? "" : "需读取并发送 PDF 全文";
-		if (focus === "conclusion") return [
-			"conclusion",
-			"key-sections",
-			"full"
-		].includes(readingMode || "") && pdfSent ? "" : "需读取结论或全文";
-		return "";
-	};
+	}
 	//#endregion
 	//#region source/src/components/modal/useAIResearchModal.ts
 	var useAIResearchModal = ({ appearance, isOpen, stage, preview, progress, error, onStart, onRetry, onCancel, onClose, onRefresh, onSettings }) => {
@@ -34682,53 +35301,72 @@ ${renderOutline(root, "    ")}  </body>
 			comments: false
 		});
 		const scope = preview?.sourceScope;
-		const isAbstractMode = preview?.readingMode === "abstract";
-		const hasPdfAttachment = Boolean(scope?.pdfAttachmentCount && scope.pdfAttachmentCount > 0);
-		const pdfAvailable = Boolean(scope?.pdfCharacters && scope.pdfCharacters > 0 || preview?.sourceCharacters?.pdf && preview.sourceCharacters.pdf > 0);
-		const sourceRows = [
-			{
-				key: "abstract",
-				label: "摘要",
-				available: Boolean(scope?.hasAbstract || preview?.abstractText),
-				hint: Boolean(scope?.hasAbstract || preview?.abstractText) ? void 0 : "文献摘要为空"
-			},
-			{
-				key: "pdf",
-				label: "PDF 正文 / 节选",
-				available: pdfAvailable,
-				hint: pdfAvailable ? void 0 : hasPdfAttachment && isAbstractMode ? "聚焦摘要模式未载入正文" : hasPdfAttachment ? "PDF 未提取到可分析文字" : "文献无本地 PDF 附件",
-				canSwitchToPdf: !pdfAvailable && hasPdfAttachment && isAbstractMode
-			},
-			{
-				key: "notes",
-				label: `Zotero 笔记（${scope?.noteCount || 0} 条）`,
-				available: Boolean(scope?.noteCount),
-				hint: scope?.noteCount ? void 0 : "文献暂无笔记"
-			},
-			{
-				key: "highlights",
-				label: `批注划线（${scope?.highlightCount || 0} 条）`,
-				available: Boolean(scope?.highlightCount),
-				hint: scope?.highlightCount ? void 0 : "暂无高亮划线"
-			},
-			{
-				key: "comments",
-				label: `读者评论（${scope?.commentCount || 0} 条）`,
-				available: Boolean(scope?.commentCount),
-				hint: scope?.commentCount ? void 0 : "暂无批注评论"
-			}
-		];
-		const enabledSources = {
-			abstract: sources.abstract && Boolean(scope?.hasAbstract || preview?.abstractText),
-			pdf: sources.pdf && Boolean(scope?.pdfCharacters && scope.pdfCharacters > 0 || preview?.sourceCharacters?.pdf && preview.sourceCharacters.pdf > 0),
-			notes: sources.notes && Boolean(scope?.noteCount),
-			highlights: sources.highlights && Boolean(scope?.highlightCount),
-			comments: sources.comments && Boolean(scope?.commentCount)
-		};
-		const selectedCharacters = sourceRows.reduce((sum, row) => sum + (enabledSources[row.key] ? preview?.sourceCharacters?.[row.key] || 0 : 0), 0);
-		const hasSelectedContent = Object.values(enabledSources).some(Boolean);
+		const [step, setStep] = (0, import_react.useState)(0);
+		const [draftDirty, setDraftDirty] = (0, import_react.useState)(false);
+		const scrollRef = import_react.useRef(null);
+		const sourceRows = researchSources.map((key) => ({
+			key,
+			label: text(key),
+			count: {
+				abstract: 0,
+				pdf: 0,
+				notes: scope?.noteCount,
+				highlights: scope?.highlightCount,
+				comments: scope?.commentCount
+			}[key],
+			characters: preview?.sourceCharacters?.[key] || 0,
+			available: (preview?.sourceCharacters?.[key] || 0) > 0
+		}));
+		const enabledSources = selectedResearchSources(sources, preview?.sourceCharacters || {});
+		const selectedCharacters = sourceRows.reduce((sum, row) => sum + (enabledSources[row.key] ? row.characters : 0), 0);
+		const hasSelectedContent = selectedCharacters > 0;
 		const hasAvailableContent = sourceRows.some((row) => row.available);
-		const emptySourceMessage = preview?.readingMode === "abstract" ? "当前为“聚焦摘要”模式。该条目的摘要字段为空，且本次未能从 PDF 提取文字。可在下方粘贴补充摘要或改选全文。" : scope?.sectionStatus?.missing.length ? "当前范围未提取到可分析的文字，所选章节未可靠识别。可以选择其他读取范围。" : "当前范围没有可分析的资料。请检查所选文献及关联 PDF 是否已下载、有可提取的文字。";
+		const focusIssue = focusUnavailableReason(focus, preview?.readingMode, enabledSources.pdf, enabledSources.abstract, scope?.sectionStatus?.missing);
+		const canPlan = hasSelectedContent && !abstractEditor;
+		const canReview = canPlan && !focusIssue;
+		const canSend = canReview && !!selectedModel?.available && !!preview && step === 2 && (stage === "ready" || stage === "error");
+		const calls = mode === "deep" && enabledSources.pdf && preview?.readingMode === "full" ? preview.deepCalls : 1;
+		const confirmAbstract = () => {
+			if (!validAbstractDraft || !preview) return;
+			setSources((s) => ({
+				...s,
+				abstract: true
+			}));
+			onRefresh("abstract", {
+				preparedId: preview.preparedId,
+				text: abstractDraft.trim()
+			});
+		};
+		const updateDraft = (value) => {
+			setDraftDirty(true);
+			setAbstractDraft(value);
+		};
+		const reload = (next = readingMode) => {
+			if (!preview) {
+				onRefresh(next);
+				return;
+			}
+			const keep = next === "abstract" && preview.readingMode === "abstract" && ["pdf-selected", "manual"].includes(scope?.abstractSource || "") && preview.abstractText;
+			if (next !== preview.readingMode) {
+				if (["manual", "pdf-selected"].includes(scope?.abstractSource || "")) setDraftDirty(true);
+				setStep(0);
+				setSources((s) => ({
+					...s,
+					pdf: next === "abstract" ? s.pdf : true,
+					abstract: next === "abstract" ? true : s.abstract
+				}));
+			}
+			onRefresh(next, keep ? {
+				preparedId: preview.preparedId,
+				text: keep
+			} : void 0);
+		};
+		const go = (next) => {
+			if (next === 0 || next === 1 && canPlan || next === 2 && canReview) setStep(next);
+		};
+		const submit = () => {
+			if (canSend) (stage === "error" ? onRetry : onStart)(mode, enabledSources, modelSelection);
+		};
 		const busy = stage === "preparing" || stage === "running" || stage === "saving";
 		const progressPercent = getProgressPercent(progress);
 		const liveStatus = getLiveStatus(stage, progress, error);
@@ -34737,11 +35375,18 @@ ${renderOutline(root, "    ")}  </body>
 		const previewPaperRef = import_react.useRef("");
 		import_react.useLayoutEffect(() => {
 			if (preview?.preparedId) {
-				setAbstractEditor(false);
-				setAbstractDraft(preview.abstractText || "");
 				setExcerptSelection("");
 				const samePaper = previewPaperRef.current === preview.zoteroUri;
 				previewPaperRef.current = preview.zoteroUri;
+				const applied = preview.abstractText && abstractDraft.trim() === preview.abstractText.trim();
+				if (!samePaper || !draftDirty || applied) {
+					setAbstractDraft(preview.abstractText || "");
+					setDraftDirty(false);
+				}
+				const empty = !sourceRows.some((row) => row.available && (samePaper ? sources[row.key] : ["abstract", "pdf"].includes(row.key)));
+				setAbstractEditor(!hasAvailableContent && preview.readingMode === "abstract");
+				if (!samePaper || empty) setStep(0);
+				else if (focusIssue && step > 1) setStep(1);
 				if (!samePaper) setSources({
 					abstract: true,
 					pdf: true,
@@ -34750,8 +35395,8 @@ ${renderOutline(root, "    ")}  </body>
 					comments: false
 				});
 				setReadingMode(preview.readingMode);
-				const model = samePaper && preview.models.find((entry) => entry.entryId === modelEntryId && entry.available) || preview.models.find((entry) => entry.entryId === preview.defaultModelEntryId && entry.available);
-				setModelEntryId(model?.entryId || preview.defaultModelEntryId);
+				const model = samePaper && modelEntryId ? preview.models.find((entry) => entry.entryId === modelEntryId && entry.available) : preview.models.find((entry) => entry.entryId === preview.defaultModelEntryId && entry.available);
+				setModelEntryId(model?.entryId || "");
 				if (!samePaper || model?.entryId !== modelEntryId || !model?.reasoningSupported || !model.reasoningOptions.some((option) => option.id === reasoningLevel)) setReasoningLevel("default");
 			}
 		}, [preview?.preparedId]);
@@ -34765,23 +35410,30 @@ ${renderOutline(root, "    ")}  </body>
 		import_react.useLayoutEffect(() => {
 			if (!isOpen || !dialogRef.current) return;
 			const active = document.activeElement;
+			if (scrollRef.current) scrollRef.current.scrollTop = 0;
 			const controls = focusableControls();
 			if (!active || !dialogRef.current.contains(active) || !controls.includes(active)) (controls[0] || dialogRef.current).focus();
 		}, [
 			isOpen,
 			stage,
-			abstractEditor
+			step
 		]);
 		import_react.useEffect(() => {
 			if (!isOpen) return;
 			const onKeyDown = (event) => {
+				const inner = dialogRef.current?.querySelector("[role=\"dialog\"]");
+				if (event.isComposing) return;
 				if (event.key === "Escape") {
 					event.preventDefault();
 					event.stopPropagation();
+					if (inner) {
+						inner.querySelector("button[aria-label]")?.click();
+						return;
+					}
 					if (stage !== "saving") (busy ? onCancel : onClose)();
 				} else if (event.key === "Tab") {
 					event.stopPropagation();
-					const controls = focusableControls();
+					const controls = focusableControls().filter((n) => !inner || inner.contains(n));
 					if (!controls.length) {
 						event.preventDefault();
 						dialogRef.current?.focus();
@@ -34857,7 +35509,19 @@ ${renderOutline(root, "    ")}  </body>
 			selectedCharacters,
 			hasSelectedContent,
 			hasAvailableContent,
-			emptySourceMessage,
+			step,
+			go,
+			confirmAbstract,
+			updateDraft,
+			draftDirty,
+			reload,
+			submit,
+			calls,
+			scrollRef,
+			focusIssue,
+			canPlan,
+			canReview,
+			canSend,
 			busy,
 			progressPercent,
 			liveStatus,
@@ -34866,649 +35530,367 @@ ${renderOutline(root, "    ")}  </body>
 	};
 	//#endregion
 	//#region source/src/components/modal/AIResearchPreviewCard.tsx
-	var AIResearchPreviewCard = ({ ctx }) => {
-		const { preview, scope } = ctx;
-		if (!preview) return null;
-		return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-			className: "rounded-xl border border-blue-200/80 bg-blue-50/30 p-4 dark:border-blue-900/60 dark:bg-blue-950/20",
+	function AIResearchPreviewCard({ ctx }) {
+		const { preview, scope: s, step, reload } = ctx;
+		if (!preview || !s) return null;
+		const missing = s.sectionStatus?.missing || [];
+		const omitted = (s.omittedNotes || 0) + (s.omittedAnnotations || 0);
+		const errors = (s.noteReadErrors || 0) + (s.annotationReadErrors || 0);
+		const trimmed = !!(s.abstractTruncated || s.trimmedNotes || s.trimmedHighlights || s.trimmedComments || s.pdfTruncated && preview.readingMode === "full");
+		const warning = omitted > 0 || errors > 0 || trimmed || missing.length > 0 && (s.hasAbstract || !!s.pdfCharacters);
+		const hasDetails = step === 0 && (warning || s.hasAbstract || !!s.pdfCharacters || !!s.pdfAttachmentCount) || step === 2 && warning;
+		return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+			className: "ar-paper",
 			children: [
-				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "flex items-start gap-2.5 font-bold text-slate-900 dark:text-white",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(BookOpen, {
-						size: 18,
-						className: "mt-0.5 shrink-0 text-blue-600 dark:text-blue-400"
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-						className: "break-words leading-snug",
-						children: preview.title
-					})]
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FileText, { size: 18 }),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("b", {
+					title: preview.title,
+					children: preview.title
 				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "mt-3 grid gap-x-4 gap-y-2 text-xs sm:grid-cols-2",
-					children: [
-						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "flex items-center gap-1.5 text-slate-700 dark:text-slate-300",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-								className: "font-medium text-slate-500 dark:text-slate-400",
-								children: "摘要："
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: scope?.hasAbstract ? scope.abstractSource === "pdf" ? "已从 PDF 提取" : scope.abstractSource === "pdf-selected" ? "已选取 PDF 摘要" : scope.abstractSource === "manual" ? "已补充，来源待核对" : "本次可用" : scope?.paperHasAbstract ? "未纳入当前范围" : "该条目摘要为空" })]
-						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "flex items-center gap-1.5 text-slate-700 dark:text-slate-300",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-								className: "font-medium text-slate-500 dark:text-slate-400",
-								children: "PDF："
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-								className: "truncate",
-								children: scope?.pdfState
-							})]
-						}),
-						scope?.pdfAttachmentTitle && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "min-w-0 break-words sm:col-span-2 text-slate-600 dark:text-slate-400 text-[11px]",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-								className: "font-medium text-slate-500 dark:text-slate-400",
-								children: "关联附件："
-							}), scope.pdfAttachmentTitle]
-						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "flex items-center gap-1.5 text-slate-700 dark:text-slate-300",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-								className: "font-medium text-slate-500 dark:text-slate-400",
-								children: "Zotero 笔记："
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [
-								scope?.noteCount || 0,
-								" 条",
-								scope?.omittedNotes ? `，另有 ${scope.omittedNotes} 条未纳入` : ""
-							] })]
-						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "flex items-center gap-1.5 text-slate-700 dark:text-slate-300",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-								className: "font-medium text-slate-500 dark:text-slate-400",
-								children: "批注划线："
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [
-								scope?.annotationCount || 0,
-								" 条",
-								scope?.omittedAnnotations ? `，另有 ${scope.omittedAnnotations} 条未纳入` : ""
-							] })]
-						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "sm:col-span-2 text-slate-500 dark:text-slate-400 text-[11px] pt-1.5 border-t border-blue-100/70 dark:border-blue-900/50 flex flex-wrap items-center justify-between gap-1",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: ["归档位置：", preview.archiveState] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [
-								"本次预计：约 ",
-								preview.estimatedCharacters.toLocaleString(),
-								" 字符（PDF 纳入 ",
-								scope?.pdfCharacters || 0,
-								" 字）"
-							] })]
-						})
-					]
-				}),
-				Boolean(scope?.sectionStatus?.missing.length) && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
-					role: "status",
-					className: "mt-3 text-xs text-amber-700 dark:text-amber-300",
-					children: [
-						"未可靠识别：",
-						scope?.sectionStatus?.missing.map((section) => ({
-							abstract: "摘要",
-							introduction: "引言",
-							conclusion: "结论"
-						})[section] || section).join("、"),
-						"。这些部分未发送；可改选其他范围。"
-					]
-				}),
-				scope && Boolean(scope.abstractTruncated || scope.trimmedNotes || scope.trimmedHighlights || scope.trimmedComments) && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
-					className: "mt-3 text-xs text-amber-700 dark:text-amber-300",
-					children: [
-						"长内容已截取：",
-						[
-							scope.abstractTruncated ? "摘要" : "",
-							scope.trimmedNotes ? `${scope.trimmedNotes} 条笔记` : "",
-							scope.trimmedHighlights ? `${scope.trimmedHighlights} 条划线` : "",
-							scope.trimmedComments ? `${scope.trimmedComments} 条评论` : ""
-						].filter(Boolean).join("、"),
-						"。请对照原始资料核验。"
-					]
-				}),
-				scope && Boolean(scope.noteReadErrors || scope.annotationReadErrors) && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
-					className: "mt-3 text-xs text-amber-700 dark:text-amber-300",
-					children: [
-						"读取异常：笔记 ",
-						scope.noteReadErrors || 0,
-						" 处，批注 ",
-						scope.annotationReadErrors || 0,
-						" 处；受影响的内容未进入本次预览。"
-					]
-				}),
-				scope?.pdfTruncated && Boolean(scope.pdfCharacters) && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-					className: "mt-3 text-xs text-amber-700 dark:text-amber-300",
-					children: "PDF 超出读取范围或已跨区间采样；导图会标注资料不完整。"
+				step === 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+					type: "button",
+					className: "ar-link",
+					onClick: () => reload(),
+					title: text("refresh"),
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(RefreshCw, { size: 14 }), text("refresh")]
 				})
 			]
-		});
-	};
-	//#endregion
-	//#region source/src/components/modal/AIResearchConfigFieldsets.tsx
-	var FOCUS_CARDS = [
-		{
-			id: "all",
-			label: "全文综合研读",
-			desc: "系统平衡覆盖全部分支",
-			icon: "🌟"
-		},
-		{
-			id: "methods",
-			label: "方法与实验设计",
-			desc: "重点剖析材料/参数/对照/复现",
-			icon: "🔬"
-		},
-		{
-			id: "discussion",
-			label: "讨论与深度机理",
-			desc: "深入分析因果推导/竞争解释",
-			icon: "💡"
-		},
-		{
-			id: "results",
-			label: "数据与关键发现",
-			desc: "提炼直接观测/定量基准指标",
-			icon: "📊"
-		},
-		{
-			id: "conclusion",
-			label: "结论与学术贡献",
-			desc: "总结核心结论/局限与展望",
-			icon: "🎯"
-		},
-		{
-			id: "abstract",
-			label: "摘要与主旨速览",
-			desc: "极速概览痛点/方案/最高主张",
-			icon: "📝"
-		}
-	];
-	var AIResearchConfigFieldsets = ({ ctx }) => {
-		const { preview, stage, busy, template, templateId, setTemplateId, preset, setPreset, generatedAppearance, modelEntryId, setModelEntryId, setReasoningLevel, modelSelection, selectedModel, enabledSources } = ctx;
-		if (!preview) return null;
-		return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [(stage === "ready" || stage === "error") && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("fieldset", {
-			className: "space-y-3.5 rounded-xl border border-slate-200 p-4 dark:border-slate-700",
-			children: [
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("legend", {
-					className: "px-1 font-semibold text-slate-900 dark:text-white",
-					children: "分析框架与内容组织"
-				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "grid gap-3 sm:grid-cols-2",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", {
-						className: "block text-xs",
-						children: ["论文类型", /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("select", {
-							"aria-label": "论文分析框架",
-							value: template.family,
-							disabled: busy,
-							onChange: (event) => setTemplateId(event.target.value === "experimental" ? defaultResearchTemplateId : event.target.value),
-							className: "mt-1.5 w-full rounded-lg border border-slate-300 bg-white p-2 text-xs sm:text-sm dark:border-slate-600 dark:bg-slate-800",
-							children: [
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", {
-									value: "experimental",
-									children: "实验研究"
-								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", {
-									value: "theoretical",
-									children: "理论与计算"
-								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", {
-									value: "mechanism",
-									children: "机理辨析"
-								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", {
-									value: "review",
-									children: "综述与对比"
-								})
-							]
-						})]
-					}), template.family === "experimental" ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", {
-						className: "block text-xs",
-						children: ["实验论文内容模板", /* @__PURE__ */ (0, import_jsx_runtime.jsx)("select", {
-							"aria-label": "实验论文内容模板",
-							value: templateId,
-							disabled: busy,
-							onChange: (event) => setTemplateId(event.target.value),
-							className: "mt-1.5 w-full rounded-lg border border-slate-300 bg-white p-2 text-xs sm:text-sm dark:border-slate-600 dark:bg-slate-800",
-							children: researchTemplates.filter((entry) => entry.family === "experimental").map((entry) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", {
-								value: entry.id,
-								children: entry.name
-							}, entry.id))
-						})]
-					}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-						className: "flex flex-col justify-end text-xs text-slate-500 pb-1",
-						children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: ["框架风格：", template.style === "story" ? "主线叙事 · 重点突出" : "标准多维结构"] })
-					})]
-				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
-					className: "text-xs leading-5 text-slate-500",
-					children: [
-						template.description,
-						" ",
-						template.framework
-					]
-				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-					className: "flex flex-wrap gap-1.5",
-					"aria-label": "导图内容范围",
-					children: template.keys.map((key) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-						className: "rounded bg-slate-100 px-2 py-1 text-xs dark:bg-slate-800",
-						children: researchSectionDefinitions[key].label
-					}, key))
-				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "pt-2 border-t border-slate-200 dark:border-slate-700",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "flex items-center justify-between mb-1.5",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", {
-							className: "text-xs font-semibold text-slate-900 dark:text-white flex items-center gap-1.5",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Target, {
-								size: 14,
-								className: "text-blue-600 dark:text-blue-400"
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "AI 重点分析侧重（在发送资料中重点剖析目标章节）" })]
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-							className: "text-[11px] text-slate-400",
-							children: "即使发送全文，AI 也会根据侧重优先展开该模块"
-						})]
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-						className: "grid grid-cols-2 sm:grid-cols-3 gap-2",
-						children: FOCUS_CARDS.map((item) => {
-							const isSelected = (preset.focus || "all") === item.id;
-							const reason = focusUnavailableReason(item.id, preview.readingMode, enabledSources.pdf);
-							const isUnavailable = Boolean(reason);
-							return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-								type: "button",
-								disabled: busy || isUnavailable,
-								title: reason || item.desc,
-								onClick: () => {
-									if (isUnavailable) return;
-									setPreset((current) => ({
-										...current,
-										focus: item.id
-									}));
-								},
-								className: `p-2 rounded-xl text-left border transition-all text-xs flex flex-col justify-between ${isUnavailable ? "opacity-40 cursor-not-allowed border-dashed border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30 text-slate-400" : isSelected ? "border-blue-500 bg-blue-50 dark:bg-blue-950/60 dark:border-blue-700 text-blue-900 dark:text-blue-200 shadow-xs ring-1 ring-blue-400/40" : "border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800/60 text-slate-700 dark:text-slate-300"}`,
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									className: "flex items-center gap-1.5 font-medium mb-0.5",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: item.icon }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-										className: "truncate",
-										children: item.label
-									})]
-								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-									className: "text-[10px] text-slate-400 leading-tight",
-									children: isUnavailable ? reason : item.desc
-								})]
-							}, item.id);
-						})
-					})]
-				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "text-[11px] text-slate-400 pt-1 flex items-center justify-between",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [
-						"导图生成外观：",
-						getTheme(generatedAppearance.themeId).name,
-						" · ",
-						generatedAppearance.layoutType === "logic-right" ? "向右逻辑图" : generatedAppearance.layoutType === "org-down" ? "向下层级图" : "双侧思维导图"
-					] }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: template.style === "story" ? "五条主线 · 核心发现直接出图" : `${template.keys.length} 个结构分支` })]
-				})
-			]
-		}), (stage === "ready" || stage === "error") && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("fieldset", {
-			className: "space-y-3 rounded-xl border border-slate-200 p-4 dark:border-slate-700",
-			children: [
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("legend", {
-					className: "px-1 font-semibold text-slate-900 dark:text-white",
-					children: "本次使用的模型"
-				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "grid gap-3 sm:grid-cols-2",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", {
-						className: "block text-xs",
-						children: ["llm-for-zotero 已配置模型", /* @__PURE__ */ (0, import_jsx_runtime.jsx)("select", {
-							"aria-label": "本次分析模型",
-							value: modelEntryId,
-							disabled: busy,
-							onChange: (event) => {
-								setModelEntryId(event.target.value);
-								setReasoningLevel("default");
-							},
-							className: "mt-1.5 w-full rounded-lg border border-slate-300 bg-white p-2 text-xs sm:text-sm dark:border-slate-600 dark:bg-slate-800",
-							children: preview.models?.map((entry) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("option", {
-								value: entry.entryId,
-								disabled: !entry.available,
-								children: [
-									entry.model,
-									entry.host ? ` · ${entry.host}` : "",
-									entry.available ? "" : "（暂不支持）"
-								]
-							}, entry.entryId))
-						})]
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", {
-						className: "block text-xs",
-						children: ["推理强度", /* @__PURE__ */ (0, import_jsx_runtime.jsx)("select", {
-							"aria-label": "本次推理强度",
-							value: modelSelection.reasoningLevel,
-							disabled: busy || !selectedModel?.reasoningSupported,
-							onChange: (event) => setReasoningLevel(event.target.value),
-							className: "mt-1.5 w-full rounded-lg border border-slate-300 bg-white p-2 text-xs sm:text-sm disabled:opacity-50 dark:border-slate-600 dark:bg-slate-800",
-							children: (selectedModel?.reasoningOptions || [{
-								id: "default",
-								label: "模型默认"
-							}]).map((option) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", {
-								value: option.id,
-								children: option.label
-							}, option.id))
-						})]
-					})]
-				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
-					className: "text-xs leading-5 text-slate-500",
-					children: ["仅影响本次分析。", selectedModel?.reasoningOptionsSource === "llm-for-zotero-profile" ? "选项来自该模型在 llm-for-zotero 中的能力配置，参数由该插件发送。" : !selectedModel?.reasoningSupported ? "该模型未启用推理强度选择。" : "推理参数由 llm-for-zotero 按模型能力映射；其公开接口未提供完整强度列表，部分选项可能采用模型默认值。"]
-				})
-			]
+		}), hasDetails && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("details", {
+			className: "ar-details",
+			"data-partial": warning,
+			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("summary", { children: warning ? text("partial") : text("source-more") }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [
+				s.pdfAttachmentTitle && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: s.pdfAttachmentTitle }),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: s.pdfState }),
+				missing.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", { children: [
+					text("missing"),
+					" · ",
+					missing.map(text).join(" / ")
+				] }),
+				trimmed && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: text("trim") }),
+				omitted > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", { children: [
+					text("omitted"),
+					" · ",
+					omitted
+				] }),
+				errors > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", { children: [
+					text("read-errors"),
+					" · ",
+					errors
+				] }),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: preview.archiveState })
+			] })]
 		})] });
-	};
+	}
 	//#endregion
 	//#region source/src/components/modal/AIResearchSourcesFieldset.tsx
-	var AIResearchSourcesFieldset = ({ ctx }) => {
-		const { preview, stage, sourceRows, sources, setSources, busy, hasSelectedContent, enabledSources, selectedCharacters, scope, abstractEditor, setAbstractEditor, captureExcerptSelection, excerptSelection, setAbstractDraft, abstractDraft, validAbstractDraft, onRefresh, emptySourceMessage, hasAvailableContent } = ctx;
-		if (!preview) return null;
-		return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_jsx_runtime.Fragment, { children: (stage === "ready" || stage === "error") && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("fieldset", {
-			className: "rounded-xl border border-slate-200 p-4 dark:border-slate-700",
-			children: [
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("legend", {
-					className: "px-1 font-semibold text-slate-900 dark:text-white",
-					children: "本次发送的资料"
-				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-					className: "mb-3 text-xs text-slate-500 dark:text-slate-400",
-					children: "勾选要发送给模型的内容。未勾选的来源不会发送，也不参与引文核对。"
-				}),
+	function AIResearchSourcesFieldset({ ctx }) {
+		const { preview, scope, sources, sourceRows, setSources, abstractEditor, setAbstractEditor, abstractDraft, updateDraft, draftDirty, excerptSelection, captureExcerptSelection, reload, readingMode, hasAvailableContent, hasSelectedContent } = ctx;
+		if (!preview || !scope) return null;
+		const hasPdf = !!scope.pdfAttachmentCount;
+		const abstractMode = readingMode === "abstract";
+		const origin = {
+			manual: "manual",
+			pdf: "from-pdf",
+			zotero: "from-item",
+			"pdf-selected": "from-selection",
+			none: ""
+		}[scope.abstractSource || "none"];
+		const recover = !scope.hasAbstract && !scope.pdfCharacters;
+		const showEditor = abstractEditor || draftDirty;
+		const emptyHelp = !hasPdf ? "no-pdf" : scope.pdfState.includes("尚未下载") ? "not-downloaded" : scope.sectionStatus?.missing?.length && !abstractMode ? "no-match" : "local-help";
+		return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", { children: [
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", { children: text("scope") }),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-					className: "grid gap-2.5 sm:grid-cols-2",
-					children: sourceRows.map(({ key, label, available, hint }) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-						className: "flex flex-col gap-0.5",
-						children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", {
-							className: "flex items-center gap-2 text-xs",
-							children: [
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
-									type: "checkbox",
-									checked: available && sources[key],
-									disabled: !available || busy,
-									onChange: (event) => setSources((current) => ({
-										...current,
-										[key]: event.target.checked
-									}))
-								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-									className: !available ? "text-slate-400 dark:text-slate-500" : "text-slate-700 dark:text-slate-200",
-									children: key === "abstract" && scope?.abstractSource === "manual" ? "摘要（待核对）" : key === "abstract" && scope?.abstractSource === "pdf-selected" ? "摘要（已选 PDF 片段）" : label
-								}),
-								hint && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-									className: "text-[11px] text-slate-400 dark:text-slate-500",
-									children: [
-										"（",
-										hint,
-										"）"
-									]
-								})
-							]
-						})
-					}, key))
+					className: "ar-modes",
+					role: "group",
+					"aria-label": text("scope"),
+					children: AI_READING_MODES.map((id) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+						type: "button",
+						"data-scope": id,
+						"aria-pressed": readingMode === id,
+						onClick: () => {
+							if (id !== readingMode) reload(id);
+						},
+						children: text(id)
+					}, id))
 				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-					role: "status",
-					"aria-live": "polite",
-					className: "mt-3 rounded-lg bg-slate-50 px-3 py-2 text-xs leading-5 text-slate-600 dark:bg-slate-800 dark:text-slate-300",
-					children: hasSelectedContent ? `当前将发送 ${Object.values(enabledSources).filter(Boolean).length} 类资料，约 ${selectedCharacters.toLocaleString()} 字符；未勾选的来源不会发送给模型。` : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "flex flex-wrap items-center justify-between gap-2",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-							className: "font-medium text-amber-700 dark:text-amber-300",
-							children: "当前未勾选任何资料；请至少勾选一种已有内容的来源。"
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "flex items-center gap-1.5",
-							children: [Boolean(scope?.hasAbstract || preview?.abstractText) && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-								type: "button",
-								onClick: () => setSources((s) => ({
-									...s,
-									abstract: true
-								})),
-								className: "rounded bg-blue-600 px-2.5 py-1 text-xs font-medium text-white hover:bg-blue-700 transition-colors",
-								children: "恢复勾选摘要"
-							}), Boolean(scope?.pdfAttachmentCount) && preview.readingMode === "abstract" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-								type: "button",
-								onClick: () => onRefresh("full"),
-								className: "rounded border border-blue-400 bg-white px-2.5 py-1 text-xs font-medium text-blue-700 hover:bg-blue-50 dark:bg-slate-800 dark:text-blue-300 transition-colors",
-								children: "切换为全文精读"
-							})]
+				readingMode === "key-sections" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: text("section-hint") })
+			] }),
+			recover && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "ar-hint",
+				children: [
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", { children: text(abstractMode ? "no-text" : "missing-source") }),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: text(emptyHelp) }),
+					hasAvailableContent && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: text("scope-notes") }),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "ar-inline",
+						children: [hasPdf && readingMode !== "full" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+							className: "ar-link",
+							onClick: () => reload("full"),
+							children: [text("read-full"), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowRight, { size: 14 })]
+						}), !abstractMode && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							className: "ar-link",
+							onClick: () => reload("abstract"),
+							children: text("add")
 						})]
 					})
-				}),
-				hasSelectedContent && preview.readingMode === "abstract" && Boolean(scope?.pdfAttachmentCount) && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "mt-2.5 flex items-center justify-between rounded-lg border border-blue-200/70 bg-blue-50/60 px-3 py-2 text-xs text-blue-900 dark:border-blue-800/50 dark:bg-blue-950/30 dark:text-blue-200",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-						className: "flex items-center gap-1.5",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "📄" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "检测到本地 PDF 附件。如需深入研读实验与机理：" })]
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "flex shrink-0 items-center gap-1.5",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-							type: "button",
-							onClick: () => onRefresh("key-sections"),
-							className: "rounded border border-blue-300 bg-white px-2 py-0.5 text-xs font-medium text-blue-700 hover:bg-blue-50 dark:border-blue-700 dark:bg-slate-800 dark:text-blue-300",
-							children: "摘要＋引言＋结论"
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-							type: "button",
-							onClick: () => onRefresh("full"),
-							className: "rounded border border-blue-300 bg-white px-2 py-0.5 text-xs font-medium text-blue-700 hover:bg-blue-50 dark:border-blue-700 dark:bg-slate-800 dark:text-blue-300",
-							children: "全文精读"
-						})]
-					})]
-				}),
-				preview.readingMode === "abstract" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "mt-3 space-y-2",
+				]
+			}),
+			hasAvailableContent && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "ar-title",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", { children: text("send-list") }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("small", { children: hasSelectedContent ? ctx.selectedCharacters.toLocaleString() + " " + text("chars") : text("check-one") })]
+			}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				className: "ar-sources",
+				children: sourceRows.filter((r) => r.available).map((r) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", {
+					"data-picked": sources[r.key],
 					children: [
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+							type: "checkbox",
+							checked: sources[r.key],
+							"data-source": r.key,
+							onChange: (e) => {
+								const checked = e.currentTarget.checked;
+								setSources((s) => ({
+									...s,
+									[r.key]: checked
+								}));
+							}
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [
+							r.label,
+							r.count ? " · " + r.count : "",
+							r.key === "abstract" && origin && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("small", { children: text(origin) })
+						] }),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("small", { children: [
+							r.characters.toLocaleString(),
+							" ",
+							text("chars")
+						] })
+					]
+				}, r.key))
+			})] }),
+			abstractMode && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", { children: [!abstractEditor && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+				type: "button",
+				className: "ar-link",
+				onClick: () => setAbstractEditor(true),
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ClipboardPenLine, { size: 15 }), text(draftDirty ? "retain" : scope.hasAbstract ? "edit" : preview.abstractExcerpt ? "select" : "add")]
+			}), abstractEditor && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "ar-compose",
+				children: [
+					preview.abstractExcerpt && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("details", {
+						className: "ar-details",
+						open: !scope.hasAbstract || void 0,
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("summary", { children: text("select") }),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: text("excerpt") }),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("textarea", {
+								readOnly: true,
+								value: preview.abstractExcerpt,
+								"aria-label": text("excerpt"),
+								onSelect: captureExcerptSelection,
+								onMouseUp: captureExcerptSelection,
+								onKeyUp: captureExcerptSelection
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								disabled: !excerptSelection.trim(),
+								className: "ar-link",
+								onClick: () => updateDraft(excerptSelection.trim()),
+								children: text("use-text")
+							})
+						]
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", {
+						className: "ar-title",
+						htmlFor: "ar-abstract",
+						children: [text("draft"), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("small", { children: [abstractDraft.trim().length.toLocaleString(), " / 12,000"] })]
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("textarea", {
+						id: "ar-abstract",
+						value: abstractDraft,
+						maxLength: 12e3,
+						placeholder: text("draft-hint"),
+						onChange: (event) => updateDraft(event.target.value)
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						className: "ar-inline",
+						children: hasAvailableContent && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 							type: "button",
-							"aria-expanded": abstractEditor,
-							onClick: () => setAbstractEditor((current) => !current),
-							className: "rounded-lg border border-blue-300 px-3 py-2 text-xs text-blue-700 dark:text-blue-300",
-							children: scope?.hasAbstract ? "核对／修改本次摘要" : "选择／补充摘要"
-						}),
-						!scope?.hasAbstract && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-							className: "text-xs leading-5 text-amber-700 dark:text-amber-300",
-							children: "PDF 没有摘要标题时可能无法自动识别。可选取下方 PDF 前页中的摘要段落，或粘贴摘要；确认后即可勾选“摘要”。"
-						}),
-						abstractEditor && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							"aria-label": "摘要选择编辑器",
-							className: "space-y-3 rounded-lg border border-blue-200 bg-blue-50/40 p-3 dark:border-blue-800 dark:bg-blue-950/20",
-							children: [
-								preview.abstractExcerpt && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", {
-									className: "block text-xs",
-									children: ["PDF 前页文字（仅在本地显示，选中摘要段落后点击下方按钮）", /* @__PURE__ */ (0, import_jsx_runtime.jsx)("textarea", {
-										"aria-label": "PDF 前页文字",
-										readOnly: true,
-										value: preview.abstractExcerpt,
-										onSelect: captureExcerptSelection,
-										onMouseUp: captureExcerptSelection,
-										onKeyUp: captureExcerptSelection,
-										className: "mt-2 h-40 w-full resize-y rounded-lg border border-slate-300 bg-white p-2 text-xs leading-5 dark:border-slate-600 dark:bg-slate-800"
-									})]
-								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-									type: "button",
-									disabled: !excerptSelection.trim(),
-									onClick: () => setAbstractDraft(excerptSelection.trim()),
-									className: "rounded-lg border border-blue-300 px-3 py-2 text-xs text-blue-700 disabled:opacity-50 dark:text-blue-300",
-									children: "使用选中文字"
-								})] }),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", {
-									className: "block text-xs",
-									children: ["本次摘要（可粘贴或修正；请只保留摘要正文）", /* @__PURE__ */ (0, import_jsx_runtime.jsx)("textarea", {
-										"aria-label": "本次摘要正文",
-										value: abstractDraft,
-										maxLength: 12e3,
-										onChange: (event) => setAbstractDraft(event.target.value),
-										className: "mt-2 h-36 w-full resize-y rounded-lg border border-slate-300 bg-white p-2 text-xs leading-5 dark:border-slate-600 dark:bg-slate-800"
-									})]
-								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
-									className: "text-xs leading-5 text-slate-500",
-									children: [abstractDraft.trim().length, " 字符，需 50～12000 字符。此操作只设置本次输入；不会修改 Zotero 条目。未匹配本地原文的粘贴内容会标为待核验。"]
-								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-									type: "button",
-									disabled: !validAbstractDraft || busy,
-									onClick: () => {
-										setSources((current) => ({
-											...current,
-											abstract: true
-										}));
-										onRefresh("abstract", {
-											preparedId: preview.preparedId,
-											text: abstractDraft.trim()
-										});
-									},
-									className: "rounded-lg bg-blue-600 px-3 py-2 text-xs text-white disabled:opacity-50",
-									children: "确认使用摘要"
-								})
-							]
+							className: "ar-link",
+							onClick: () => setAbstractEditor(false),
+							children: text("keep")
 						})
-					]
-				}),
-				(!hasAvailableContent || preview.readingMode === "abstract" && !scope?.hasAbstract) && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					role: "alert",
-					"aria-label": "无可选资料",
-					className: "mt-3 space-y-2 rounded-lg bg-amber-50 p-3 text-xs leading-5 text-amber-800 dark:bg-amber-950/40 dark:text-amber-200",
-					children: [
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: emptySourceMessage }),
-						Boolean(scope?.pdfAttachmentCount) && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", { children: [
-							"该文献有 ",
-							scope?.pdfAttachmentCount,
-							" 个 PDF 附件。可明确改选其他范围并重新准备；只发送该范围内的资料。"
-						] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "flex flex-wrap gap-2",
-							children: [preview.readingMode !== "key-sections" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-								type: "button",
-								onClick: () => onRefresh("key-sections"),
-								className: "rounded-lg border border-amber-300 bg-white px-3 py-2 text-xs dark:border-amber-700 dark:bg-slate-800",
-								children: "读取摘要＋引言＋结论"
-							}), preview.readingMode !== "full" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-								type: "button",
-								onClick: () => onRefresh("full"),
-								className: "rounded-lg border border-amber-300 bg-white px-3 py-2 text-xs dark:border-amber-700 dark:bg-slate-800",
-								children: "读取全文 PDF"
-							})]
-						})] }),
-						scope?.paperHasAbstract && preview.readingMode !== "abstract" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-							type: "button",
-							onClick: () => onRefresh("abstract"),
-							className: "rounded-lg border border-amber-300 bg-white px-3 py-2 text-xs dark:border-amber-700 dark:bg-slate-800",
-							children: "改为读取摘要"
-						}),
-						!scope?.pdfAttachmentCount && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: "请在 Zotero 检查是否选中了正确文献，为该条目添加 PDF 或补充摘要后重新读取。" })
-					]
-				})
-			]
-		}) });
-	};
+					})
+				]
+			})] }),
+			!abstractMode && showEditor && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+				className: "ar-link",
+				onClick: () => reload("abstract"),
+				children: text("retain")
+			})
+		] });
+	}
 	//#endregion
 	//#region source/src/components/modal/AIResearchTrailingPanel.tsx
-	var AIResearchTrailingPanel = ({ ctx }) => {
-		const { preview, stage, mode, setMode, busy, selectedModel, modelSelection, selectedCharacters } = ctx;
+	function AIResearchTrailingPanel({ ctx }) {
+		const { preview, enabledSources, selectedModel, modelEntryId, setModelEntryId, modelSelection, setReasoningLevel, mode, generatedAppearance, template, focus, selectedCharacters, sourceRows, calls, onSettings, reload } = ctx;
 		if (!preview) return null;
-		return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [(stage === "ready" || stage === "error") && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("fieldset", {
-			className: "space-y-3 rounded-xl border border-slate-200 p-4 dark:border-slate-700",
-			children: [
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("legend", {
-					className: "px-1 font-semibold text-slate-900 dark:text-white",
-					children: "分析强度 / 复杂度"
-				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-					className: "grid gap-2 sm:grid-cols-3",
-					children: [
-						{
-							value: "quick",
-							label: "⚡ 简要快速",
-							badge: "速览",
-							desc: "3~4 核心分支 · 精炼主干要点，去除繁杂铺垫与次要参数，极速生成。"
-						},
-						{
-							value: "standard",
-							label: "⚖️ 中等复杂度",
-							badge: "推荐",
-							desc: "5~6 标准分支 · 平衡学术框架，兼顾研究背景、方法与关键结论。"
-						},
-						{
-							value: "deep",
-							label: "🔬 详细深析",
-							badge: "深度",
-							desc: "全景多层级 · 深入量化实验指标、因果机理链条与局限展望。"
-						}
-					].map((item) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
-						className: `flex cursor-pointer flex-col justify-between rounded-xl border p-3 transition-colors ${mode === item.value ? "border-blue-500 bg-blue-50/80 shadow-sm dark:border-blue-500 dark:bg-blue-950/40" : "border-slate-200 hover:border-slate-300 dark:border-slate-700 dark:hover:border-slate-600"}`,
-						children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "flex items-center justify-between",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "flex items-center gap-2",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
-									type: "radio",
-									name: "ai-research-mode",
-									value: item.value,
-									checked: mode === item.value,
-									disabled: busy,
-									onChange: () => setMode(item.value),
-									className: "text-blue-600 focus:ring-blue-500"
-								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-									className: "font-semibold text-xs sm:text-sm text-slate-900 dark:text-white",
-									children: item.label
-								})]
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-								className: "rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-medium text-slate-600 dark:bg-slate-800 dark:text-slate-300",
-								children: item.badge
-							})]
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-							className: "mt-2 text-xs leading-4 text-slate-500 dark:text-slate-400",
-							children: item.desc
-						})] })
-					}, item.value))
-				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-					className: "text-xs text-slate-500 dark:text-slate-400",
-					children: "分析强度精准控制提示词与导图细化粒度；结合上方“文章读取范围与焦点”实现灵活多维度的深度研究。"
-				})
-			]
-		}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-			className: "rounded-xl bg-slate-50 p-3 text-xs leading-5 dark:bg-slate-800",
-			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: "flex items-center gap-2 font-semibold",
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ShieldCheck, { size: 15 }), "数据与费用"]
-			}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
-				className: "mt-1",
+		const selectModel = (id) => {
+			setModelEntryId(id);
+			setReasoningLevel("default");
+		};
+		const models = preview.models.filter((m) => m.available);
+		const target = selectedModel?.local ? text("on-device") : selectedModel?.host || preview.endpointHost;
+		const reasoning = selectedModel?.reasoningOptions?.length ? selectedModel.reasoningOptions : [{
+			id: "default",
+			label: text("default")
+		}];
+		return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "ar-title",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("h3", { children: [
+					text("destination"),
+					" ",
+					target && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [" · ", target] })
+				] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "ar-inline",
+					children: [models.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+						type: "button",
+						className: "ar-link",
+						onClick: onSettings,
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Settings2, { size: 15 }), text("model-settings")]
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+						type: "button",
+						className: "ar-link",
+						"data-recheck": "",
+						onClick: () => reload(),
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(RefreshCw, { size: 14 }), text("recheck")]
+					})]
+				})]
+			}), !models.length ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "ar-hint",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", { children: text("no-model") }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: text("setup") })]
+			}) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "ar-pair",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", { children: [text("model"), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("select", {
+					"aria-label": text("model"),
+					value: modelEntryId,
+					onChange: (e) => selectModel(e.target.value),
+					children: [!selectedModel && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", {
+						value: "",
+						disabled: true,
+						children: text("model")
+					}), preview.models.map((model) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("option", {
+						disabled: !model.available,
+						value: model.entryId,
+						children: [model.model, model.host ? " · " + model.host : ""]
+					}, model.entryId))]
+				})] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", { children: [text("reasoning"), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("select", {
+					value: modelSelection.reasoningLevel,
+					disabled: !selectedModel?.reasoningSupported,
+					onChange: (e) => setReasoningLevel(e.target.value),
+					children: reasoning.map((opt) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", {
+						value: opt.id,
+						children: opt.label
+					}, opt.id))
+				})] })]
+			})] }),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
+				className: "ar-receipt",
 				children: [
-					"开始后将通过 llm-for-zotero 向 ",
-					selectedModel?.local ? "本机模型" : selectedModel?.host || preview.endpointHost,
-					"（",
-					selectedModel?.model || preview.model,
-					"，推理强度：",
-					modelSelection.reasoningLevel,
-					"）发送资料， 本次选中资料约 ",
-					selectedCharacters.toLocaleString(),
-					" 字符",
-					mode === "quick" ? "（简要模式将精炼节选）" : "",
-					"。调用记录由 llm-for-zotero 管理；实际 token、费用和耗时由模型服务决定。 仅有短引文与指定资料片段匹配的判断会标为“原文支持”，仍需回到原文核对。 PDF、笔记、批注划线和批注评论会分别编号；评论只作为读者材料。"
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "ar-title",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("h3", { children: [
+							text("source-total"),
+							" · ",
+							selectedCharacters.toLocaleString(),
+							" ",
+							text("chars")
+						] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("strong", { children: [
+							text("calls"),
+							" ",
+							calls,
+							" ",
+							text("times")
+						] })]
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						className: "ar-chips",
+						children: sourceRows.filter((r) => enabledSources[r.key]).map((r) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+							"data-included": r.key,
+							children: [
+								r.label,
+								" · ",
+								r.characters.toLocaleString()
+							]
+						}, r.key))
+					}),
+					enabledSources.abstract && preview.abstractText && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("details", {
+						className: "ar-details",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("summary", { children: text("check-abstract") }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+							className: "ar-prompt",
+							children: preview.abstractText
+						})]
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: text("paper-info") }),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", { children: [
+						text("excluded"),
+						" · ",
+						sourceRows.filter((r) => !enabledSources[r.key]).map((r) => r.label).join(" / ") || "—"
+					] }),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", { children: [
+						template.name,
+						" · ",
+						focusLabel(focus),
+						" · ",
+						text(mode),
+						" · ",
+						getTheme(generatedAppearance.themeId).name
+					] }),
+					modelSelection.customPrompt?.trim() && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("details", {
+						className: "ar-details",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("summary", { children: text("instructions") }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+							className: "ar-prompt",
+							children: modelSelection.customPrompt
+						})]
+					})
 				]
-			})]
-		})] });
-	};
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "ar-disclosure",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ShieldCheck, { size: 17 }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("b", { children: text("via") }),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: text("review-note") }),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: text("result") })
+				] })]
+			})
+		] });
+	}
 	//#endregion
 	//#region source/src/components/modal/AIResearchModal.tsx
+	var steps = [
+		"step-source",
+		"step-plan",
+		"step-review"
+	];
 	var AIResearchModal = (props) => {
 		const ctx = useAIResearchModal(props);
-		const { isOpen, stage, busy, liveStatus, dialogRef, readingMode, setReadingMode, onRefresh, preview, progress, progressPercent, error, onSettings, onStart, onRetry, onCancel, onClose, mode, enabledSources, modelSelection, abstractEditor, hasSelectedContent, selectedModel, preset, setPreset } = ctx;
+		const { isOpen, stage, busy, liveStatus, dialogRef, scrollRef, preview, progress, progressPercent, error, onCancel, onClose, preset, setPreset, step, go, canPlan, canReview, canSend, submit, abstractEditor, confirmAbstract, validAbstractDraft, reload, selectedModel, onSettings } = ctx;
 		if (!isOpen) return null;
+		const saving = stage === "saving";
+		const saveError = stage === "save-error";
+		const running = stage === "running";
+		const sending = step === 2;
+		const close = busy ? onCancel : onClose;
+		const editing = step === 0 && abstractEditor;
+		const needsModel = sending && !preview?.models.some((model) => model.available);
+		const back = step === 0 ? close : () => go(step - 1);
+		const advance = !preview ? () => reload() : editing ? confirmAbstract : needsModel ? onSettings : sending ? submit : () => go(step + 1);
+		const disabled = !preview ? false : editing ? !validAbstractDraft : needsModel ? false : sending ? !canSend : step === 0 ? !canPlan : !canReview;
+		const action = !preview ? "retry" : editing ? "apply" : needsModel ? "model-settings" : sending ? stage === "error" ? "retry-send" : "start" : step === 0 ? "choose" : "review";
 		return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-			className: "fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/55 p-3 sm:p-6",
+			className: "ar-backdrop",
 			role: "presentation",
 			children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
 				ref: dialogRef,
@@ -35518,7 +35900,7 @@ ${renderOutline(root, "    ")}  </body>
 				"aria-labelledby": "ai-research-title",
 				"aria-describedby": "ai-research-live-status",
 				"aria-busy": busy,
-				className: "flex max-h-[min(800px,94vh)] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl dark:border-slate-700 dark:bg-slate-900",
+				className: "ar-dialog",
 				children: [
 					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 						id: "ai-research-live-status",
@@ -35528,225 +35910,131 @@ ${renderOutline(root, "    ")}  </body>
 						children: liveStatus
 					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("header", {
-						className: "flex items-start justify-between gap-4 border-b border-slate-200 px-5 py-3.5 dark:border-slate-700",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "flex items-center gap-2 text-blue-600 dark:text-blue-400",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Sparkles, { size: 16 }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-								className: "text-xs font-semibold",
-								children: "Zotero 论文研究导图"
-							})]
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
-							id: "ai-research-title",
-							className: "mt-0.5 text-base sm:text-lg font-bold text-slate-900 dark:text-white",
-							children: stage === "preparing" ? "正在整理论文资料" : stage === "running" ? "正在分析论文" : stage === "saving" ? "正在保存草稿" : stage === "error" ? "分析尚未完成" : "确认分析范围与参数"
-						})] }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-							type: "button",
-							onClick: busy && stage !== "saving" ? onCancel : onClose,
-							disabled: stage === "saving",
-							"aria-label": busy ? "取消分析" : "关闭",
-							className: "rounded-lg p-2 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800",
-							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(X, { size: 18 })
-						})]
-					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "shrink-0 border-b border-slate-200 bg-slate-50/70 px-5 py-3 dark:border-slate-700 dark:bg-slate-800/40",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", {
-							className: "block text-xs font-semibold text-slate-900 dark:text-white",
-							children: ["文章读取范围与分析焦点", /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("select", {
-								"aria-label": "文章读取范围",
-								value: readingMode,
-								disabled: busy,
-								onChange: (event) => {
-									const value = event.target.value;
-									setReadingMode(value);
-									onRefresh(value);
-								},
-								className: "mt-1 w-full rounded-lg border border-slate-300 bg-white p-2 text-xs sm:text-sm font-normal dark:border-slate-600 dark:bg-slate-800",
-								children: [
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", {
-										value: "abstract",
-										children: "聚焦摘要 · 核心贡献与主旨（极速轻量，未载入 PDF 正文）"
-									}),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", {
-										value: "introduction",
-										children: "聚焦引言 · 研究动机与问题缺口"
-									}),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", {
-										value: "conclusion",
-										children: "聚焦结论 · 核心成果与局限展望"
-									}),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", {
-										value: "key-sections",
-										children: "核心框架 · 摘要＋引言＋结论（推荐 · 深度适中）"
-									}),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", {
-										value: "full",
-										children: "全文综合 · 系统精读与完整复现（详析 PDF 全文证据）"
-									})
-								]
-							})]
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-							className: "mt-1 text-[11px] leading-4 text-slate-500",
-							children: "提示词结合读取范围智能聚焦分析焦点；可在下方选择本次具体发送给模型的资料子集。"
-						})]
-					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "min-h-0 space-y-4 overflow-y-auto px-5 py-5 text-sm text-slate-700 dark:text-slate-200",
+						className: "ar-head",
 						children: [
-							stage === "preparing" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "flex items-center gap-3 rounded-xl bg-blue-50 p-4 dark:bg-blue-950/40",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(LoaderCircle, {
-									className: "animate-spin text-blue-600",
-									size: 19
-								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "正在本机整理所选范围的资料；仅摘要优先读取条目摘要，缺失时在 PDF 前几页定位摘要。此阶段不向模型发送资料。" })]
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								className: "ar-icon",
+								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Sparkles, { size: 19 })
 							}),
-							preview && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(AIResearchPreviewCard, { ctx }),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(AIResearchSourcesFieldset, { ctx }),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(AIResearchConfigFieldsets, { ctx }),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(AIResearchTrailingPanel, { ctx }),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-									hidden: stage !== "ready" && stage !== "error",
-									children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("details", {
-										className: "group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30 overflow-hidden transition-colors",
-										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("summary", {
-											className: "flex cursor-pointer select-none items-center justify-between px-4 py-3 hover:bg-slate-100/60 dark:hover:bg-slate-800/60 text-xs font-semibold text-slate-800 dark:text-slate-200",
-											children: [
-												/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-													className: "flex items-center gap-2",
-													children: [
-														/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SlidersHorizontal, {
-															size: 14,
-															className: "text-slate-500 dark:text-slate-400"
-														}),
-														/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "提示词与导图风格进阶定制" }),
-														preset.focus && preset.focus !== "all" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-															className: "text-[10px] px-1.5 py-0.5 rounded-md bg-blue-100 dark:bg-blue-900/60 text-blue-700 dark:text-blue-300 font-medium",
-															children: ["侧重：", builtinResearchPrompts.find((p) => p.focus === preset.focus)?.name || preset.focus]
-														}),
-														/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-															className: "font-normal text-[11px] text-slate-400 dark:text-slate-500",
-															children: "（可选 · 切换预设与提示词工作台）"
-														})
-													]
-												}),
-												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-													className: "text-[11px] font-normal text-blue-600 dark:text-blue-400 group-open:hidden",
-													children: "展开定制 ▾"
-												}),
-												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-													className: "text-[11px] font-normal text-blue-600 dark:text-blue-400 hidden group-open:inline",
-													children: "收起定制 ▴"
-												})
-											]
-										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-											className: "p-4 pt-3 border-t border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900",
-											children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ResearchPresetsPanel, {
-												isOpen,
-												value: preset,
-												onChange: setPreset
-											})
-										})]
-									})
-								})
-							] }),
-							stage === "running" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								role: "status",
-								"aria-live": "polite",
-								className: "flex items-center gap-3 rounded-xl bg-blue-50 p-4 dark:bg-blue-950/40",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(LoaderCircle, {
-									className: "shrink-0 animate-spin text-blue-600",
-									size: 19
-								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									className: "min-w-0 flex-1",
-									children: [
-										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", { children: progress?.phase || "正在联系模型服务" }),
-										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-											className: "mt-1 text-xs",
-											children: [progress ? `${progress.completed} / ${progress.total} 步完成` : "准备请求中", "。 取消会中止当前请求；已发送的请求可能由模型服务计费。"]
-										}),
-										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-											role: "progressbar",
-											"aria-label": "论文分析进度",
-											"aria-valuemin": 0,
-											"aria-valuemax": 100,
-											"aria-valuenow": progressPercent === null ? void 0 : progressPercent,
-											"aria-valuetext": progressPercent === null ? "正在准备分析进度" : `${progressPercent}%`,
-											className: "mt-3 h-2 overflow-hidden rounded-full bg-blue-100 dark:bg-blue-900/60",
-											children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-												className: `h-full rounded-full bg-blue-600 transition-all ${progressPercent === null ? "w-1/3 animate-pulse" : ""}`,
-												style: progressPercent === null ? void 0 : { width: `${progressPercent}%` }
-											})
-										})
-									]
-								})]
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
+								id: "ai-research-title",
+								children: text("title")
 							}),
-							stage === "saving" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								role: "status",
-								"aria-live": "polite",
-								className: "flex items-center gap-3 rounded-xl bg-blue-50 p-4 dark:bg-blue-950/40",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(LoaderCircle, {
-									className: "animate-spin text-blue-600",
-									size: 19
-								}), "正在把可编辑草稿保存到本机。保存完成后可在画布审阅，再归档至 Zotero。"]
+							!running && !saving && !saveError && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+								className: "ar-safe",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ShieldCheck, { size: 15 }), text("local")]
 							}),
-							stage === "error" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								role: "alert",
-								className: "flex items-start gap-2 rounded-xl bg-amber-50 p-4 text-amber-800 dark:bg-amber-950/40 dark:text-amber-200",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircleAlert, {
-									size: 18,
-									className: "shrink-0"
-								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: error })]
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								"aria-label": text(busy ? "cancel" : "close"),
+								disabled: saving,
+								className: "ar-close",
+								onClick: close,
+								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(X, { size: 18 })
 							})
 						]
 					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("footer", {
-						className: "flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 px-5 py-3.5 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/20",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "flex flex-wrap items-center gap-1.5",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-								type: "button",
-								onClick: onSettings,
-								disabled: busy,
-								className: "inline-flex items-center gap-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-2.5 py-1.5 text-xs text-slate-600 hover:bg-slate-100 disabled:opacity-50 dark:text-slate-300 dark:hover:bg-slate-700 shadow-xs",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Settings, { size: 13 }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "模型服务设置" })]
-							}), preview && !busy && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-								type: "button",
-								onClick: () => onRefresh(readingMode),
-								className: "inline-flex items-center gap-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-2.5 py-1.5 text-xs text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-700 shadow-xs",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(RotateCw, { size: 13 }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "重新读取资料" })]
-							})]
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "flex gap-2",
+					!busy && !saveError && preview && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("nav", {
+						className: "ar-steps",
+						"aria-label": text("form"),
+						children: steps.map((item, i) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+							type: "button",
+							"data-step": i,
+							"aria-current": i === step ? "step" : void 0,
+							"data-done": i < step,
+							disabled: i > step && (i === 1 ? !canPlan : !canReview || step === 0),
+							onClick: () => go(i),
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: i < step ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Check, { size: 14 }) : i + 1 }), text(item)]
+						}, item))
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						className: "ar-body",
+						ref: scrollRef,
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "ar-content",
 							children: [
-								stage === "ready" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-									type: "button",
-									onClick: () => onStart(mode, enabledSources, modelSelection),
-									disabled: abstractEditor || !hasSelectedContent || !selectedModel?.available,
-									className: "inline-flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-2 font-semibold text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50 shadow-xs transition-colors",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircleCheck, { size: 16 }), "开始分析"]
+								busy && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "ar-progress",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(LoaderCircle, {
+										size: 24,
+										className: "animate-spin"
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", { children: running ? progress?.phase || text("running") : text(saving ? "saving" : "loading") }),
+										running && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+											role: "progressbar",
+											"aria-label": text("progress"),
+											"aria-valuemin": 0,
+											"aria-valuemax": 100,
+											"aria-valuenow": progressPercent ?? void 0,
+											children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+												style: { width: (progressPercent ?? 30) + "%" },
+												className: progressPercent === null ? "animate-pulse" : ""
+											})
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: text(running ? "running-note" : saving ? "saved-note" : "secure") })
+									] })]
 								}),
-								stage === "error" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-									type: "button",
-									onClick: () => onRetry(mode, enabledSources, modelSelection),
-									disabled: abstractEditor || Boolean(preview) && (!hasSelectedContent || !selectedModel?.available),
-									className: "rounded-lg bg-blue-600 px-4 py-2 font-semibold text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50 shadow-xs",
-									children: "重试"
+								saveError && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									role: "alert",
+									className: "ar-notice",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircleAlert, { size: 18 }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("b", { children: text("save-error") }),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: error }),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: text("save-help") })
+									] })]
 								}),
-								busy && stage !== "saving" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-									type: "button",
-									onClick: onCancel,
-									className: "rounded-lg border border-slate-300 px-4 py-2 text-xs sm:text-sm hover:bg-slate-100 dark:border-slate-600 dark:hover:bg-slate-800",
-									children: "取消"
+								stage === "error" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									role: "alert",
+									className: "ar-notice",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircleAlert, { size: 18 }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("b", { children: text(preview ? "error" : "error-read") }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: error })] })]
 								}),
-								!busy && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-									type: "button",
-									onClick: onClose,
-									className: "rounded-lg border border-slate-300 px-4 py-2 text-xs sm:text-sm hover:bg-slate-100 dark:border-slate-600 dark:hover:bg-slate-800",
-									children: "关闭"
+								!busy && !saveError && preview && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(AIResearchPreviewCard, { ctx }), step === 0 ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(AIResearchSourcesFieldset, { ctx }) : step === 1 ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(AIResearchConfigFieldsets, { ctx }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(AIResearchTrailingPanel, { ctx })] }),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("details", {
+									hidden: busy || saveError || step !== 1 || !preview,
+									className: "ar-details ar-presets",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("summary", { children: [text("advanced"), preset.customPrompt?.trim() ? " · " + text("custom") : ""] }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ResearchPresetsPanel, {
+										isOpen,
+										value: preset,
+										onChange: setPreset
+									}) })]
 								})
 							]
+						})
+					}),
+					saveError && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("footer", {
+						className: "ar-foot",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							type: "button",
+							className: "ar-secondary",
+							onClick: close,
+							children: text("close")
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							type: "button",
+							className: "ar-primary",
+							"data-action": "retry-save",
+							onClick: () => ctx.onRetry(ctx.mode, ctx.enabledSources, ctx.modelSelection),
+							children: text("retry-save")
 						})]
+					}),
+					!saving && !saveError && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("footer", {
+						className: "ar-foot",
+						children: [
+							!busy && !saveError && preview && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("small", { children: editing ? text("unsent") : sending && selectedModel ? selectedModel.model : text(sending ? "ready" : "secure") }),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+								type: "button",
+								className: "ar-secondary",
+								onClick: busy || !preview ? close : back,
+								children: [!busy && !saveError && preview && step > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowLeft, { size: 15 }), text(busy ? "cancel" : preview && step > 0 ? "back" : "close")]
+							}),
+							!busy && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+								type: "button",
+								"data-action": action,
+								className: "ar-primary",
+								disabled,
+								onClick: advance,
+								children: [text(action), editing ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Check, { size: 16 }) : sending && !needsModel ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Send, { size: 15 }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowRight, { size: 16 })]
+							})
+						]
 					})
 				]
 			})
@@ -35771,7 +36059,7 @@ ${renderOutline(root, "    ")}  </body>
 			},
 			onRetry: (mode, sources, model) => {
 				if (aiWorkflow?.preview) handleStartAiAnalysis(mode, sources, model);
-				else if (aiWorkflow?.reference) handleAnalyzeZoteroPaper(aiWorkflow.reference);
+				else if (aiWorkflow?.reference) handleAnalyzeZoteroPaper(aiWorkflow.reference, aiWorkflow.readingMode);
 			},
 			onCancel: handleCancelAiAnalysis,
 			onClose: () => {
@@ -35785,7 +36073,7 @@ ${renderOutline(root, "    ")}  </body>
 				if (aiWorkflow?.reference) handleAnalyzeZoteroPaper(aiWorkflow.reference, readingMode || aiWorkflow.preview?.readingMode, abstractSelection);
 			},
 			onSettings: () => openZoteroPreferences("llm-for-zotero")
-		}) });
+		}, aiWorkflow?.reference || "idle") });
 	};
 	//#endregion
 	//#region source/src/pages/app/AppOverlays.tsx

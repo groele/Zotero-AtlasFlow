@@ -1,3 +1,4 @@
+import type { Focus, ReadingMode, ResearchSources, researchDepths } from '../../../../src/common/researchScope';
 /**
  * Zotero AtlasFlow - AI research analysis data contracts.
  * Pure types: no runtime imports, no host calls.
@@ -37,6 +38,7 @@ export interface ResearchInputPreview {
   endpointHost: string;
   localModel: boolean;
   defaultModelEntryId: string;
+  modelIssue?: string;
   models: ResearchModelOption[];
   archiveState: string;
   quickCalls: number;
@@ -63,13 +65,7 @@ export interface ResearchInputPreview {
   };
 }
 
-export interface ResearchSourceSelection {
-  abstract: boolean;
-  pdf: boolean;
-  notes: boolean;
-  highlights: boolean;
-  comments: boolean;
-}
+export type ResearchSourceSelection = ResearchSources;
 
 export interface ResearchModelOption {
   entryId: string;
@@ -83,8 +79,8 @@ export interface ResearchModelOption {
   reasoningOptionsSource?: 'llm-for-zotero-profile' | 'upstream-mapping' | 'unsupported';
 }
 export type ResearchReasoningLevel = string;
-export type ResearchReadingMode = 'abstract' | 'introduction' | 'conclusion' | 'key-sections' | 'full';
-export type ResearchFocus = 'all' | 'abstract' | 'methods' | 'results' | 'discussion' | 'conclusion';
+export type ResearchReadingMode = ReadingMode;
+export type ResearchFocus = Focus;
 export interface ResearchModelSelection {
   modelEntryId: string;
   reasoningLevel: ResearchReasoningLevel;
@@ -102,7 +98,7 @@ export interface ResearchProgress {
   total: number;
 }
 
-export type ResearchAnalysisIntensity = 'quick' | 'standard' | 'deep';
+export type ResearchAnalysisIntensity = typeof researchDepths[number];
 
 export interface ResearchRequestOptions {
   abstractSelection?: { preparedId: string; text: string };

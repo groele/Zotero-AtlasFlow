@@ -40,7 +40,9 @@ export function computeLayout(
   const connections: ConnectionCurve[] = [];
   const reading = theme.id === 'paper-reading';
   const curveStyle = reading ? 'rounded' : options?.curveStyle || 'bezier';
-  const branchColors = !reading && theme.id !== 'research' && options?.rainbowBranches ? RAINBOW_BRANCH_COLORS : theme.branchColors;
+  const research = theme.id === 'research';
+  const branchColors = research && options?.rainbowBranches === false
+    ? [theme.rootBg] : !reading && !research && options?.rainbowBranches ? RAINBOW_BRANCH_COLORS : theme.branchColors;
 
   switch (layoutType) {
     case 'mindmap':
@@ -60,7 +62,16 @@ export function computeLayout(
       if (measured.lines && (reading || measured.lines.length > 1)) n.textLines = measured.lines;
     }
     n.readingStyle = reading;
-    n.researchStyle = theme.id === 'research';
+    n.researchStyle = research;
+    if (research && n.level === 1 && n.shape !== 'underline' && !n.node.textColor && /^#[0-9a-f]{6}$/i.test(n.color)) {
+      // Use the same opaque tint for the canvas, thumbnails and all export formats.
+      const channel = (offset:number) => parseInt(n.color.slice(offset,offset+2),16);
+      const blend = (weight:number, base:number) => '#' + [1,3,5].map(i =>
+        Math.round(channel(i) * weight + base * (1 - weight)).toString(16).padStart(2,'0')).join('');
+      n.bgColor = blend(.12,255);
+      n.textColor = blend(.51,21);
+      n.borderColor = blend(.78,255);
+    }
     if (reading) {
       n.bgColor = n.level === 0 ? theme.rootBg : n.level === 1 ? '#e2efea' : 'transparent';
       n.borderColor = n.level === 1 ? '#c7ded6' : 'transparent';

@@ -1,9 +1,13 @@
+import { researchFocusIssue } from '../../../../src/common/researchScope';
+export { AI_READING_MODES as scopes, researchGoals as goals, researchDepths as intensities } from '../../../../src/common/researchScope';
+import { msg } from '../../services/projects/messages';
+export const text = (key:string) => msg('ai-' + key);
 import type {
   ResearchAppearance, ResearchInputPreview, ResearchProgress, ResearchSourceSelection,
   ResearchModelSelection, ResearchAnalysisIntensity, ResearchReadingMode, ResearchFocus,
 } from '../../services/zotero/researchAnalysis';
 
-export type AIResearchStage = 'preparing' | 'ready' | 'running' | 'saving' | 'error';
+export type AIResearchStage = 'preparing' | 'ready' | 'running' | 'saving' | 'save-error' | 'error';
 
 export interface AIResearchModalProps {
   appearance: ResearchAppearance;
@@ -26,24 +30,11 @@ export const getProgressPercent = (progress: ResearchProgress | null): number | 
     : null;
 
 export const getLiveStatus = (stage: AIResearchStage, progress: ResearchProgress | null, error: string): string =>
-  stage === 'preparing' ? '正在整理所选论文资料，尚未向模型发送内容。'
-    : stage === 'running' ? (progress?.phase || '正在分析论文。')
-      : stage === 'saving' ? '分析结果已生成，正在保存可编辑草稿。'
-        : stage === 'error' ? `分析失败：${error || '请检查设置后重试。'}`
-          : '论文资料已准备，请确认发送范围后开始分析。';
+  stage === 'running' ? progress?.phase || text('running') :
+  stage === 'error' ? error || text('error') : text(stage === 'preparing' ? 'loading' : stage);
 
-/**
- * A focus may only emphasise material that was actually read and sent. The
- * host enforces the same rule; the UI mirrors it so impossible states cannot
- * be selected. Returns '' when available, otherwise the reason.
- */
-export const focusUnavailableReason = (focus: ResearchFocus, readingMode: ResearchReadingMode | undefined,
-  pdfSent: boolean): string => {
-  if (['methods', 'results', 'discussion'].includes(focus)) {
-    return readingMode === 'full' && pdfSent ? '' : '需读取并发送 PDF 全文';
-  }
-  if (focus === 'conclusion') {
-    return ['conclusion', 'key-sections', 'full'].includes(readingMode || '') && pdfSent ? '' : '需读取结论或全文';
-  }
-  return '';
-};
+export function focusUnavailableReason(focus: ResearchFocus, readingMode: ResearchReadingMode | undefined,
+  pdf: boolean, abstract: boolean, missing?: string[]) {
+  const issue = researchFocusIssue(focus, readingMode, pdf, abstract, missing);
+  return issue ? text(issue) : '';
+}

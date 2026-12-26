@@ -21,6 +21,22 @@ export function archiveStatus() {
   return {paused:!autoArchiveEnabled(),count:pending.size, failure:failures.values().next().value, busy:!!running};
 }
 const read = async (key:string) => zoteroWorkspaceStorage('get',{key});
+export async function archiveReceipt(id:string):Promise<Receipt|null> {
+  const raw=await read('mindflow_receipt_'+id);
+  if (raw == null) return null;
+  const value=JSON.parse(raw);
+  if (typeof value?.key!=='string' || !/^[A-Z0-9]{8}$/.test(value.key) ||
+      !Number.isSafeInteger(value.library) || value.library<=0 ||
+      !Number.isSafeInteger(value.revision) || value.revision<=0 || !Number.isFinite(value.updatedAt))
+    throw new Error('归档记录无效，请核对原附件后重试');
+  return value;
+}
+export function forgetArchive(id:string) {
+  const removed=pending.delete(id);
+  failures.delete(id);
+  const previous=confirmed.delete(id);
+  if (removed || previous) notify();
+}
 async function local(id:string):Promise<MindMapDocument|null> {
   const raw = await read('mindflow_doc_'+id);
   return raw ? JSON.parse(raw) : null;
@@ -34,27 +50,33 @@ export function queueArchive(doc:MindMapDocument) {
   clearTimeout(timer);
   if(autoArchiveEnabled()) timer = setTimeout(()=>void drain(),750);
 }
-async function send(doc:MindMapDocument) {
-  const current = await local(doc.id);
-  if (!current || current.revision !== doc.revision || current.updatedAt !== doc.updatedAt)
+async function send(queued:MindMapDocument, manual:boolean) {
+  const receipt = await archiveReceipt(queued.id);
+  const doc = await local(queued.id);
+  if (!doc || doc.id!==queued.id || !managed(doc) || doc.revision!==queued.revision ||
+      doc.updatedAt!==queued.updatedAt || pending.get(queued.id)!==queued)
     throw new Error('本地版本已变化，请刷新后核对');
   if (isProject(doc.id) && members(doc).some(id=>pending.has(id))) throw new Error('请先完成专题内导图的归档');
   const key = 'mindflow_receipt_'+doc.id;
-  const receipt:Receipt|null = JSON.parse(await read(key) || 'null');
+  if (receipt && receipt.revision>(doc.revision || 0)) throw new Error('归档版本较新，请先核对本地导图');
   if (receipt && doc.metadata?.zoteroAttachmentKey && (receipt.key!==doc.metadata.zoteroAttachmentKey ||
       receipt.library!==doc.metadata.zoteroAttachmentLibraryID)) throw new Error('归档记录与源附件不一致，已停止写入');
-  if (receipt?.revision===doc.revision && receipt?.updatedAt===doc.updatedAt) return;
+  if (receipt?.revision===doc.revision && receipt?.updatedAt===doc.updatedAt) return true;
+  if (!manual && !autoArchiveEnabled()) return false;
   const payload = receipt ? {...doc, metadata:{...doc.metadata,
     zoteroAttachmentKey:receipt.key, zoteroAttachmentLibraryID:receipt.library}} : doc;
   const result = await saveMindMapToZoteroAttachment(payload,{silent:true, archiveToUnlinkedContainer:true});
-  if (!result.success || !result.attachmentKey || !result.attachmentLibraryID || !result.usedUnlinkedContainer)
+  if (!result.success || !result.attachmentKey || !/^[A-Z0-9]{8}$/.test(result.attachmentKey) ||
+      !result.attachmentLibraryID || !Number.isSafeInteger(result.attachmentLibraryID) ||
+      result.attachmentLibraryID<1 || !result.usedUnlinkedContainer)
     throw new Error(result.message || '无法核对归档位置');
   const value:Receipt = { key:result.attachmentKey, library:result.attachmentLibraryID,
     revision:doc.revision!, updatedAt:doc.updatedAt };
   await zoteroWorkspaceStorage('setMany',{items:{[key]:JSON.stringify(value)}});
+  return true;
 }
 export async function drain(retry=false, selection?:ReadonlyMap<string,MindMapDocument>):Promise<void> {
-  if (running) { await running; if (retry) return drain(true,selection); return; }
+  if (running) { await running; if (retry || autoArchiveEnabled()) return drain(retry,selection); return; }
   running = (async()=>{
     const relevant=(id:string)=>!selection || selection.has(id);
     if (retry) {
@@ -63,7 +85,9 @@ export async function drain(retry=false, selection?:ReadonlyMap<string,MindMapDo
         if(!relevant(id) || selection)continue;
         try {
           const latest=await local(id);
-          if (latest && managed(latest) && pending.get(id)===previous) pending.set(id,latest);
+          if (pending.get(id)!==previous) continue;
+          if (!latest || !managed(latest)) forgetArchive(id);
+          else if (latest.id===id) pending.set(id,latest);
         } catch (error) { failures.set(id,previous.title+' · '+String(error)); }
       }
     }
@@ -72,7 +96,7 @@ export async function drain(retry=false, selection?:ReadonlyMap<string,MindMapDo
         .sort((a,b)=>Number(isProject(a.id))-Number(isProject(b.id)))[0];
       if (!next) break;
       try {
-        await send(next);
+        if (!await send(next,retry)) break;
         if (pending.get(next.id)===next) {
           confirmed.set(next.id,next.revision || 0);
           pending.delete(next.id);
@@ -89,7 +113,7 @@ export async function drain(retry=false, selection?:ReadonlyMap<string,MindMapDo
 export async function archiveNow(doc:MindMapDocument) {
   if (!managed(doc) || !isZoteroWorkspace()) throw new Error('无法归档当前导图');
   const current = await local(doc.id);
-  if (!current || current.revision !== doc.revision || current.updatedAt !== doc.updatedAt)
+  if (!current || current.id!==doc.id || !managed(current) || current.revision !== doc.revision || current.updatedAt !== doc.updatedAt)
     throw new Error('当前专题有更新，请重新打开后再归档');
   const selected = [current];
   if (isProject(doc.id)) {
@@ -117,7 +141,7 @@ export async function resumeArchive() {
     if (existing.has('mindflow_deleted_doc_'+id)) continue;
     try {
     const stamp=await read(key);
-    const done=JSON.parse(await read('mindflow_receipt_'+id) || 'null');
+    const done=await archiveReceipt(id);
     if (stamp===done?.revision+'@'+done?.updatedAt) continue;
     const doc=await local(id);
     if (doc && doc.id===id && stamp===doc.revision+'@'+doc.updatedAt) jobs.push(doc);

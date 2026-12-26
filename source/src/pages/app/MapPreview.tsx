@@ -5,7 +5,49 @@ import { getTheme } from '../../core/theme/themes';
 import { StorageService } from '../../services/storage/storageService';
 import type { DocumentSummary } from '../../services/storage/storageService';
 import type { MindMapDocument } from '../../core/model/types';
-import { msg } from '../../services/projects/messages';
+
+// Share observation across the catalog. Scrolling past a row removes pending
+// work before it reads or parses the document from the local workspace.
+type PreviewTask = () => Promise<void>;
+const pending = new Map<Element,PreviewTask>();
+const watched = new WeakMap<Element,PreviewTask>();
+let observer:IntersectionObserver|undefined;
+let running=0;
+
+function pump(){
+  while(running<3 && pending.size){
+    const entry=pending.entries().next().value;
+    if(!entry)return;
+    const [el,task]=entry;
+    pending.delete(el);
+    watched.delete(el);
+    observer?.unobserve(el);
+    running++;
+    void task().finally(()=>{running--;pump();});
+  }
+}
+
+function observePreview(el:Element,task:PreviewTask){
+  // A hidden Zotero tab can throttle observer callbacks while opening.
+  const box=el.getBoundingClientRect();
+  if(box.width && box.bottom>=0 && box.top<window.innerHeight){
+    pending.set(el,task);
+    pump();
+  }else{
+    observer??=new IntersectionObserver(entries=>{
+      for(const entry of entries){
+        const load=watched.get(entry.target);
+        if(!load)continue;
+        if(entry.isIntersecting)pending.set(entry.target,load);
+        else pending.delete(entry.target);
+      }
+      pump();
+    },{rootMargin:'100px'});
+    watched.set(el,task);
+    observer.observe(el);
+  }
+  return ()=>{pending.delete(el);watched.delete(el);observer?.unobserve(el);};
+}
 
 function thumbnail(doc: MindMapDocument) {
   // Bound layout work even for deeply nested documents. The editor owns the full tree.
@@ -48,20 +90,10 @@ export const MapPreview=memo(function MapPreview({map}:{map:DocumentSummary}){
       }catch { /* Keep a neutral icon when the original is unavailable. */ }
     }
     if(!ref.current||map.corrupt)return;
-    // Zotero can throttle observer callbacks while an embedded tab is opening.
-    const box=ref.current.getBoundingClientRect();
-    if(box.width && box.bottom>=0 && box.top<window.innerHeight) {
-      void read();
-      return ()=>{active=false;};
-    }
-    const observer=new IntersectionObserver(entries=>{
-      if(entries.some(e=>e.isIntersecting)){observer.disconnect();void read();}
-    },{rootMargin:'100px'});
-    observer.observe(ref.current);
-    return ()=>{active=false;observer.disconnect();};
+    const stop=observePreview(ref.current,read);
+    return ()=>{active=false;stop();};
   },[map.id,map.updatedAt,map.corrupt]);
   return <span ref={ref} className="mf-preview" aria-hidden="true">
     {picture||<Workflow size={32}/>}
-    {map.corrupt&&<span>{msg('unavailable')}</span>}
   </span>;
 });

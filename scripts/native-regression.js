@@ -461,7 +461,7 @@
       tabs.select(tabA);
       const frame=frameFor(tabA),document=frame.contentDocument;
       if (!document.querySelector('.af-library')) document.querySelector('button[title="文档库 (Documents)"]').click();
-      const row = title => [...document.querySelectorAll('.af-entry .af-main')].find(n=>n.title===title);
+      const row = title => [...document.querySelectorAll('.af-entry .af-main')].find(n=>n.querySelector('b')?.textContent===title);
       await waitFor(()=>row('Native Map B') && row('Native A Immediate Close'),'document rows');
       const original=host.workspaceStorage;
       const bId=tabs._tabs.find(t=>t.id===tabB).data.docId;
@@ -646,7 +646,7 @@
       Object.getOwnPropertyDescriptor(frame.contentWindow.HTMLInputElement.prototype, 'value').set.call(input, 'Audit Pending Switch');
       input.dispatchEvent(new frame.contentWindow.Event('input', { bubbles: true })); await Zotero.Promise.delay(50);
       auditButton('文档库 (Documents)');
-      const row = await waitFor(() => [...document.querySelectorAll('.af-entry .af-main')].find(n => n.title === other.title), 'switch target row');
+      const row = await waitFor(() => [...document.querySelectorAll('.af-entry .af-main')].find(n => n.querySelector('b')?.textContent === other.title), 'switch target row');
       row.click(); await waitFor(() => titleFor(auditTab) === other.title, 'switch completed');
       const saved = JSON.parse(await host.workspaceStorage('get', { key: 'mindflow_doc_logic_audit' }));
       check(saved.root.text === 'Audit Pending Switch', 'switch lost uncommitted node draft');

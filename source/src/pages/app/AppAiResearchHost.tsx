@@ -7,7 +7,7 @@ export const AppAiResearchHost = ({ ctx }: { ctx: AppContext }) => {
          handleCancelAiAnalysis, handleStartAiAnalysis } = ctx;
   return (
     <>
-      <AIResearchModal
+      <AIResearchModal key={aiWorkflow?.reference || "idle"}
         appearance={{ themeId: doc?.themeId || settings.defaultThemeId, layoutType: doc?.layoutType || settings.defaultLayout }}
         isOpen={Boolean(aiWorkflow)}
         stage={aiWorkflow?.stage || 'preparing'}
@@ -17,7 +17,7 @@ export const AppAiResearchHost = ({ ctx }: { ctx: AppContext }) => {
         onStart={(mode, sources, model) => { void handleStartAiAnalysis(mode, sources, model); }}
         onRetry={(mode, sources, model) => {
           if (aiWorkflow?.preview) void handleStartAiAnalysis(mode, sources, model);
-          else if (aiWorkflow?.reference) void handleAnalyzeZoteroPaper(aiWorkflow.reference);
+          else if (aiWorkflow?.reference) void handleAnalyzeZoteroPaper(aiWorkflow.reference, aiWorkflow.readingMode);
         }}
         onCancel={handleCancelAiAnalysis}
         onClose={() => {

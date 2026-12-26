@@ -15,6 +15,7 @@ export function computeWorldViewport(
 ): WorldViewportBounds | null {
   if (!Number.isFinite(containerWidth) || !Number.isFinite(containerHeight) ||
       containerWidth <= 0 || containerHeight <= 0 ||
+      !Number.isFinite(viewport.x) || !Number.isFinite(viewport.y) ||
       !Number.isFinite(viewport.scale) || viewport.scale <= 0) {
     return null;
   }
@@ -48,25 +49,44 @@ export function cullViewportNodes(
   );
 }
 
+// This index belongs to one layout. Panning and zooming only change the query
+// rectangle, so avoid rebuilding the node lookup and all edge bounds per frame.
+export function createConnectionCuller(
+  connections: ConnectionCurve[],
+  nodes: LayoutNode[],
+  threshold = 120
+): (bounds: WorldViewportBounds | null) => ConnectionCurve[] {
+  if (nodes.length <= threshold || !connections.length) return () => connections;
+  const byId = new Map<string, LayoutNode>();
+  for (const n of nodes) byId.set(n.id, n);
+  const edges: (WorldViewportBounds & { connection: ConnectionCurve })[] = [];
+  for (const conn of connections) {
+    const from = byId.get(conn.fromId);
+    const to = byId.get(conn.toId);
+    if (!from || !to) continue;
+    edges.push({
+      connection: conn,
+      minX: Math.min(from.x, to.x), minY: Math.min(from.y, to.y),
+      maxX: Math.max(from.x + from.width, to.x + to.width),
+      maxY: Math.max(from.y + from.height, to.y + to.height),
+    });
+  }
+  return bounds => {
+    if (!bounds) return connections;
+    const visible: ConnectionCurve[] = [];
+    for (const edge of edges) {
+      if (rectsIntersect(edge.minX, edge.minY, edge.maxX, edge.maxY, bounds)) visible.push(edge.connection);
+    }
+    return visible;
+  };
+}
+
 export function cullViewportConnections(
   connections: ConnectionCurve[],
   nodes: LayoutNode[],
   worldBounds: WorldViewportBounds | null,
   threshold = 120
 ): ConnectionCurve[] {
-  if (!worldBounds || nodes.length <= threshold) return connections;
-  const byId = new Map<string, LayoutNode>();
-  for (const n of nodes) byId.set(n.id, n);
-  return connections.filter((conn) => {
-    const from = byId.get(conn.fromId);
-    const to = byId.get(conn.toId);
-    if (!from || !to) return false;
-    return rectsIntersect(
-      Math.min(from.x, to.x),
-      Math.min(from.y, to.y),
-      Math.max(from.x + from.width, to.x + to.width),
-      Math.max(from.y + from.height, to.y + to.height),
-      worldBounds
-    );
-  });
+  if (!worldBounds) return connections;
+  return createConnectionCuller(connections, nodes, threshold)(worldBounds);
 }

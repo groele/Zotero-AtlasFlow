@@ -1,6 +1,6 @@
 import { MindMapNode, LayoutNode, ConnectionCurve, ThemeColors } from '../model/types';
 import { measureNode } from './layoutMetrics';
-import { layoutSubtree } from './layoutHorizontal';
+import { layoutSubtree, measureBranches, type MeasuredBranch } from './layoutHorizontal';
 
 // 2. Logic Chart Layout (Right only)
 export function computeLogicRightLayout(
@@ -78,26 +78,15 @@ export function computeOrgDownLayout(
     return;
   }
 
-  layoutOrgSubtree(rootNode, root.children, 1, theme, outNodes, outConnections, branchColors, curveStyle);
+  const branches = measureBranches(root.children, 1, theme.id === 'paper-reading', 'width', ORG_CHILD_GAP);
+  layoutOrgSubtree(rootNode, branches, 1, theme, outNodes, outConnections, branchColors, curveStyle);
 }
 
-function calculateOrgSubtreeWidth(node: MindMapNode, level: number, reading = false): number {
-  const selfWidth = measureNode(node, level, reading).width;
-  if (!node.children || node.children.length === 0 || node.isExpanded === false) {
-    return selfWidth;
-  }
-  const childGap = 24;
-  let totalChildWidth = 0;
-  for (let i = 0; i < node.children.length; i++) {
-    totalChildWidth += calculateOrgSubtreeWidth(node.children[i], level + 1, reading);
-    if (i < node.children.length - 1) totalChildWidth += childGap;
-  }
-  return Math.max(selfWidth, totalChildWidth);
-}
+const ORG_CHILD_GAP = 24;
 
 function layoutOrgSubtree(
   parentNode: LayoutNode,
-  children: MindMapNode[],
+  children: MeasuredBranch[],
   level: number,
   theme: ThemeColors,
   outNodes: LayoutNode[],
@@ -105,19 +94,17 @@ function layoutOrgSubtree(
   branchColors: string[] = theme.branchColors,
   curveStyle: 'bezier' | 'straight' | 'rounded' = 'bezier'
 ) {
-  const childGap = 24;
+  const childGap = ORG_CHILD_GAP;
   const levelYGap = 54;
 
-  const widths = children.map(c => calculateOrgSubtreeWidth(c, level, theme.id === 'paper-reading'));
-  const totalWidth = widths.reduce((sum, w) => sum + w, 0) + (children.length - 1) * childGap;
+  const totalWidth = children.reduce((sum, c) => sum + c.span, 0) + (children.length - 1) * childGap;
 
   const parentCenterX = parentNode.x + parentNode.width / 2;
   let currentX = parentCenterX - totalWidth / 2;
   const childY = parentNode.y + parentNode.height + levelYGap;
 
-  children.forEach((child, index) => {
-    const subWidth = widths[index];
-    const childDim = measureNode(child, level, theme.id === 'paper-reading');
+  children.forEach((childDim, index) => {
+    const { node: child, span: subWidth } = childDim;
     const branchColor = level === 1
       ? branchColors[index % branchColors.length]
       : parentNode.color;
@@ -172,8 +159,8 @@ function layoutOrgSubtree(
       strokeWidth: Math.max(1.5, 3 - level * 0.4)
     });
 
-    if (child.children && child.children.length > 0 && child.isExpanded !== false) {
-      layoutOrgSubtree(layoutChild, child.children, level + 1, theme, outNodes, outConnections, branchColors, curveStyle);
+    if (childDim.children.length) {
+      layoutOrgSubtree(layoutChild, childDim.children, level + 1, theme, outNodes, outConnections, branchColors, curveStyle);
     }
 
     currentX += subWidth + childGap;

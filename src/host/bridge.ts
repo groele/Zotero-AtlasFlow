@@ -87,16 +87,17 @@ export function createBridgeModule(deps: any = {}) {
     }
     const targetChanged = Boolean(prevTarget && prevTarget !== nextTarget);
     tab.data = {
-      ...tab.data,
+      icon: 'mindflow',
       docId: data.documentId,
-      doc: null,
+      workspaceDocumentId: data.documentId,
+      mode: tab.data?.mode,
+      collectionKey: tab.data?.collectionKey,
+      collectionLibraryID: tab.data?.collectionLibraryID,
       parentItemUri: data.parentItemUri || null,
       openedAttachmentKey: data.attachmentKey || null,
       openedAttachmentLibraryID: data.attachmentLibraryID || null,
       targetItemId: nextTarget,
       ...(switched || targetChanged ? {
-        items: [],
-        collectionName: undefined,
         collectionKey: undefined,
         collectionLibraryID: undefined,
         mode: ['open', 'import_file'].includes(tab.data?.mode) ? tab.data.mode : 'open_document',

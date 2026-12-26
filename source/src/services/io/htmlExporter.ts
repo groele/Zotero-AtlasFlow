@@ -34,10 +34,10 @@ export function exportToInteractiveHTML(
     if (n.textLines) { nodesSvg += readingNodeSvg(n); continue; }
     const rx = n.level === 0 ? 12 : (n.shape === 'pill' ? 16 : 8);
     const stroke = n.level === 0 ? 'none' : safeColor(n.borderColor, '#cbd5e1');
-    const fill = n.level === 0 ? safeColor(n.bgColor, '#ffffff') : safeColor(theme.surface, '#ffffff');
+    const fill = n.level === 0 || n.researchStyle ? safeColor(n.bgColor, '#ffffff') : safeColor(theme.surface, '#ffffff');
     const fontSize = n.level === 0 ? 16 : (n.level === 1 ? 14 : 12);
     const fontWeight = n.level === 0 ? 'bold' : (n.level === 1 ? '600' : 'normal');
-    const textColor = n.level === 0 ? safeColor(n.textColor, '#0f172a') : safeColor(theme.nodeText, '#0f172a');
+    const textColor = n.level === 0 || n.researchStyle ? safeColor(n.textColor, '#0f172a') : safeColor(theme.nodeText, '#0f172a');
     const image = isSafeNodeImage(n.node.image) ? n.node.image : null;
     const textY = image ? n.height - 12 : n.height / 2 + (fontSize / 3);
 
