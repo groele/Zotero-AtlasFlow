@@ -18,6 +18,8 @@
 
   loadHostModule('constants.js');
   loadHostModule('storage.js');
+  loadHostModule('backup-snapshots.js');
+  loadHostModule('backup-service.js');
   loadHostModule('item-pane.js');
   loadHostModule('note-sync.js');
   loadHostModule('bridge.js');
@@ -26,7 +28,10 @@
 
   const mfConstants = _globalScope.MindFlowConstants || null;
   const mfStorage = _globalScope.MindFlowStorage
-    ? _globalScope.MindFlowStorage.createStorageModule({ Zotero, PathUtils, IOUtils, constants: mfConstants, get host() { return Zotero.MindFlow; } })
+    ? _globalScope.MindFlowStorage.createStorageModule({ Zotero, PathUtils, IOUtils,
+      createBackup: _globalScope.MindFlowBackupFiles.createBackup,
+      createLocalBackups: _globalScope.MindFlowBackupService.createLocalBackups,
+      version: typeof version === "string" ? version : "development", constants: mfConstants, get host() { return Zotero.MindFlow; } })
     : null;
   const mfItemPane = _globalScope.MindFlowItemPane
     ? _globalScope.MindFlowItemPane.createItemPaneModule({ Zotero, constants: mfConstants, get host() { return Zotero.MindFlow; } })

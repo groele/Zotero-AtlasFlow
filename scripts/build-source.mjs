@@ -96,7 +96,7 @@ const generated = await renderAllGenerated(root);
 for (const [relative, code] of generated) {
   await writeFile(path.join(root, relative), code, 'utf8');
 }
-console.log(`[4/7] ${generated.size} runtime scripts rendered (8 esbuild targets + 1 verbatim host entry).`);
+console.log(`[4/7] ${generated.size} runtime scripts rendered (10 esbuild targets + 1 verbatim host entry).`);
 
 // 5. Update index.html version queries for cache invalidation
 console.log('[5/7] Updating HTML asset cache versions...');
@@ -116,6 +116,8 @@ const runtimeFiles = [
   'chrome/content/assets/app.iife.js',
   'chrome/content/scripts/modules/constants.js',
   'chrome/content/scripts/modules/storage.js',
+  'chrome/content/scripts/modules/backup-snapshots.js',
+  'chrome/content/scripts/modules/backup-service.js',
   'chrome/content/scripts/modules/item-pane.js',
   'chrome/content/scripts/modules/item-pane-visibility.js',
   'chrome/content/scripts/modules/note-sync.js',
@@ -131,7 +133,7 @@ for (const file of runtimeFiles) {
   }
 }
 
-for (const domainFile of ['storage.js', 'workspace-lifecycle.js', 'note-sync.js', 'item-pane-visibility.js']) {
+for (const domainFile of ['storage.js', 'backup-snapshots.js', 'backup-service.js', 'workspace-lifecycle.js', 'note-sync.js', 'item-pane-visibility.js']) {
   const content = await readFile(path.join(root, 'chrome/content/scripts/modules', domainFile), 'utf8');
   const lineCount = content.trimEnd().split(/\r?\n/).length;
   if (lineCount > 360) {

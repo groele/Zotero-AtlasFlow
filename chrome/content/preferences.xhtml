@@ -12,7 +12,7 @@
       <html:img class="mindflow-pref-brand-icon" src="chrome://mindflow/content/icons/icon-accent.svg" width="38" height="38" alt="" />
       <html:div class="mindflow-pref-title-area">
         <html:h1 class="mindflow-pref-title" data-l10n-id="mindflow-pref-title"></html:h1>
-        <html:span class="mindflow-pref-version" data-l10n-id="mindflow-pref-version" data-l10n-args='{"version":"0.0.4"}'></html:span>
+        <html:span class="mindflow-pref-version" data-l10n-id="mindflow-pref-version" data-l10n-args='{"version":"0.0.6"}'></html:span>
       </html:div>
       <html:p id="mindflow-pref-status" class="mindflow-pref-status" role="status" aria-live="polite" data-l10n-id="mindflow-pref-status-checking"></html:p>
     </html:div>
@@ -233,7 +233,58 @@
         <html:span class="mindflow-summary-value" id="mindflow-value-mirror"></html:span>
       </html:summary>
       <html:div class="mindflow-card-body">
-      <html:div id="mindflow-pref-backup" class="mindflow-pref-content" />
+      <html:div class="flow-storage" id="mf-local" data-flow-storage="AtlasFlow">
+        <html:p class="flow-desc" id="mf-local-help" data-l10n-id="mindflow-local-help"></html:p>
+        <html:div class="flow-block flow-location">
+          <html:label id="mf-local-path-label" for="mf-local-path" data-l10n-id="mindflow-local-location"></html:label>
+          <html:div id="mf-local-path" aria-labelledby="mf-local-path-label"></html:div>
+          <html:div class="flow-row">
+            <html:button id="mf-local-choose" data-l10n-id="mindflow-local-choose" type="button" class="mindflow-btn-secondary"></html:button>
+            <html:button id="mf-local-default" data-l10n-id="mindflow-local-default" type="button" class="mindflow-btn-secondary"></html:button>
+            <html:button id="mf-local-open" data-l10n-id="mindflow-local-open" type="button" class="mindflow-btn-secondary"></html:button>
+          </html:div>
+          <html:p class="flow-desc" data-l10n-id="mindflow-local-flow-safety"></html:p>
+        </html:div>
+        <html:div class="flow-block flow-schedule">
+          <html:label class="flow-check"><html:input type="checkbox" id="mf-local-enabled" /><html:span id="mf-local-auto" data-l10n-id="mindflow-local-auto"></html:span></html:label>
+          <html:div class="flow-limits">
+            <html:div class="flow-field">
+              <html:label id="mf-local-hours-label" for="mf-local-hours" data-l10n-id="mindflow-local-hours-label"></html:label>
+              <html:input id="mf-local-hours" aria-labelledby="mf-local-hours-label" type="number" min="1" max="168" step="1" />
+            </html:div>
+            <html:div class="flow-field">
+              <html:label id="mf-local-keep-label" for="mf-local-keep" data-l10n-id="mindflow-local-keep-label"></html:label>
+              <html:input id="mf-local-keep" aria-labelledby="mf-local-keep-label" type="number" min="2" max="100" step="1" />
+            </html:div>
+          </html:div>
+          <html:p class="flow-desc" data-l10n-id="mindflow-local-flow-policy"></html:p>
+
+        </html:div>
+        <html:div class="flow-block flow-history">
+          <html:div class="flow-heading">
+            <html:label id="mf-local-list-label" for="mf-local-list" data-l10n-id="mindflow-local-list-label"></html:label>
+            <html:button id="mf-local-save" data-flow-primary="true" data-l10n-id="mindflow-local-save" type="button" class="mindflow-btn-secondary"></html:button>
+          </html:div>
+          <html:div class="flow-list">
+            <html:select id="mf-local-list" aria-labelledby="mf-local-list-label"></html:select>
+            <html:button id="mf-local-refresh" data-l10n-id="mindflow-local-refresh" type="button" class="mindflow-btn-secondary"></html:button>
+          </html:div>
+          <html:div class="flow-row">
+            <html:button id="mf-local-verify" data-l10n-id="mindflow-local-verify" type="button" class="mindflow-btn-secondary"></html:button>
+            <html:button id="mf-local-restore" data-l10n-id="mindflow-local-restore" type="button" class="mindflow-btn-secondary"></html:button>
+          </html:div>
+          <html:p class="flow-desc" data-l10n-id="mindflow-local-flow-recovery"></html:p>
+          <html:div class="flow-single">
+            <html:label for="mf-local-map" class="flow-small" id="mf-local-map-label" data-l10n-id="mindflow-local-map-label"></html:label>
+            <html:select id="mf-local-map"></html:select>
+            <html:button id="mf-local-copy" data-l10n-id="mindflow-local-copy" type="button" class="mindflow-btn-secondary"></html:button>
+          </html:div>
+          <html:div id="mf-local-status" data-flow-status="true" role="status" aria-live="polite"></html:div>
+        </html:div>
+
+      </html:div>
+
+    <html:div id="mindflow-pref-backup" class="mindflow-pref-content" />
       </html:div>
     </html:details>
     <html:details class="mindflow-setting-card" id="mindflow-group-cloud">

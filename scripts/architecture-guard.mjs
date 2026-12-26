@@ -178,6 +178,8 @@ test('§5.2 TS contract layer and runtime JS modules expose the same globals', (
     ['itemPaneVisibility.ts', 'item-pane-visibility.js'],
     ['noteSync.ts', 'note-sync.js'],
     ['storage.ts', 'storage.js'],
+    ['backup/snapshots.ts', 'backup-snapshots.js'],
+    ['backup/service.ts', 'backup-service.js'],
     ['workspaceLifecycle.ts', 'workspace-lifecycle.js'],
   ];
   const globals = (text) => new Set([

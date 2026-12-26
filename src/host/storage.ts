@@ -3,7 +3,7 @@
  * Manages workspace persistence, atomic I/O, revisions, snapshots and backups.
  */
 
-import type { MindFlowConstants } from './constants.js';
+import type { createLocalBackups } from './backup/service.js';
 
 export function createStorageModule(deps: any = {}) {
   const getZotero = () => deps.Zotero || (globalThis as any).Zotero;
@@ -12,6 +12,11 @@ export function createStorageModule(deps: any = {}) {
   const getConstants = () => deps.constants || (globalThis as any).MindFlowConstants || {};
 
   let _workspaceWriteQueue: Promise<any> | null = null;
+  function enqueue<T>(work: () => Promise<T>): Promise<T> {
+    const result = (_workspaceWriteQueue || Promise.resolve()).then(work);
+    _workspaceWriteQueue = result.catch(() => {});
+    return result;
+  }
   let _workspaceRecoveredKeys: Set<string> | null = null;
   const _indexState = { indexLoaded: false };
   const _docBaseline = new Map<string, { revision: number; updatedAt: number }>();
@@ -114,7 +119,7 @@ export function createStorageModule(deps: any = {}) {
       const patch = JSON.parse(JSON.stringify(payload));
       const validate = (items: any[]): any[] => (constants.validateHostInbox || (globalThis as any).MindFlowConstants?.validateHostInbox)(items);
       validate(patch.additions || []);
-      const operation = (_workspaceWriteQueue || Promise.resolve()).catch(() => {}).then(async () => {
+      return enqueue(async () => {
         const raw = await readFile(key);
         let items = validate(raw ? JSON.parse(raw) : []);
         items = items.filter(item => item.id !== patch.removeId && !(patch.clearProcessed && item.isProcessed));
@@ -126,8 +131,6 @@ export function createStorageModule(deps: any = {}) {
         await atomicWrite(key, JSON.stringify(items), '收集箱');
         return items;
       });
-      _workspaceWriteQueue = operation.catch(() => {});
-      return operation;
     }
 
     if (action === 'mutateSnapshots') {
@@ -136,7 +139,7 @@ export function createStorageModule(deps: any = {}) {
       const validateSnapshots = (snapshots: any[]): any[] =>
         (constants.validateHostSnapshots || (globalThis as any).MindFlowConstants?.validateHostSnapshots)(snapshots, payload.docId);
       validateSnapshots(additions);
-      const operation = (_workspaceWriteQueue || Promise.resolve()).catch(() => {}).then(async () => {
+      return enqueue(async () => {
         const raw = await readFile(key);
         let snapshots = validateSnapshots(raw ? JSON.parse(raw) : []);
         snapshots = snapshots.filter(s => s.id !== payload.removeSnapshotId);
@@ -148,13 +151,11 @@ export function createStorageModule(deps: any = {}) {
         await atomicWrite(key, JSON.stringify(snapshots), '快照');
         return snapshots;
       });
-      _workspaceWriteQueue = operation.catch(() => {});
-      return operation;
     }
 
     if (action === 'deleteDocument') {
       const key = checkedKey(`mindflow_doc_${payload.id}`);
-      const operation = (_workspaceWriteQueue || Promise.resolve()).catch(() => {}).then(async () => {
+      return enqueue(async () => {
         const raw = await readFile(key);
         if (!raw || (Number(JSON.parse(raw).revision) || 0) !== payload.expectedRevision) {
           throw new Error('MINDFLOW_REVISION_CONFLICT: 导图已被其他窗口修改或删除');
@@ -172,8 +173,6 @@ export function createStorageModule(deps: any = {}) {
         }
         return true;
       });
-      _workspaceWriteQueue = operation.catch(() => {});
-      return operation;
     }
 
     if (action === 'setMany' || action === 'commitDocument') {
@@ -186,7 +185,7 @@ export function createStorageModule(deps: any = {}) {
         if (key.startsWith('mindflow_deleted_doc_')) throw new Error('删除标记只能通过带版本校验的操作写入');
         if (typeof value !== 'string') throw new Error('AtlasFlow 本地保存内容必须是文本');
       }
-      const operation = (_workspaceWriteQueue || Promise.resolve()).catch(() => {}).then(async () => {
+      return enqueue(async () => {
         await IOUtils.makeDirectory(directory, { createAncestors: true, ignoreExisting: true });
         let savedDocument: any = null;
         let baseText: string | null = null;
@@ -263,22 +262,18 @@ export function createStorageModule(deps: any = {}) {
         if (savedDocument && !payload.force && !preserve) await constants.saveLocalCopy?.(Zotero, PathUtils, IOUtils, savedDocument, baseText);
         return savedDocument || true;
       });
-      _workspaceWriteQueue = operation.catch(() => {});
-      return operation;
     }
 
     if (action === 'remove') {
       const key = checkedKey(payload.key);
       if (/^mindflow_(?:deleted_)?doc_/.test(key)) throw new Error('请通过带版本校验的导图删除或恢复操作管理文件');
-      const operation = (_workspaceWriteQueue || Promise.resolve()).catch(() => {}).then(async () => {
+      return enqueue(async () => {
         const path = fileFor(key);
         if (await IOUtils.exists(path)) await IOUtils.remove(path);
         try { Zotero?.Prefs?.clear?.(`mindflow.${key}`, true); }
         catch (error) { Zotero?.log?.('[AtlasFlow] Legacy preference cleanup note: ' + error); }
         return true;
       });
-      _workspaceWriteQueue = operation.catch(() => {});
-      return operation;
     }
 
     if (action === 'getAll' || action === 'keys' || action === 'listDocs') {
@@ -321,6 +316,10 @@ export function createStorageModule(deps: any = {}) {
 
   return {
     workspaceStorage,
+    backups: (deps.createLocalBackups as typeof createLocalBackups)(getZotero(), getPathUtils(), deps.version, {
+      getWorkspaceDir, fileFor, readFile, keys: () => workspaceStorage('keys'),
+      validators: getConstants(), io: getIOUtils(),
+    }, enqueue, deps.createBackup),
     get pendingWrites() { return _workspaceWriteQueue; },
     getBaselineUpdatedAt(docId: string, revision?: number) {
       const entry = docId ? _docBaseline.get(docId) : undefined;

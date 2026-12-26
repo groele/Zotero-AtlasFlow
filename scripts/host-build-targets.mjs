@@ -26,6 +26,8 @@ import { build as esbuild } from 'esbuild';
 
 /** Domain modules + the preferences pane, compiled with the standard esbuild target. */
 export const ESBUILD_TARGETS = [
+  { source: 'src/host/backup/snapshots.ts', output: 'chrome/content/scripts/modules/backup-snapshots.js' },
+  { source: 'src/host/backup/service.ts', output: 'chrome/content/scripts/modules/backup-service.js' },
   { source: 'src/host/constants.ts', output: 'chrome/content/scripts/modules/constants.js' },
   { source: 'src/host/storage.ts', output: 'chrome/content/scripts/modules/storage.js' },
   { source: 'src/host/itemPane.ts', output: 'chrome/content/scripts/modules/item-pane.js' },
@@ -43,24 +45,24 @@ export const ESBUILD_TARGETS = [
  * Never reorder, merge or edit these independently of the concatenation.
  */
 export const ENTRY_PARTS = [
-  { file: 'src/host/entry/01-runtime-bootstrap-and-llm-client.ts', lines: [1, 234], role: 'runtime-bootstrap-and-llm-client' },
-  { file: 'src/host/entry/02-runtime-ai-evidence-and-items.ts', lines: [235, 403], role: 'runtime-ai-evidence-and-items' },
-  { file: 'src/host/entry/03-runtime-workspace-open-and-storage.ts', lines: [404, 571], role: 'runtime-workspace-open-and-storage' },
-  { file: 'src/host/entry/04-methods-item-pane-styles-and-init.ts', lines: [572, 916], role: 'methods-item-pane-styles-and-init' },
-  { file: 'src/host/entry/05-methods-item-pane-section-begin.ts', lines: [917, 1273], role: 'methods-item-pane-section-begin' },
-  { file: 'src/host/entry/06-methods-item-pane-section-end.ts', lines: [1274, 1587], role: 'methods-item-pane-section-end' },
-  { file: 'src/host/entry/07-methods-add-to-window-begin.ts', lines: [1588, 1919], role: 'methods-add-to-window-begin' },
-  { file: 'src/host/entry/08-methods-add-to-window-end.ts', lines: [1920, 2111], role: 'methods-add-to-window-end' },
-  { file: 'src/host/entry/09-methods-toolbar-and-window-cleanup.ts', lines: [2112, 2417], role: 'methods-toolbar-and-window-cleanup' },
-  { file: 'src/host/entry/10-methods-attachments-and-open-trigger.ts', lines: [2418, 2648], role: 'methods-attachments-and-open-trigger' },
-  { file: 'src/host/entry/11-methods-open-mind-flow.ts', lines: [2649, 2935], role: 'methods-open-mind-flow' },
-  { file: 'src/host/entry/12-methods-serialize-item-and-ai-config.ts', lines: [2936, 3120], role: 'methods-serialize-item-and-ai-config' },
-  { file: 'src/host/entry/13-methods-prepare-paper-analysis.ts', lines: [3121, 3372], role: 'methods-prepare-paper-analysis' },
-  { file: 'src/host/entry/14-methods-analyze-paper-with-ai-begin.ts', lines: [3373, 3718], role: 'methods-analyze-paper-with-ai-begin' },
-  { file: 'src/host/entry/15-methods-analyze-paper-with-ai-end.ts', lines: [3719, 3770], role: 'methods-analyze-paper-with-ai-end' },
-  { file: 'src/host/entry/16-methods-save-mind-map-begin.ts', lines: [3771, 4079], role: 'methods-save-mind-map-begin' },
-  { file: 'src/host/entry/17-methods-save-mind-map-end.ts', lines: [4080, 4130], role: 'methods-save-mind-map-end' },
-  { file: 'src/host/entry/18-methods-shutdown-and-init-launch.ts', lines: [4131, 4209], role: 'methods-shutdown-and-init-launch' },
+  { file: 'src/host/entry/01-runtime-bootstrap-and-llm-client.ts', lines: [1, 239], role: 'runtime-bootstrap-and-llm-client' },
+  { file: 'src/host/entry/02-runtime-ai-evidence-and-items.ts', lines: [240, 408], role: 'runtime-ai-evidence-and-items' },
+  { file: 'src/host/entry/03-runtime-workspace-open-and-storage.ts', lines: [409, 576], role: 'runtime-workspace-open-and-storage' },
+  { file: 'src/host/entry/04-methods-item-pane-styles-and-init.ts', lines: [577, 929], role: 'methods-item-pane-styles-and-init' },
+  { file: 'src/host/entry/05-methods-item-pane-section-begin.ts', lines: [930, 1286], role: 'methods-item-pane-section-begin' },
+  { file: 'src/host/entry/06-methods-item-pane-section-end.ts', lines: [1287, 1600], role: 'methods-item-pane-section-end' },
+  { file: 'src/host/entry/07-methods-add-to-window-begin.ts', lines: [1601, 1932], role: 'methods-add-to-window-begin' },
+  { file: 'src/host/entry/08-methods-add-to-window-end.ts', lines: [1933, 2124], role: 'methods-add-to-window-end' },
+  { file: 'src/host/entry/09-methods-toolbar-and-window-cleanup.ts', lines: [2125, 2430], role: 'methods-toolbar-and-window-cleanup' },
+  { file: 'src/host/entry/10-methods-attachments-and-open-trigger.ts', lines: [2431, 2661], role: 'methods-attachments-and-open-trigger' },
+  { file: 'src/host/entry/11-methods-open-mind-flow.ts', lines: [2662, 2948], role: 'methods-open-mind-flow' },
+  { file: 'src/host/entry/12-methods-serialize-item-and-ai-config.ts', lines: [2949, 3133], role: 'methods-serialize-item-and-ai-config' },
+  { file: 'src/host/entry/13-methods-prepare-paper-analysis.ts', lines: [3134, 3385], role: 'methods-prepare-paper-analysis' },
+  { file: 'src/host/entry/14-methods-analyze-paper-with-ai-begin.ts', lines: [3386, 3731], role: 'methods-analyze-paper-with-ai-begin' },
+  { file: 'src/host/entry/15-methods-analyze-paper-with-ai-end.ts', lines: [3732, 3783], role: 'methods-analyze-paper-with-ai-end' },
+  { file: 'src/host/entry/16-methods-save-mind-map-begin.ts', lines: [3784, 4092], role: 'methods-save-mind-map-begin' },
+  { file: 'src/host/entry/17-methods-save-mind-map-end.ts', lines: [4093, 4143], role: 'methods-save-mind-map-end' },
+  { file: 'src/host/entry/18-methods-shutdown-and-init-launch.ts', lines: [4144, 4223], role: 'methods-shutdown-and-init-launch' },
 ];
 
 export const ENTRY_TARGET = {

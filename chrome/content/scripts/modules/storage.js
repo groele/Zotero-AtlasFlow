@@ -8,6 +8,12 @@
     const getIOUtils = () => deps.IOUtils || globalThis.IOUtils;
     const getConstants = () => deps.constants || globalThis.MindFlowConstants || {};
     let _workspaceWriteQueue = null;
+    function enqueue(work) {
+      const result = (_workspaceWriteQueue || Promise.resolve()).then(work);
+      _workspaceWriteQueue = result.catch(() => {
+      });
+      return result;
+    }
     let _workspaceRecoveredKeys = null;
     const _indexState = { indexLoaded: false };
     const _docBaseline = /* @__PURE__ */ new Map();
@@ -100,8 +106,7 @@
         const patch = JSON.parse(JSON.stringify(payload));
         const validate = (items) => (constants.validateHostInbox || globalThis.MindFlowConstants?.validateHostInbox)(items);
         validate(patch.additions || []);
-        const operation = (_workspaceWriteQueue || Promise.resolve()).catch(() => {
-        }).then(async () => {
+        return enqueue(async () => {
           const raw = await readFile(key);
           let items = validate(raw ? JSON.parse(raw) : []);
           items = items.filter((item) => item.id !== patch.removeId && !(patch.clearProcessed && item.isProcessed));
@@ -116,17 +121,13 @@
           await atomicWrite(key, JSON.stringify(items), "收集箱");
           return items;
         });
-        _workspaceWriteQueue = operation.catch(() => {
-        });
-        return operation;
       }
       if (action === "mutateSnapshots") {
         const key = checkedKey(`mindflow_snapshots_${payload.docId}`);
         const additions = JSON.parse(JSON.stringify(payload.snapshots || []));
         const validateSnapshots = (snapshots) => (constants.validateHostSnapshots || globalThis.MindFlowConstants?.validateHostSnapshots)(snapshots, payload.docId);
         validateSnapshots(additions);
-        const operation = (_workspaceWriteQueue || Promise.resolve()).catch(() => {
-        }).then(async () => {
+        return enqueue(async () => {
           const raw = await readFile(key);
           let snapshots = validateSnapshots(raw ? JSON.parse(raw) : []);
           snapshots = snapshots.filter((s) => s.id !== payload.removeSnapshotId);
@@ -138,14 +139,10 @@
           await atomicWrite(key, JSON.stringify(snapshots), "快照");
           return snapshots;
         });
-        _workspaceWriteQueue = operation.catch(() => {
-        });
-        return operation;
       }
       if (action === "deleteDocument") {
         const key = checkedKey(`mindflow_doc_${payload.id}`);
-        const operation = (_workspaceWriteQueue || Promise.resolve()).catch(() => {
-        }).then(async () => {
+        return enqueue(async () => {
           const raw = await readFile(key);
           if (!raw || (Number(JSON.parse(raw).revision) || 0) !== payload.expectedRevision) {
             throw new Error("MINDFLOW_REVISION_CONFLICT: 导图已被其他窗口修改或删除");
@@ -166,9 +163,6 @@
           }
           return true;
         });
-        _workspaceWriteQueue = operation.catch(() => {
-        });
-        return operation;
       }
       if (action === "setMany" || action === "commitDocument") {
         const committing = action === "commitDocument";
@@ -180,8 +174,7 @@
           if (key.startsWith("mindflow_deleted_doc_")) throw new Error("删除标记只能通过带版本校验的操作写入");
           if (typeof value !== "string") throw new Error("AtlasFlow 本地保存内容必须是文本");
         }
-        const operation = (_workspaceWriteQueue || Promise.resolve()).catch(() => {
-        }).then(async () => {
+        return enqueue(async () => {
           await IOUtils.makeDirectory(directory, { createAncestors: true, ignoreExisting: true });
           let savedDocument = null;
           let baseText = null;
@@ -263,15 +256,11 @@
           if (savedDocument && !payload.force && !preserve) await constants.saveLocalCopy?.(Zotero, PathUtils, IOUtils, savedDocument, baseText);
           return savedDocument || true;
         });
-        _workspaceWriteQueue = operation.catch(() => {
-        });
-        return operation;
       }
       if (action === "remove") {
         const key = checkedKey(payload.key);
         if (/^mindflow_(?:deleted_)?doc_/.test(key)) throw new Error("请通过带版本校验的导图删除或恢复操作管理文件");
-        const operation = (_workspaceWriteQueue || Promise.resolve()).catch(() => {
-        }).then(async () => {
+        return enqueue(async () => {
           const path = fileFor(key);
           if (await IOUtils.exists(path)) await IOUtils.remove(path);
           try {
@@ -281,9 +270,6 @@
           }
           return true;
         });
-        _workspaceWriteQueue = operation.catch(() => {
-        });
-        return operation;
       }
       if (action === "getAll" || action === "keys" || action === "listDocs") {
         const keys = /* @__PURE__ */ new Set();
@@ -327,6 +313,14 @@
     }
     return {
       workspaceStorage,
+      backups: deps.createLocalBackups(getZotero(), getPathUtils(), deps.version, {
+        getWorkspaceDir,
+        fileFor,
+        readFile,
+        keys: () => workspaceStorage("keys"),
+        validators: getConstants(),
+        io: getIOUtils()
+      }, enqueue, deps.createBackup),
       get pendingWrites() {
         return _workspaceWriteQueue;
       },

@@ -2,7 +2,7 @@
 
 # Zotero AtlasFlow · 知图
 
-**v0.0.4** · [下载 XPI](https://github.com/groele/Zotero-AtlasFlow/releases/download/v0.0.4/zotero-atlasflow-0.0.4.xpi) · [English](README.en.md) · [项目仓库](https://github.com/groele/Zotero-AtlasFlow)
+**v0.0.6** · [下载 XPI](https://github.com/groele/Zotero-AtlasFlow/releases/download/v0.0.6/zotero-atlasflow-0.0.6.xpi) · [English](README.en.md) · [项目仓库](https://github.com/groele/Zotero-AtlasFlow)
 
 以研究专题为入口，整理文献、PDF 批注和自己的判断。每条证据保留出处和独立摘录，便于回到原文核对。
 
@@ -36,7 +36,7 @@
 
 ## 安装与迁移
 
-[下载安装包](https://github.com/groele/Zotero-AtlasFlow/releases/download/v0.0.4/zotero-atlasflow-0.0.4.xpi)。请先保存并备份当前工作，然后进入 **工具 → 插件 → 齿轮菜单 → 从文件安装插件**，选中 XPI。重启后核对专题、导图、偏好和批注链接。
+[下载安装包](https://github.com/groele/Zotero-AtlasFlow/releases/download/v0.0.6/zotero-atlasflow-0.0.6.xpi)。请先保存并备份当前工作，然后进入 **工具 → 插件 → 齿轮菜单 → 从文件安装插件**，选中 XPI。重启后核对专题、导图、偏好和批注链接。
 
 AtlasFlow 继承 [Zotero MindFlow](https://github.com/groele/Zotero-MindFlow) 的插件 ID。旧版用户需要手动覆盖安装一次，无需卸载。两代插件共用数据和设置，不能并装。历史附件仍使用 `.mindflow` 格式。已有的独立导图文集和归档条目保留原名。
 
@@ -44,14 +44,23 @@ AtlasFlow 继承 [Zotero MindFlow](https://github.com/groele/Zotero-MindFlow) �
 
 ## 验证与开发
 
-清单声明 Zotero 10.0 至 12.*，原生验证使用隔离配置。详细迁移说明、验证方法及范围见 [v0.0.4 说明](docs/releases/v0.0.4.md)。
+清单声明 Zotero 10.0 至 12.*，原生验证使用隔离配置。详细迁移说明、验证方法及范围见 [v0.0.6 说明](docs/releases/v0.0.6.md)。
 
 ```powershell
 npm ci
 npm --prefix source ci
 npm test
-python scripts/package-xpi.py --output tests/zotero-atlasflow-0.0.4.xpi --report tests/package.json
-python scripts/package-xpi.py --verify-only --output tests/zotero-atlasflow-0.0.4.xpi
+python scripts/package-xpi.py --output tests/zotero-atlasflow-0.0.6.xpi --report tests/package.json
+python scripts/package-xpi.py --verify-only --output tests/zotero-atlasflow-0.0.6.xpi
 ```
 
 本项目独立维护。详见 [维护规范](AGENTS.md)、[版本策略](docs/release-tag-policy.md)、[MIT 许可证](LICENSE) 和 [第三方说明](THIRD_PARTY.md)。
+
+## 本地工作区备份
+
+打开 **设置 → Zotero AtlasFlow → 归档备份 → 本地备份与恢复**。Windows 默认将备份放在 `D:\Zotero Flow\AtlasFlow\backups\<配置标识>\snapshots`。选择自定义根目录时会自动补齐插件子目录。没有 D 盘的设备使用本机配置附近的独立目录。更换目录只影响后续备份，切回原目录即可查看原有记录。
+
+- 默认每 24 小时检查已保存的导图、专题、历史与收集箱。内容变化后写入新备份，保留 11 份自动备份。手动及恢复前的备份单独保留。
+- 选择备份并校验后，可补回缺失文件，或将一份旧导图恢复为不带原归档关联、元数据和历史的独立副本。补回时跳过已有和已标记删除的导图。重新打开工作台查看结果。
+- 每份备份包含 `manifest.json` 和 `data/workspace.json`，以 SHA-256 核对完整性，按 Zotero 配置与数据目录隔离。仅支持同一配置和数据目录直接恢复。单份工作区上限为 128 MiB。备份未加密，请限制目录访问。
+- 原工作目录、额外保存目录和 WebDAV 设置保持不变。备份不含账号配置、同步队列、PDF 或 Zotero 附件，请另行备份 Zotero 文库。

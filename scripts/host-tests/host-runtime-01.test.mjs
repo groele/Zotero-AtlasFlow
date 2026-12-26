@@ -13,7 +13,7 @@ import {
 } from '../host-fixture.mjs';
 
 test('persistence domains stay under 360 lines with no duplicate facade methods', () => {
-  for (const name of ['storage.js', 'workspace-lifecycle.js', 'note-sync.js', 'item-pane-visibility.js']) {
+  for (const name of ['storage.js', 'backup-snapshots.js', 'backup-service.js', 'workspace-lifecycle.js', 'note-sync.js', 'item-pane-visibility.js']) {
     const code = fs.readFileSync(path.join(root, 'chrome/content/scripts/modules', name), 'utf8');
     assert.ok(code.trimEnd().split(/\r?\n/).length <= 360, name);
   }

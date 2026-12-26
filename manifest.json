@@ -1,7 +1,7 @@
 {
   "manifest_version": 2,
   "name": "Zotero AtlasFlow",
-  "version": "0.0.4",
+  "version": "0.0.6",
   "description": "Map research topics, link PDF annotations and organize evidence in Zotero.",
   "homepage_url": "https://github.com/groele/Zotero-AtlasFlow",
   "author": "groele",

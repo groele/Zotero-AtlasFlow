@@ -1,4 +1,5 @@
     async finishShutdown() {
+      await mfStorage.backups?.stop();
       for (const job of this._aiJobs?.values() || []) job.cancel();
       this._aiJobs?.clear();
       // Direct injected API calls bypass the message-job map and need the same cleanup.

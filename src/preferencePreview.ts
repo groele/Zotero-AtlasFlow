@@ -132,7 +132,7 @@ export function updatePresentation(doc: Document): void {
   if (get('autoSnapshotEnabled').checked) {
     set('snapshots', 'interval', { minutes:get('autoSnapshotIntervalMinutes').value });
   } else set('snapshots', 'off');
-  set('mirror', get('customSavePath').value ? 'configured' : 'unconfigured');
+  set('mirror', (doc.getElementById('mf-local-enabled') as HTMLInputElement | null)?.checked ? 'auto' : 'manual');
   set('cloud', !get('webdav-enabled').checked ? 'off' : get('webdav-autoSyncOnSave').checked ? 'auto' : 'manual');
   const placements = [...doc.querySelectorAll<HTMLSelectElement>('#mindflow-group-placement select')];
   set('placement', 'visible', { count: placements.filter(s => !s.disabled && s.value !== 'hidden').length });

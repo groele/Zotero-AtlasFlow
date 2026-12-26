@@ -15,6 +15,7 @@
  */
 
 import { ROOT, PREFIX, DEFAULTS, LEGACY, NATIVE_DEFAULTS, T } from './preferenceSchema';
+import { bindLocalBackups } from './backupControls';
 import { bindPreferencesPane } from './preferenceNavigation';
 import { FIELDS } from './preferenceFields';
 import { prefGet, getPath, readSettings, writeSettings } from './preferenceStore';
@@ -106,6 +107,7 @@ export function init(win: Window): void {
     }
 
     bindPreferencesPane(win, signal);
+    bindLocalBackups(win, signal);
     updateDependencies(doc);
 
     const resetButton = doc.getElementById('mindflow-btn-reset-defaults');
@@ -122,6 +124,7 @@ export function init(win: Window): void {
           for (const [key, value] of Object.entries(NATIVE_DEFAULTS)) {
             Zotero.Prefs.set(PREFIX + key, value, true);
           }
+          Zotero.MindFlow?.Modules?.storage?.backups?.configure(true, 24, 11);
           init(win);
           status(doc, '', false, 'reset');
         } catch (error: any) {

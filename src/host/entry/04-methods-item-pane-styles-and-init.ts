@@ -182,6 +182,7 @@
       this._shutdownSave = async () => {
         if (!this._lifecycleActive) return;
         this.captureAllWorkspaces();
+        await mfStorage.backups?.stop();
         await this.drainPendingWrites();
       };
       Zotero.addShutdownListener?.(this._shutdownSave);
@@ -190,6 +191,13 @@
         this._shutdownBarrier = AsyncShutdown.profileBeforeChange;
         this._shutdownBarrier.addBlocker('AtlasFlow: saving workspace documents', this._shutdownSave);
       } catch (error) { Zotero.logError?.('[AtlasFlow] Shutdown barrier registration failed: ' + error); }
+      if (typeof Cc !== 'undefined' && Cc['@mozilla.org/timer;1']) {
+        mfStorage.backups?.start((callback, delay) => {
+          const timer = Cc['@mozilla.org/timer;1'].createInstance(Ci.nsITimer);
+          timer.initWithCallback(callback, delay, Ci.nsITimer.TYPE_ONE_SHOT);
+          return timer;
+        });
+      }
       this.initWindowListener();
       // Inject into any existing windows
       const windows = Services.wm.getEnumerator('navigator:browser');

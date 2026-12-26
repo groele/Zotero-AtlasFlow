@@ -125,6 +125,19 @@ async function runMigration() {
       Zotero.Prefs.get('extensions.mindflow.aiMaxPdfPages',true)===50,'Native preferences preserved');
     check(JSON.parse(Zotero.Prefs.get('mindflow.mindflow_app_settings',true)).zoomStep===0.2,'Workbench settings preserved');
     const snaps=await readStore('mindflow_snapshots_'+seed.mapId);
+    const backups=host.Modules?.storage?.backups;
+    if(backups && phase==='manual'){
+      const before=await workspace('get',{key:'mindflow_doc_'+seed.mapId});
+      const id=await backups.save();
+      const maps=await backups.verify(id);
+      check(maps.some(m=>m.id===seed.mapId),'Existing map backed up under original identity');
+      const folder=(await backups.details()).snapshots;
+      const payload=JSON.parse(await IOUtils.readUTF8(PathUtils.join(folder,id,'data','workspace.json')));
+      check(payload.records['mindflow_doc_'+seed.mapId]===before &&
+        (await workspace('get',{key:'mindflow_doc_'+seed.mapId}))===before,'Backup preserves original workspace bytes');
+      check(JSON.stringify(JSON.parse(payload.records['mindflow_snapshots_'+seed.mapId]))===JSON.stringify(snaps),'Map history backed up');
+      check(!Object.hasOwn(payload.records,'mindflow_app_settings'),'Preferences excluded from backup');
+    }
     check(snaps.some(s=>s.id==='restorepoint' && JSON.parse(s.data).root.children[0].link===seed.uri),'Snapshot read back');
     if(seed.hasTopic){
       const topic=await readStore('mindflow_doc_'+seed.files.find(f=>f[0].startsWith('topic_'))[0]);

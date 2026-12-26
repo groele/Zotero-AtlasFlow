@@ -13,3 +13,4 @@ import './host-tests/host-runtime-07.test.mjs';
 import './host-tests/host-runtime-08.test.mjs';
 import './host-tests/host-runtime-09.test.mjs';
 import './host-tests/local-copy.test.mjs';
+import './host-tests/local-backups.test.mjs';

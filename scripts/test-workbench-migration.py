@@ -67,6 +67,7 @@ def run(args):
         "applications":{"zotero":helper_app}, "browser_specific_settings":{"zotero":helper_app}})
     shutil.copyfile(ROOT / 'scripts/native-migration.js', helper / 'bootstrap.js')
     prefs = {
+        "extensions.mindflow.backup.directory":str(root / "archives"),
         "extensions.zotero.useDataDir":True, "extensions.zotero.dataDir":str(data),
         "extensions.zotero.firstRun2":False, "extensions.zotero.firstRunGuidance":False,
         "extensions.zotero.warnOnUnsafeDataDir":False, "extensions.zotero.httpServer.enabled":False,
