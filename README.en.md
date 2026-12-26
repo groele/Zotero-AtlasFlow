@@ -2,7 +2,7 @@
 
 # Zotero AtlasFlow
 
-**v0.0.8** · [Download XPI](https://github.com/groele/Zotero-AtlasFlow/releases/download/v0.0.8/zotero-atlasflow-0.0.8.xpi) · [简体中文](README.md) · [Repository](https://github.com/groele/Zotero-AtlasFlow)
+**v0.0.9** · [Download XPI](https://github.com/groele/Zotero-AtlasFlow/releases/download/v0.0.9/zotero-atlasflow-0.0.9.xpi) · [简体中文](README.md) · [Repository](https://github.com/groele/Zotero-AtlasFlow)
 
 Organize papers, PDF annotations and ideas by research topic. Each excerpt retains its source link and an independent copy for later comparison.
 
@@ -32,7 +32,7 @@ Without a selected paper, maps stay local. To keep an additional copy, select a 
 
 ## Installation and migration
 
-Save your work and back up your maps. Choose **Tools → Plugins → gear menu → Install Plugin From File** and select `zotero-atlasflow-0.0.8.xpi`. Restart Zotero and check your maps, preferences and annotation links.
+Save your work and back up your maps. Choose **Tools → Plugins → gear menu → Install Plugin From File** and select `zotero-atlasflow-0.0.9.xpi`. Restart Zotero and check your maps, preferences and annotation links.
 
 AtlasFlow shares its add-on ID with [Zotero MindFlow](https://github.com/groele/Zotero-MindFlow). Install it over MindFlow once. Both versions use the same local data, preferences and `.mindflow` attachments, so only one can be installed at a time. Existing collections and archive items retain their names.
 
@@ -40,14 +40,14 @@ Zotero uses the [AtlasFlow update feed](zotero/update.json) for subsequent relea
 
 ## Development
 
-The manifest declares Zotero 10.0 through 12.*. See the [migration notes](docs/releases/v0.0.8.md) for validation scope and [release policy](docs/release-tag-policy.md) for packaging.
+The manifest declares Zotero 10.0 through 12.*. See the [migration notes](docs/releases/v0.0.9.md) for validation scope and [release policy](docs/release-tag-policy.md) for packaging.
 
 ```powershell
 npm ci
 npm --prefix source ci
 npm test
-python scripts/package-xpi.py --output tests/zotero-atlasflow-0.0.8.xpi --report tests/package.json
-python scripts/package-xpi.py --verify-only --output tests/zotero-atlasflow-0.0.8.xpi
+python scripts/package-xpi.py --output tests/zotero-atlasflow-0.0.9.xpi --report tests/package.json
+python scripts/package-xpi.py --verify-only --output tests/zotero-atlasflow-0.0.9.xpi
 ```
 
 AtlasFlow is independently maintained. See [LICENSE](LICENSE) and [THIRD_PARTY.md](THIRD_PARTY.md).

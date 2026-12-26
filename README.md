@@ -2,7 +2,7 @@
 
 # Zotero AtlasFlow · 知图
 
-**v0.0.8** · [下载 XPI](https://github.com/groele/Zotero-AtlasFlow/releases/download/v0.0.8/zotero-atlasflow-0.0.8.xpi) · [English](README.en.md) · [项目仓库](https://github.com/groele/Zotero-AtlasFlow)
+**v0.0.9** · [下载 XPI](https://github.com/groele/Zotero-AtlasFlow/releases/download/v0.0.9/zotero-atlasflow-0.0.9.xpi) · [English](README.en.md) · [项目仓库](https://github.com/groele/Zotero-AtlasFlow)
 
 以研究专题为入口，整理文献、PDF 批注和自己的判断。每条证据保留出处和独立摘录，便于回到原文核对。
 
@@ -36,7 +36,7 @@
 
 ## 安装与迁移
 
-[下载安装包](https://github.com/groele/Zotero-AtlasFlow/releases/download/v0.0.8/zotero-atlasflow-0.0.8.xpi)。请先保存并备份当前工作，然后进入 **工具 → 插件 → 齿轮菜单 → 从文件安装插件**，选中 XPI。重启后核对专题、导图、偏好和批注链接。
+[下载安装包](https://github.com/groele/Zotero-AtlasFlow/releases/download/v0.0.9/zotero-atlasflow-0.0.9.xpi)。请先保存并备份当前工作，然后进入 **工具 → 插件 → 齿轮菜单 → 从文件安装插件**，选中 XPI。重启后核对专题、导图、偏好和批注链接。
 
 AtlasFlow 继承 [Zotero MindFlow](https://github.com/groele/Zotero-MindFlow) 的插件 ID。旧版用户需要手动覆盖安装一次，无需卸载。两代插件共用数据和设置，不能并装。历史附件仍使用 `.mindflow` 格式。已有的独立导图文集和归档条目保留原名。
 
@@ -44,14 +44,14 @@ AtlasFlow 继承 [Zotero MindFlow](https://github.com/groele/Zotero-MindFlow) �
 
 ## 验证与开发
 
-清单声明 Zotero 10.0 至 12.*，原生验证使用隔离配置。详细迁移说明、验证方法及范围见 [v0.0.8 说明](docs/releases/v0.0.8.md)。
+清单声明 Zotero 10.0 至 12.*，原生验证使用隔离配置。详细迁移说明、验证方法及范围见 [v0.0.9 说明](docs/releases/v0.0.9.md)。
 
 ```powershell
 npm ci
 npm --prefix source ci
 npm test
-python scripts/package-xpi.py --output tests/zotero-atlasflow-0.0.8.xpi --report tests/package.json
-python scripts/package-xpi.py --verify-only --output tests/zotero-atlasflow-0.0.8.xpi
+python scripts/package-xpi.py --output tests/zotero-atlasflow-0.0.9.xpi --report tests/package.json
+python scripts/package-xpi.py --verify-only --output tests/zotero-atlasflow-0.0.9.xpi
 ```
 
 本项目独立维护。详见 [维护规范](AGENTS.md)、[版本策略](docs/release-tag-policy.md)、[MIT 许可证](LICENSE) 和 [第三方说明](THIRD_PARTY.md)。
