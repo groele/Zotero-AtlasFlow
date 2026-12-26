@@ -130,7 +130,7 @@
       .mf-pane-wrap .mf-tool-btn-pdf { color: var(--mf-action); }
       .mf-pane-wrap .mf-action-status:empty { display: none; }
       .mf-pane-wrap .mf-action-status { color: light-dark(#a03629,#ffb6ab); }
-      .mf-pane-wrap :is(.mf-maps-section,[data-section="create"],.mindflow-pane-actions) {
+      .mf-pane-wrap :is(.mf-maps-section,[data-section="create"]) {
         border-top: 1px solid var(--mf-line); padding-top: 10px; margin-top: 5px;
       }
       .mf-pane-wrap .mf-map-count {
@@ -163,50 +163,88 @@
         display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 6px; align-items: stretch;
       }
       .mf-pane-wrap .mf-template-select {
-        width: 100%; min-height: 29px; padding-inline: 6px; text-overflow: ellipsis;
+        width: 100%; min-height: 32px; padding-inline: 6px; text-overflow: ellipsis;
         border-color: var(--mf-line); background-color: var(--material-background, light-dark(#fff,#242424));
       }
       .mf-pane-wrap .mf-template-select:hover { border-color: var(--mf-outline); }
       .mf-pane-wrap .mf-btn-primary {
         background: var(--mf-active); color: var(--mf-action); border-color: var(--mf-outline);
-        min-height: 29px; padding-inline: 9px; font-weight: 600;
+        min-height: 32px; padding-inline: 9px; font-weight: 600;
       }
       .mf-pane-wrap .mf-btn-primary:enabled:hover {
         background: color-mix(in srgb,var(--mf-blue) 19%,transparent); color: var(--mf-action); border-color: var(--mf-blue);
       }
       .mf-pane-wrap .mindflow-pane-actions {
-        grid-template-columns: repeat(3,minmax(0,1fr)); gap: 2px; padding-top: 7px;
+        grid-template-columns: repeat(3,minmax(0,1fr)); align-items: stretch;
+        margin-block: 3px 1px; padding: 2px; gap: 5px;
+        border: 1px solid var(--mf-line); border-radius: 6px;
+        background: var(--material-background, light-dark(#ffffffa6,#ffffff08));
       }
+      /* Native Zotero buttons have a fixed block size. Keep the focus and hover
+         backgrounds around both the glyph and the label, including at high zoom. */
       .mf-pane-wrap .mindflow-pane-actions button {
-        flex-direction: column; gap: 5px; font-size: 12px; line-height: 1.35; color: var(--mf-muted);
-        padding: 6px 1px; border-radius: 5px; text-wrap: balance;
+        position: relative; flex-direction: row; gap: 4px;
+        block-size: auto !important; min-block-size: 28px !important; max-block-size: none !important;
+        padding: 4px 2px; border-radius: 4px; color: var(--mf-ink);
+        font-size: 12px; line-height: 1.4; text-wrap: balance;
       }
-      .mf-pane-wrap .mindflow-pane-actions button:hover:enabled { color: var(--mf-action); background: var(--mf-active); }
+      .mf-pane-wrap .mindflow-pane-actions button + button::after {
+        content: ''; position: absolute; inset-inline-start: -4px; inset-block: 5px;
+        inline-size: 1px; background: var(--mf-line); pointer-events: none;
+      }
+      .mf-pane-wrap .mindflow-pane-actions button:is(:hover,:focus-visible):enabled {
+        color: var(--mf-action); background: var(--mf-active);
+      }
+      .mf-pane-wrap .mindflow-pane-actions button:enabled:active {
+        background: color-mix(in srgb,var(--mf-blue) 20%,transparent);
+      }
       .mf-pane-wrap button:is([data-mindflow-action],.mf-btn-primary,.mf-btn-refresh)::before,
       .mf-pane-wrap .mf-map-card-top::before {
         content: ''; flex: none; width: 14px; height: 14px; background-color: currentColor;
         mask: var(--glyph) center / contain no-repeat;
       }
       .mf-pane-wrap .mf-map-card-top::before, .mf-pane-wrap .mf-reading button[data-mindflow-action]::before { background-color: var(--mf-blue); }
-      .mf-pane-wrap .mindflow-pane-actions button[data-mindflow-action]::before { width: 17px; height: 17px; }
+      .mf-pane-wrap .mindflow-pane-actions button[data-mindflow-action]::before { width: 14px; height: 14px; background-color: var(--mf-muted); }
       .mf-pane-wrap .mindflow-pane-actions button[data-mindflow-action="workbench"]::before { background-color: var(--mf-action); }
+      .mf-pane-wrap .mindflow-pane-actions button[data-mindflow-action]:is(:hover,:focus-visible)::before {
+        background-color: var(--mf-action);
+      }
       .mf-pane-wrap .mf-reading button[data-mindflow-action="workspace"]::before {
         background-color: light-dark(#17796f,#65cdbf);
       }
       .mf-pane-wrap .mf-reading button:enabled:hover { background-color: var(--mf-active); color: var(--mf-action); }
-      @container atlas (max-width: 260px) {
+      @container atlas (max-width: 286px) {
+        .mf-pane-wrap .mindflow-pane-actions button {
+          flex-direction: column; gap: 3px; padding: 4px 1px; min-block-size: 44px !important;
+        }
+        .mf-pane-wrap .mindflow-pane-actions button + button::after { inset-block: 7px; }
+      }
+      @container atlas (max-width: 242px) {
         .mf-pane-wrap .mf-create-section { grid-template-columns: minmax(0,1fr); }
         .mf-pane-wrap .mf-card-btn { padding-inline: 3px; }
         .mf-pane-wrap .mf-map-card-actions { margin-inline-start: 0; }
-        .mf-pane-wrap .mindflow-pane-actions { grid-template-columns: 1fr .9fr 1.15fr; }
         .mf-pane-wrap .mf-map-card { padding-inline: 7px; }
       }
-      @container atlas (max-width: 204px) {
-        .mf-pane-wrap .mf-reading, .mf-pane-wrap .mindflow-pane-actions { grid-template-columns: minmax(0,1fr); }
+      @container atlas (max-width: 195px) {
+        .mf-pane-wrap .mf-reading { grid-template-columns: minmax(0,1fr); }
         .mf-pane-wrap .mf-reading::after { display: none; }
-        .mf-pane-wrap .mindflow-pane-actions button { flex-direction: row; justify-content: start; gap: 8px; padding: 5px; }
+        .mf-pane-wrap .mindflow-pane-actions { gap: 2px; padding-inline: 1px; }
+        .mf-pane-wrap .mindflow-pane-actions button + button::after { display: none; }
         .mf-pane-wrap .mf-map-card-top { grid-template-columns: 14px minmax(0,1fr); }
         .mf-pane-wrap .mf-map-card-meta { grid-column: 2; }
+      }
+      @container atlas (max-width: 217px) {
+        .mf-pane-wrap .mindflow-pane-actions:lang(en) { grid-template-columns: minmax(0,1fr); gap: 1px; }
+        .mf-pane-wrap .mindflow-pane-actions:lang(en) button {
+          flex-direction: row; justify-content: start; gap: 7px; padding-inline: 6px; min-block-size: 28px !important;
+        }
+        .mf-pane-wrap .mindflow-pane-actions:lang(en) button + button::after { display: none; }
+      }
+      @container atlas (max-width: 163px) {
+        .mf-pane-wrap .mindflow-pane-actions { grid-template-columns: minmax(0,1fr); }
+        .mf-pane-wrap .mindflow-pane-actions button {
+          flex-direction: row; justify-content: start; gap: 7px; padding-inline: 6px; min-block-size: 28px !important;
+        }
       }
       @media (prefers-reduced-motion: reduce) { .mf-pane-wrap button { transition: none; } }
       @media (forced-colors: active) {
@@ -511,11 +549,13 @@
       }
     });
     const toolsGrid = createEl("div", "mindflow-pane-actions");
-    const toolWorkbench = createEl("button", "mf-tool-btn", T("导图工作台", "Workspace"));
+    toolsGrid.setAttribute("lang", T("zh-CN", "en-US"));
+    const toolWorkbench = createEl("button", "mf-tool-btn", T("工作台", "Workspace"));
     toolWorkbench.type = "button";
     toolWorkbench.setAttribute("data-l10n-id", "mindflow-item-pane-action-workbench");
     toolWorkbench.setAttribute("data-mindflow-action", "workbench");
-    toolWorkbench.title = T("进入 AtlasFlow 总工作台，查看和管理已有导图", "Open the AtlasFlow workspace to browse and manage maps");
+    toolWorkbench.setAttribute("data-l10n-attrs", "aria-description");
+    toolWorkbench.setAttribute("aria-description", T("进入 AtlasFlow 总工作台，查看和管理已有导图", "Open the AtlasFlow workspace to browse and manage maps"));
     onClick(toolWorkbench, async (e = {}) => {
       e.preventDefault?.();
       e.stopPropagation?.();
@@ -605,19 +645,21 @@
     toolImport.disabled = false;
     toolImport.type = "button";
     toolImport.setAttribute?.("data-mindflow-action", "import");
-    toolImport.title = T("导入 AtlasFlow、JSON、Markdown 或 OPML 导图文件", "Import a AtlasFlow, JSON, Markdown, or OPML map file");
+    toolImport.setAttribute("data-l10n-attrs", "aria-description");
+    toolImport.setAttribute("aria-description", T("导入 AtlasFlow、JSON、Markdown 或 OPML 导图文件", "Import an AtlasFlow, JSON, Markdown, or OPML map file"));
     onClick(toolImport, async (e = {}) => {
       e.preventDefault?.();
       e.stopPropagation?.();
       await host.openMindFlow({ mode: "import_file" }, win);
     });
     toolsGrid.appendChild(toolImport);
-    const toolBlank = createEl("button", "mf-tool-btn", T("独立空白导图", "Blank map"));
+    const toolBlank = createEl("button", "mf-tool-btn", T("空白导图", "Blank map"));
     toolBlank.setAttribute("data-l10n-id", "mindflow-item-pane-action-blank");
     toolBlank.disabled = false;
     toolBlank.type = "button";
     toolBlank.setAttribute?.("data-mindflow-action", "blank");
-    toolBlank.title = T("新建不绑定本文献的独立空白思维导图", "Create a blank map that is not linked to this item");
+    toolBlank.setAttribute("data-l10n-attrs", "aria-description");
+    toolBlank.setAttribute("aria-description", T("新建不绑定本文献的独立空白思维导图", "Create a blank map that is not linked to this item"));
     onClick(toolBlank, async (e = {}) => {
       e.preventDefault?.();
       e.stopPropagation?.();

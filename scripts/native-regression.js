@@ -305,6 +305,11 @@
       const action = id => panel.querySelector(`[data-mindflow-action="${id}"]`);
       check(['ai','workspace','import','blank','workbench'].every(id => action(id)) && panel.querySelector('.mf-btn-primary') && panel.querySelector('.mf-btn-refresh'), 'missing sidebar action');
       check(!action('pdf'), 'paper without PDF exposes a PDF shortcut');
+      for (const id of ['workbench', 'import', 'blank']) {
+        const button = action(id);
+        check(!button.title && button.getAttribute('aria-description'), 'unexpected localized tooltip: ' + id);
+        check(button.scrollHeight <= button.clientHeight + 1, 'clipped sidebar tool: ' + id);
+      }
       const open = hostRuntime.openMindFlow, openAttachment = hostRuntime.openMindflowAttachment, calls = [];
       hostRuntime.openMindFlow = options => calls.push(options);
       hostRuntime.openMindflowAttachment = attachment => calls.push({ mode: 'open_attachment', parentID: attachment.parentItemID });
@@ -327,6 +332,12 @@
           panel.style.maxWidth = width + 'px';
           await Zotero.Promise.delay(80);
           check(panel.scrollWidth <= panel.clientWidth + 1, 'sidebar overflows at ' + width + 'px');
+          const bar = panel.querySelector('.mindflow-pane-actions');
+          const tools = [...bar.querySelectorAll('button')].map(el => el.getBoundingClientRect());
+          check(tools.length === 3 && tools.every(box => Math.abs(box.width - tools[0].width) < 1),
+            'sidebar footer buttons must be equal width');
+          check(Math.abs(tools[1].left + tools[1].right - bar.getBoundingClientRect().left - bar.getBoundingClientRect().right) < 2,
+            'middle footer action must be centered');
           for (const button of panel.querySelectorAll('button')) {
             const box = button.getBoundingClientRect(), parent = panel.getBoundingClientRect();
             check(box.width > 0 && box.height > 0, 'button is not visible at ' + width + 'px');

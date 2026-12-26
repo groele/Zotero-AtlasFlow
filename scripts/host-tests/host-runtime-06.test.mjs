@@ -215,6 +215,10 @@ test('sidebar quick actions follow the selected PDF parent and keep standalone i
   await action('ai').click();
   assert.equal(opened[0].mode, 'ai_analyze');
   assert.equal(opened[0].items[0].id, paper.id);
+  for (const key of ['workbench', 'import', 'blank']) {
+    assert.ok(action(key).attrs['aria-description']);
+    assert.ok(!action(key).title, 'native tooltips would overlap the toolbar');
+  }
   await action('workspace').click();
   assert.equal(opened[1].targetMode, 'window');
   await action('import').click();

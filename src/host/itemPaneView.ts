@@ -123,11 +123,13 @@ export async function renderItemPaneContent(opts: {
     }
   });
   const toolsGrid = createEl('div', 'mindflow-pane-actions');
-  const toolWorkbench = createEl('button', 'mf-tool-btn', T('导图工作台', 'Workspace'));
+  toolsGrid.setAttribute('lang', T('zh-CN', 'en-US'));
+  const toolWorkbench = createEl('button', 'mf-tool-btn', T('工作台', 'Workspace'));
   toolWorkbench.type = 'button';
   toolWorkbench.setAttribute('data-l10n-id', 'mindflow-item-pane-action-workbench');
   toolWorkbench.setAttribute('data-mindflow-action', 'workbench');
-  toolWorkbench.title = T('进入 AtlasFlow 总工作台，查看和管理已有导图', 'Open the AtlasFlow workspace to browse and manage maps');
+  toolWorkbench.setAttribute('data-l10n-attrs', 'aria-description');
+  toolWorkbench.setAttribute('aria-description', T('进入 AtlasFlow 总工作台，查看和管理已有导图', 'Open the AtlasFlow workspace to browse and manage maps'));
   onClick(toolWorkbench, async (e: any = {}) => {
     e.preventDefault?.(); e.stopPropagation?.();
     try {
@@ -213,18 +215,20 @@ export async function renderItemPaneContent(opts: {
   toolImport.disabled = false;
   toolImport.type = 'button';
   toolImport.setAttribute?.('data-mindflow-action', 'import');
-  toolImport.title = T('导入 AtlasFlow、JSON、Markdown 或 OPML 导图文件', 'Import a AtlasFlow, JSON, Markdown, or OPML map file');
+  toolImport.setAttribute('data-l10n-attrs', 'aria-description');
+  toolImport.setAttribute('aria-description', T('导入 AtlasFlow、JSON、Markdown 或 OPML 导图文件', 'Import an AtlasFlow, JSON, Markdown, or OPML map file'));
   onClick(toolImport, async (e: any = {}) => {
     e.preventDefault?.(); e.stopPropagation?.();
     await host.openMindFlow({ mode: 'import_file' }, win);
   });
   toolsGrid.appendChild(toolImport);
-  const toolBlank = createEl('button', 'mf-tool-btn', T('独立空白导图', 'Blank map'));
+  const toolBlank = createEl('button', 'mf-tool-btn', T('空白导图', 'Blank map'));
   toolBlank.setAttribute('data-l10n-id', 'mindflow-item-pane-action-blank');
   toolBlank.disabled = false;
   toolBlank.type = 'button';
   toolBlank.setAttribute?.('data-mindflow-action', 'blank');
-  toolBlank.title = T('新建不绑定本文献的独立空白思维导图', 'Create a blank map that is not linked to this item');
+  toolBlank.setAttribute('data-l10n-attrs', 'aria-description');
+  toolBlank.setAttribute('aria-description', T('新建不绑定本文献的独立空白思维导图', 'Create a blank map that is not linked to this item'));
   onClick(toolBlank, async (e: any = {}) => {
     e.preventDefault?.(); e.stopPropagation?.();
     await host.openMindFlow({ mode: 'create_blank', forceNew: true }, win);
