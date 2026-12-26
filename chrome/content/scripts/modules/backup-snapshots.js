@@ -70,7 +70,7 @@
       ensure(z.isWin ? winPath.test(dir) : /^\/[^/]/.test(dir), "Absolute local folder required");
       const parts = dir.slice(z.isWin ? 3 : 1).replace(/[\\/]+$/, "").split(/[\\/]/);
       parts.forEach(checkPart);
-      ensure(!parts.some((p) => /^(?:windows|program files(?: \(x86\))?|storage|snapshots|p-[a-f0-9]{8,32}|(?:meta|bridge|ref|task|atlas|mind)flow)$/i.test(p)));
+      ensure(!parts.some((p) => /^(?:windows|program files(?: \(x86\))?|storage|snapshots|p-[a-f0-9]{8,32}|(?:meta|bridge|ref|task|atlas|mind|journal|paper)flow)$/i.test(p)));
       const canonical = path.normalize(dir);
       for (const test of [dir, canonical]) {
         const dst = `${compare(test)}/`;
@@ -154,7 +154,25 @@
       return children.map((file) => path.filename(file)).filter((id) => validId.test(id)).sort().reverse();
     }
     async function list(root) {
-      return ids((await folders(root)).snapshots);
+      const { snapshots, profile } = await folders(root);
+      const entries = await ids(snapshots);
+      for (let i = 0; i < entries.length; ) {
+        let end = i + 1;
+        while (end < entries.length && entries[i].slice(0, 15) === entries[end].slice(0, 15))
+          end++;
+        if (end > i + 1) {
+          const tied = [];
+          for (const id of entries.slice(i, end)) {
+            const m = await metadata(join(snapshots, id), profile, id).catch(() => void 0);
+            tied.push({ id, time: m?.createdAt ?? "" });
+          }
+          tied.sort((a, b) => b.time.localeCompare(a.time));
+          for (const [offset, item] of tied.entries())
+            entries[i + offset] = item.id;
+        }
+        i = end;
+      }
+      return entries;
     }
     async function metadata(dir, profile, id) {
       ensure(validId.test(id));
@@ -166,17 +184,21 @@
       ensure(m.format === format && m.schema === 1 && m.plugin === plugin && m.addonId === addonId && m.profile === profile && m.snapshot === id && Array.isArray(m.files) && ["auto", "manual", "pre-restore"].includes(m.kind) && typeof m.pluginVersion === "string" && typeof m.createdAt === "string" && new Date(m.createdAt).toISOString() === m.createdAt);
       ensure(m.files.length === 1 && m.files[0].path === "workspace.json");
       ensure(m.createdAt.slice(0, 19).replace(/[-:]/g, "") === id.slice(0, 15));
+      relatives(m.files.map((f) => f.path));
+      let total = 0;
+      for (const f of m.files) {
+        ensure(own(f, ["path", "bytes", "sha256"]) && Number.isSafeInteger(f.bytes) && f.bytes > 0);
+        ensure(typeof f.sha256 === "string" && /^[a-f0-9]{64}$/.test(f.sha256));
+        total += f.bytes;
+        ensure(total <= limit, "Backup too large");
+      }
       return m;
     }
     async function inspect(dir, profile, id) {
       const m = await metadata(dir, profile, id);
-      relatives(m.files.map((f) => f.path));
+      await inventory(dir, m);
       const data = {};
-      let total = 0;
       for (const f of m.files) {
-        ensure(own(f, ["path", "bytes", "sha256"]) && Number.isSafeInteger(f.bytes) && f.bytes > 0);
-        total += f.bytes;
-        ensure(total <= limit, "Backup too large");
         const file = child(dir, f.path);
         await inspectTree(path.parent(file));
         ensure((await direct(file, "regular")).size === f.bytes);
@@ -193,7 +215,7 @@
       const { snapshots, profile } = await folders(root);
       return (await inspect(join(snapshots, id), profile, id)).data;
     }
-    async function prune(dir, m) {
+    async function inventory(dir, m) {
       const dirs = /* @__PURE__ */ new Set([dir]);
       const files = [join(dir, "manifest.json")];
       for (const f of m.files) {
@@ -207,10 +229,18 @@
         }
       }
       const expected = /* @__PURE__ */ new Set([...files, ...dirs]);
-      for (const d of dirs) {
+      expected.delete(dir);
+      for (const d of [...dirs].sort((a, b) => a.length - b.length)) {
         await direct(d, "directory");
-        for (const item of await io.getChildren(d)) ensure(expected.has(item));
+        for (const item of await io.getChildren(d)) ensure(expected.delete(item));
       }
+      ensure(expected.size === 0);
+      return { dirs, files };
+    }
+    async function prune(dir, m) {
+      const { dirs, files } = await inventory(dir, m);
+      const current = await metadata(dir, m.profile, m.snapshot);
+      ensure(current.kind === "auto" && JSON.stringify(current) === JSON.stringify(m));
       const retiring = join(path.parent(dir), `.retired-${m.snapshot}`);
       await io.move(dir, retiring, { noOverwrite: true });
       const relocated = (p) => retiring + p.slice(dir.length);
@@ -219,8 +249,9 @@
     }
     async function rotate(snapshots, profile, keep) {
       const valid = [];
-      if ((await ids(snapshots)).length <= keep) return;
-      for (const id of await ids(snapshots)) {
+      const existing = await ids(snapshots);
+      if (existing.length <= keep) return;
+      for (const id of existing) {
         const dir = join(snapshots, id);
         let parsed;
         try {
