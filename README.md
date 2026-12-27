@@ -2,7 +2,7 @@
 
 # Zotero AtlasFlow · 知图
 
-本地候选 v0.0.19 · 优化导图搜索、替换和摘录快照。已发布版本为 **v0.0.18** · [下载 XPI](https://github.com/groele/Zotero-AtlasFlow/releases/download/v0.0.18/zotero-atlasflow-0.0.18.xpi) · [English](README.en.md) · [项目仓库](https://github.com/groele/Zotero-AtlasFlow)
+当前版本 **v0.0.19** · [下载 XPI](https://github.com/groele/Zotero-AtlasFlow/releases/download/v0.0.19/zotero-atlasflow-0.0.19.xpi) · [English](README.en.md) · [项目仓库](https://github.com/groele/Zotero-AtlasFlow)
 
 以研究专题为入口，整理文献、PDF 批注和自己的判断。每条证据保留出处和独立摘录，便于回到原文核对。
 
@@ -40,7 +40,7 @@
 
 ## 安装与迁移
 
-[下载安装包](https://github.com/groele/Zotero-AtlasFlow/releases/download/v0.0.18/zotero-atlasflow-0.0.18.xpi)。请先保存并备份当前工作，然后进入 **工具 → 插件 → 齿轮菜单 → 从文件安装插件**，选中 XPI。重启后核对专题、导图、偏好和批注链接。
+[下载安装包](https://github.com/groele/Zotero-AtlasFlow/releases/download/v0.0.19/zotero-atlasflow-0.0.19.xpi)。请先保存并备份当前工作，然后进入 **工具 → 插件 → 齿轮菜单 → 从文件安装插件**，选中 XPI。重启后核对专题、导图、偏好和批注链接。
 
 AtlasFlow 继承 [Zotero MindFlow](https://github.com/groele/Zotero-MindFlow) 的插件 ID。旧版用户需要手动覆盖安装一次，无需卸载。两代插件共用数据和设置，不能并装。历史附件仍使用 `.mindflow` 格式。已有的独立导图文集和归档条目保留原名。
 
