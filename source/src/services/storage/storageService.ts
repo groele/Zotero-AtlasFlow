@@ -69,7 +69,8 @@ export class StorageService {
     const activeId = await getItem(STORAGE_KEYS.ACTIVE_DOC_ID);
     if (activeId) {
       if (activeId === 'doc_welcome_default') {
-        await this.deleteDocument('doc_welcome_default');
+        const welcome = await this.getDocument(activeId, { trackRevision: false });
+        if (welcome) await this.deleteDocument(activeId, summaryForDoc(welcome));
       } else {
         const doc = await this.getDocument(activeId);
         if (doc && doc.id !== 'doc_welcome_default') return doc;
@@ -246,7 +247,8 @@ export class StorageService {
           seenIds.add(item.id);
           return true;
         });
-        if (valid.length > 0) {
+        // Rebuild pre-revision indexes once. A damaged row stays visible but cannot authorize a deletion.
+        if (valid.length > 0 && valid.every(item => item.corrupt || (Number.isSafeInteger(item.revision) && item.revision! >= 0))) {
           // Check for missing keys without parsing map contents. Keep corrupted
           // records discoverable instead of silently dropping their index rows.
           // A deletion marker is authoritative even if physical cleanup or index
@@ -277,7 +279,7 @@ export class StorageService {
         rebuilt.push(summaryForDoc(parsed));
       } catch {
         // Keep damaged records visible so users can see why they will not open.
-        rebuilt.push({ id, title: `数据损坏（${id}）`, updatedAt: 0 });
+        rebuilt.push({ id, title: `数据损坏（${id}）`, updatedAt: 0, corrupt: true });
       }
     }
     rebuilt.sort((a, b) => b.updatedAt - a.updatedAt);
@@ -285,19 +287,22 @@ export class StorageService {
     return rebuilt;
   }
 
-  public static async deleteDocument(id: string): Promise<void> {
-    const current = await this.getDocument(id, { trackRevision: false });
-    if (!current) return;
-    const expectedRevision = revisionOf(current);
-    await this.deleteDocumentDirect(id, expectedRevision);
+  public static async deleteDocument(id: string, row?: DocumentSummary): Promise<void> {
+    // A background read or another window's save must never silently authorize deletion of newer content.
+    const revision = row ? row.revision : this.knownRevisions.get(id);
+    if (revision === undefined || !Number.isSafeInteger(revision) || revision < 0 ||
+        (row && (row.corrupt || row.id !== id || !Number.isFinite(row.updatedAt)))) {
+      throw new DocumentConflictError('无法核实导图版本，请刷新列表后重试');
+    }
+    await this.deleteDocumentDirect(id, revision, row?.updatedAt);
     this.knownRevisions.delete(id);
   }
 
-  public static deleteDocumentDirect(id: string, expectedRevision: number): Promise<void> {
+  private static deleteDocumentDirect(id: string, expectedRevision: number, expectedUpdatedAt?: number): Promise<void> {
     const operation = this.writeQueue.then(async () => {
       if (isZoteroWorkspace()) {
         try {
-          await zoteroWorkspaceStorage('deleteDocument', { id, expectedRevision });
+          await zoteroWorkspaceStorage('deleteDocument', { id, expectedRevision, expectedUpdatedAt });
           forgetArchive(id);
           if (await getItem(STORAGE_KEYS.ACTIVE_DOC_ID) === id) {
             await removeItem(STORAGE_KEYS.ACTIVE_DOC_ID);
@@ -312,7 +317,10 @@ export class StorageService {
         return;
       }
       const current = await this.getDocument(id, { trackRevision: false });
-      if (!current || revisionOf(current) !== expectedRevision) throw new DocumentConflictError('导图已被其他窗口修改或删除，请刷新列表后重试');
+      if (!current || revisionOf(current) !== expectedRevision ||
+          (expectedUpdatedAt !== undefined && current.updatedAt !== expectedUpdatedAt)) {
+        throw new DocumentConflictError('导图已被其他窗口修改或删除，请刷新列表后重试');
+      }
       const index = (await this.getDocumentList()).filter(item => item.id !== id);
       await setItem(STORAGE_KEYS.DELETED_PREFIX + id, String(Date.now()));
       await removeItem(STORAGE_KEYS.DOC_PREFIX + id);

@@ -144,10 +144,12 @@
         const key = checkedKey(`mindflow_doc_${payload.id}`);
         return enqueue(async () => {
           const raw = await readFile(key);
-          if (!raw || (Number(JSON.parse(raw).revision) || 0) !== payload.expectedRevision) {
+          const current = raw ? JSON.parse(raw) : null;
+          if (!current || current.id !== payload.id || (current.revision ?? 0) !== payload.expectedRevision || payload.expectedUpdatedAt !== void 0 && (current.updatedAt ?? 0) !== payload.expectedUpdatedAt) {
             throw new Error("MINDFLOW_REVISION_CONFLICT: 导图已被其他窗口修改或删除");
           }
           const markerPath = fileFor(`mindflow_deleted_doc_${payload.id}`);
+          await IOUtils.makeDirectory(directory, { createAncestors: true, ignoreExisting: true });
           await IOUtils.writeUTF8(
             markerPath,
             JSON.stringify({ deletedAt: Date.now(), revision: payload.expectedRevision }),

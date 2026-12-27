@@ -80,6 +80,34 @@ await run('storage validates duplicate descendant IDs, not only root shape',asyn
   await assert.rejects(()=>StorageService.saveDocument(bad),/重复/);
   assert.equal(safeStorage.getItem('mindflow_doc_bad_nodes'),null);
 });
+await run('deletion is bound to the displayed revision even after a background read',async()=>{
+  const first=await StorageService.saveDocument(doc('stale_delete','first'));
+  const row=(await StorageService.getDocumentList()).find(d=>d.id===first.id)!;
+  const newer={...first,revision:2,title:'newer'};
+  safeStorage.setItem('mindflow_doc_'+first.id,JSON.stringify(newer));
+  await assert.rejects(()=>StorageService.deleteDocument(first.id),DocumentConflictError);
+  assert.equal((await StorageService.getDocument(first.id))?.title,'newer');
+  await assert.rejects(()=>StorageService.deleteDocument(first.id,row),DocumentConflictError);
+  assert.equal(safeStorage.getItem('mindflow_deleted_doc_'+first.id),null);
+  assert.equal(row.revision,1);
+  safeStorage.removeItem('mindflow_docs_index');
+  const fresh=(await StorageService.getDocumentList()).find(d=>d.id===first.id)!;
+  assert.equal(fresh.revision,2);
+  await StorageService.deleteDocument(first.id,fresh);
+  assert.equal(await StorageService.getDocument(first.id),null);
+});
+await run('old browser indexes recover revisions and refuse unverified rows',async()=>{
+  const saved=await StorageService.saveDocument(doc('unverified_row','old row'));
+  const old={id:saved.id,title:saved.title,updatedAt:saved.updatedAt};
+  const index=await StorageService.getDocumentList();
+  safeStorage.setItem('mindflow_docs_index',JSON.stringify(index.map(row=>row.id===saved.id?old:row)));
+  const row=(await StorageService.getDocumentList()).find(d=>d.id===saved.id)!;
+  assert.equal(row.revision,saved.revision);
+  for(const bad of [old,{...row,id:'another_id'},{...row,updatedAt:row.updatedAt-1}]){
+    await assert.rejects(()=>StorageService.deleteDocument(saved.id,bad),DocumentConflictError);
+  }
+  await StorageService.deleteDocument(saved.id,row);
+});
 await run('deleted fallback records remain hidden from rebuilt list',async()=>{
   const first=await StorageService.saveDocument(doc('deleted_list','SOURCE_H'));
   await StorageService.deleteDocument(first.id);

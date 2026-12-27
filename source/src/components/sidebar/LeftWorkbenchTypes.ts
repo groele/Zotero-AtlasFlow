@@ -56,7 +56,7 @@ export interface LeftWorkbenchContext extends LeftWorkbenchProps {
   setEditingOutlineId: any;
   setEditingOutlineText: any;
   runOperation: any;
-  handleDeleteDoc: any;
+  handleDeleteDoc: (row: DocumentSummary, event: React.MouseEvent) => Promise<void>;
   handleAddInboxItem: any;
   handleDeleteInboxItem: any;
   handleClearProcessedInbox: any;

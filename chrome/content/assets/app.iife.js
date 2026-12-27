@@ -17697,6 +17697,7 @@
 		return {
 			id: doc.id,
 			title: doc.title,
+			revision: revisionOf(doc),
 			updatedAt: updatedAt ?? (Number.isFinite(doc.updatedAt) ? doc.updatedAt : 0),
 			zoteroItemKey: realBound ? doc.metadata?.zoteroItemKey : void 0,
 			zoteroItemTitle: realBound ? doc.metadata?.zoteroItemTitle : void 0,
@@ -17750,8 +17751,10 @@
 		static async getActiveDocument() {
 			const activeId = await getItem(STORAGE_KEYS.ACTIVE_DOC_ID);
 			if (activeId) {
-				if (activeId === "doc_welcome_default") await this.deleteDocument("doc_welcome_default");
-				else {
+				if (activeId === "doc_welcome_default") {
+					const welcome = await this.getDocument(activeId, { trackRevision: false });
+					if (welcome) await this.deleteDocument(activeId, summaryForDoc(welcome));
+				} else {
 					const doc = await this.getDocument(activeId);
 					if (doc && doc.id !== "doc_welcome_default") return doc;
 				}
@@ -17903,7 +17906,7 @@
 						seenIds.add(item.id);
 						return true;
 					});
-					if (valid.length > 0) {
+					if (valid.length > 0 && valid.every((item) => item.corrupt || Number.isSafeInteger(item.revision) && item.revision >= 0)) {
 						const visible = await Promise.all(valid.map(async (summary) => await getItem(STORAGE_KEYS.DELETED_PREFIX + summary.id) ? null : summary));
 						const existing = (await Promise.all(visible.map(async (summary) => summary && await getItem(STORAGE_KEYS.DOC_PREFIX + summary.id) !== null ? summary : null))).filter((summary) => summary !== null);
 						if (existing.length === parsed.length && existing.length === valid.length && existing.every((item, i) => item.id === valid[i].id)) return existing;
@@ -17926,7 +17929,8 @@
 					rebuilt.push({
 						id,
 						title: `数据损坏（${id}）`,
-						updatedAt: 0
+						updatedAt: 0,
+						corrupt: true
 					});
 				}
 			}
@@ -17934,20 +17938,20 @@
 			await setItem(STORAGE_KEYS.DOC_INDEX, JSON.stringify(rebuilt));
 			return rebuilt;
 		}
-		static async deleteDocument(id) {
-			const current = await this.getDocument(id, { trackRevision: false });
-			if (!current) return;
-			const expectedRevision = revisionOf(current);
-			await this.deleteDocumentDirect(id, expectedRevision);
+		static async deleteDocument(id, row) {
+			const revision = row ? row.revision : this.knownRevisions.get(id);
+			if (revision === void 0 || !Number.isSafeInteger(revision) || revision < 0 || row && (row.corrupt || row.id !== id || !Number.isFinite(row.updatedAt))) throw new DocumentConflictError("无法核实导图版本，请刷新列表后重试");
+			await this.deleteDocumentDirect(id, revision, row?.updatedAt);
 			this.knownRevisions.delete(id);
 		}
-		static deleteDocumentDirect(id, expectedRevision) {
+		static deleteDocumentDirect(id, expectedRevision, expectedUpdatedAt) {
 			const operation = this.writeQueue.then(async () => {
 				if (isZoteroWorkspace()) {
 					try {
 						await zoteroWorkspaceStorage("deleteDocument", {
 							id,
-							expectedRevision
+							expectedRevision,
+							expectedUpdatedAt
 						});
 						forgetArchive(id);
 						if (await getItem(STORAGE_KEYS.ACTIVE_DOC_ID) === id) await removeItem(STORAGE_KEYS.ACTIVE_DOC_ID);
@@ -17960,7 +17964,7 @@
 					return;
 				}
 				const current = await this.getDocument(id, { trackRevision: false });
-				if (!current || revisionOf(current) !== expectedRevision) throw new DocumentConflictError("导图已被其他窗口修改或删除，请刷新列表后重试");
+				if (!current || revisionOf(current) !== expectedRevision || expectedUpdatedAt !== void 0 && current.updatedAt !== expectedUpdatedAt) throw new DocumentConflictError("导图已被其他窗口修改或删除，请刷新列表后重试");
 				const index = (await this.getDocumentList()).filter((item) => item.id !== id);
 				await setItem(STORAGE_KEYS.DELETED_PREFIX + id, String(Date.now()));
 				await removeItem(STORAGE_KEYS.DOC_PREFIX + id);
@@ -17979,7 +17983,7 @@
 	};
 	//#endregion
 	//#region source/src/core/version.ts
-	var APP_VERSION = "0.0.17";
+	var APP_VERSION = "0.0.18";
 	//#endregion
 	//#region source/src/services/storage/inboxService.ts
 	var INBOX_STORAGE_KEY = "mindflow_inbox_items";
@@ -27714,11 +27718,11 @@ ${renderOutline(root, "    ")}  </body>
 									onClick: () => void locateItemInZotero(d.zoteroItemKey, d.zoteroItemTitle),
 									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LocateFixed, { size: 14 })
 								}),
-								docList.length > 1 && d.id !== currentDoc.id && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								docList.length > 1 && d.id !== currentDoc.id && !d.corrupt && Number.isSafeInteger(d.revision) && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 									className: "af-delete",
 									title: msg("delete-map"),
 									"aria-label": msg("delete-map") + " " + d.title,
-									onClick: (e) => handleDeleteDoc(d.id, e),
+									onClick: (e) => handleDeleteDoc(d, e),
 									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Trash, { size: 14 })
 								})
 							]
@@ -28200,11 +28204,12 @@ ${renderOutline(root, "    ")}  </body>
 				setBackupNotice(null);
 			}, 3e3);
 		};
-		const handleDeleteDoc = async (id, e) => {
+		const handleDeleteDoc = async (row, e) => {
+			const { id } = row;
 			e.stopPropagation();
 			if (confirm("确定删除该导图文档吗？此操作无法撤销。")) try {
 				const isCurrent = currentDoc.id === id;
-				await StorageService.deleteDocument(id);
+				await StorageService.deleteDocument(id, row);
 				const remaining = await StorageService.getDocumentList();
 				setDocList(remaining);
 				if (isCurrent) {

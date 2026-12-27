@@ -12,6 +12,40 @@ import {
   root, runtime, fixture, hangingTurn, llmPref, llmGroups, llmFixture,
 } from '../host-fixture.mjs';
 
+test('legacy summaries are refreshed once and stale or mismatched cached rows cannot authorize deletion', async () => {
+  const f=fixture(), dir='/data/mindflow/workspace/', doc={...f.map(),revision:4};
+  const path=dir+'mindflow_doc_doc_a.json';
+  f.disk.set(path,JSON.stringify(doc));
+  f.IOUtils.stat=async()=>({size:100,lastModified:100});
+  f.disk.set(dir+'mindflow-doc-index.cache.json',JSON.stringify([['doc_a',{stamp:'100:100',summary:{id:doc.id,title:'stale',updatedAt:1}}]]));
+  const read=f.IOUtils.readUTF8;
+  let reads=0;
+  f.IOUtils.readUTF8=async p=>{if(p===path)reads++;return read(p);};
+  for(let i=0;i<2;i++){
+    const [row]=await f.host.workspaceStorage('listDocs');
+    assert.equal(row.revision,4);
+    assert.equal(row.title,doc.title);
+  }
+  assert.equal(reads,1);
+  await assert.rejects(()=>f.host.workspaceStorage('deleteDocument',{id:doc.id,expectedRevision:4,expectedUpdatedAt:99}),/CONFLICT/);
+  assert.equal(f.disk.has(path),true);
+  assert.equal(f.disk.has(dir+'mindflow_deleted_doc_doc_a.json'),false);
+});
+test('an old preference-only document can be deleted only after its marker directory exists', async () => {
+  const f=fixture(), doc={...f.map(),revision:undefined};
+  const key='mindflow.mindflow_doc_doc_a';
+  f.prefs.set(key,JSON.stringify(doc));
+  f.prefs.set('mindflow.mindflow_docs_index',JSON.stringify([{id:doc.id}]));
+  const [row]=await f.host.workspaceStorage('listDocs');
+  assert.equal(row.revision,0);
+  let ready=false;
+  f.IOUtils.makeDirectory=async path=>{ready=path==='/data/mindflow/workspace';};
+  const write=f.IOUtils.writeUTF8;
+  f.IOUtils.writeUTF8=async(...args)=>{assert.equal(ready,true);return write(...args);};
+  await f.host.workspaceStorage('deleteDocument',{id:doc.id,expectedRevision:0,expectedUpdatedAt:doc.updatedAt});
+  assert.equal(f.prefs.has(key),false);
+  assert.equal((await f.host.workspaceStorage('listDocs')).length,0);
+});
 test('delete checks revision inside the same host queue as writes', async () => {
   const f=fixture(),first=await f.host.workspaceStorage('commitDocument',{doc:f.map(),expectedRevision:0});
   const update=f.host.workspaceStorage('commitDocument',{doc:{...first,title:'updated'},expectedRevision:1});

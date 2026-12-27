@@ -106,12 +106,13 @@ export const LeftWorkbench: React.FC<LeftWorkbenchProps> = ({
   };
 
   // --- Handlers for Docs ---
-  const handleDeleteDoc = async (id: string, e: React.MouseEvent) => {
+  const handleDeleteDoc = async (row: DocumentSummary, e: React.MouseEvent) => {
+    const { id } = row;
     e.stopPropagation();
     if (confirm('确定删除该导图文档吗？此操作无法撤销。')) {
       try {
         const isCurrent = currentDoc.id === id;
-        await StorageService.deleteDocument(id);
+        await StorageService.deleteDocument(id, row);
         const remaining = await StorageService.getDocumentList();
         setDocList(remaining);
         if (isCurrent) {

@@ -149,6 +149,23 @@ async function runMigration() {
     check(sameKeys(files),'Same parent, attachments and document IDs');
     check(files.find(f=>f.doc.id===map.id)?.doc.root.text===map.root.text,'Local and archived contents agree');
     if(phase==='updated')check(map.root.text==='Edited with '+current,'Pre-update edit retained after automatic installation');
+    if (phase === 'manual') {
+      const id = 'doc_isolated_delete';
+      const sample = { ...map, id, title: 'Independent map', metadata: {autoSyncToZotero:false} };
+      const start = await workspace('commitDocument', {doc:sample,expectedRevision:0});
+      const row = async () => (await workspace('listDocs')).find(item=>item.id===id);
+      const stale = await row();
+      check(stale?.revision === start.revision, 'List carries saved map revision');
+      const revised = await workspace('commitDocument', {doc:{...start,title:'Other window'},expectedRevision:start.revision});
+      const remove = view => workspace('deleteDocument',{id,expectedRevision:view.revision,expectedUpdatedAt:view.updatedAt});
+      let rejected = false;
+      try { await remove(stale); } catch (error) { rejected = String(error).includes('MINDFLOW_REVISION_CONFLICT'); }
+      check(rejected && (await readStore('mindflow_doc_'+id))?.title==='Other window', 'Stale deletion leaves a newer edit intact');
+      const fresh = await row();
+      check(fresh?.revision === revised.revision, 'Refreshed list carries the new revision');
+      await remove(fresh);
+      check(!(await row()) && !(await readStore('mindflow_doc_'+id)), 'Confirmed current revision deleted');
+    }
     if(phase==='manual'||phase==='updated'){
       const changed={...map,root:{...map.root,text:'Edited with '+expected}};
       const edited=await workspace('commitDocument',{doc:changed,expectedRevision:map.revision});

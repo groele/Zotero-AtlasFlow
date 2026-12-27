@@ -2,7 +2,7 @@
 
 # Zotero AtlasFlow
 
-Current version **v0.0.17** · [Download XPI](https://github.com/groele/Zotero-AtlasFlow/releases/download/v0.0.17/zotero-atlasflow-0.0.17.xpi) · [简体中文](README.md) · [Repository](https://github.com/groele/Zotero-AtlasFlow)
+Local candidate v0.0.18 protects maps edited in another window from stale deletions. Published version **v0.0.17** · [Download XPI](https://github.com/groele/Zotero-AtlasFlow/releases/download/v0.0.17/zotero-atlasflow-0.0.17.xpi) · [简体中文](README.md) · [Repository](https://github.com/groele/Zotero-AtlasFlow)
 
 Organize papers, PDF annotations and ideas by research topic. Each excerpt retains its source link and an independent copy for later comparison.
 

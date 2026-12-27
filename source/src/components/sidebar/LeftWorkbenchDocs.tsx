@@ -49,8 +49,8 @@ export const LeftWorkbenchDocs = ({ctx}:LeftWorkbenchGroupProps) => {
           </button>
           {d.zoteroItemKey&&<button title={msg('source-link')} aria-label={msg('source-link')}
             onClick={()=>void locateItemInZotero(d.zoteroItemKey!,d.zoteroItemTitle)}><LocateFixed size={14}/></button>}
-          {docList.length>1&&d.id!==currentDoc.id&&<button className="af-delete" title={msg('delete-map')}
-            aria-label={msg('delete-map')+' '+d.title} onClick={e=>handleDeleteDoc(d.id,e)}><Trash2 size={14}/></button>}
+          {docList.length>1&&d.id!==currentDoc.id&&!d.corrupt&&Number.isSafeInteger(d.revision)&&<button className="af-delete" title={msg('delete-map')}
+            aria-label={msg('delete-map')+' '+d.title} onClick={e=>handleDeleteDoc(d,e)}><Trash2 size={14}/></button>}
         </div>;
       })}
     </div>

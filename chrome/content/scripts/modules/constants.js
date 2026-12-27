@@ -519,6 +519,7 @@ ${omissionMarker}
     return {
       id: doc.id,
       title: doc.title,
+      revision: doc.revision ?? 0,
       updatedAt: Number.isFinite(doc.updatedAt) ? doc.updatedAt : 0,
       zoteroItemKey: unlinked ? void 0 : doc?.metadata?.zoteroItemKey,
       zoteroItemTitle: unlinked ? void 0 : doc?.metadata?.zoteroItemTitle,
@@ -543,7 +544,8 @@ ${omissionMarker}
       try {
         if (await IOUtils.exists(cachePath)) {
           for (const [id, entry] of JSON.parse(await IOUtils.readUTF8(cachePath))) {
-            if (id && entry?.stamp && entry?.summary) cache.set(id, entry);
+            const row = entry?.summary;
+            if (id && entry?.stamp && row?.id === id && typeof row.title === "string" && Number.isFinite(row.updatedAt) && Number.isSafeInteger(row.revision) && row.revision >= 0) cache.set(id, entry);
           }
         }
       } catch (_) {

@@ -4,6 +4,7 @@ export interface DocumentSummary {
   id: string;
   title: string;
   updatedAt: number;
+  revision?: number;
   nodeCount?: number;
   zoteroItemKey?: string;
   zoteroItemTitle?: string;
@@ -46,6 +47,7 @@ export function summaryForDoc(doc: MindMapDocument, updatedAt?: number): Documen
   return {
     id: doc.id,
     title: doc.title,
+    revision: revisionOf(doc),
     updatedAt: updatedAt ?? (Number.isFinite(doc.updatedAt) ? doc.updatedAt : 0),
     zoteroItemKey: realBound ? doc.metadata?.zoteroItemKey : undefined,
     zoteroItemTitle: realBound ? doc.metadata?.zoteroItemTitle : undefined,
