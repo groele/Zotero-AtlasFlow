@@ -2,7 +2,7 @@
 
 # Zotero AtlasFlow · 知图
 
-当前版本 **v0.0.18** · [下载 XPI](https://github.com/groele/Zotero-AtlasFlow/releases/download/v0.0.18/zotero-atlasflow-0.0.18.xpi) · [English](README.en.md) · [项目仓库](https://github.com/groele/Zotero-AtlasFlow)
+本地候选 v0.0.19 · 优化导图搜索、替换和摘录快照。已发布版本为 **v0.0.18** · [下载 XPI](https://github.com/groele/Zotero-AtlasFlow/releases/download/v0.0.18/zotero-atlasflow-0.0.18.xpi) · [English](README.en.md) · [项目仓库](https://github.com/groele/Zotero-AtlasFlow)
 
 以研究专题为入口，整理文献、PDF 批注和自己的判断。每条证据保留出处和独立摘录，便于回到原文核对。
 
@@ -16,6 +16,10 @@
 4. 在本地草稿中点击 **下一条待核对** 查看原文和证据。匹配引文只代表找到了相应文字。请核查论点后再点 **归档到文献**。写入草稿失败时请保持窗口打开，重试保存无需再次请求模型。
 
 ![论文研读中的分析目标和深度](docs/images/analysis-plan.png)
+
+## 导图内搜索与替换
+
+输入关键词查找节点、备注和标签。按 Enter 前往下一处，Shift+Enter 回到上一处。展开折叠分支时会保留当前结果。按 Ctrl+H 打开替换，只修改节点文字和备注，标签与证据原文保持不变。复制节点和撤销编辑时，会独立保留摘录、页码和批注链接。
 
 ## 保存和归档
 

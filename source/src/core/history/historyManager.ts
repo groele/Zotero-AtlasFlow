@@ -31,7 +31,8 @@ export class HistoryManager {
 
     const previousState = this.undoStack.pop()!;
     this.redoStack.push(cloneState(currentState));
-    return cloneState(previousState);
+    // The popped snapshot is no longer owned by either stack.
+    return previousState;
   }
 
   public redo(currentState: EditorState): EditorState | null {
@@ -39,7 +40,7 @@ export class HistoryManager {
 
     const nextState = this.redoStack.pop()!;
     this.undoStack.push(cloneState(currentState));
-    return cloneState(nextState);
+    return nextState;
   }
 
   public canUndo(): boolean {

@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useMemo, useRef } from 'react';
-import { indexNodeText } from '../../core/layout/nodeSearch';
+import { indexNodeText, resolveSearchIndex, type SearchCursor } from '../../core/layout/nodeSearch';
 import { Search, ChevronUp, ChevronDown, X, Repeat, Check } from 'lucide-react';
 import { MindMapNode } from '../../core/model/types';
 
@@ -25,8 +25,7 @@ export const CanvasSearch: React.FC<CanvasSearchProps> = ({
   const [query, setQuery] = useState('');
   const [replaceText, setReplaceText] = useState('');
   const [showReplace, setShowReplace] = useState(false);
-  const [matches, setMatches] = useState<string[]>([]);
-  const [currentIndex, setCurrentIndex] = useState(0);
+  const [cursor, setCursor] = useState<SearchCursor | null>(null);
   const [replaceNotice, setReplaceNotice] = useState<string | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const noticeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -53,8 +52,7 @@ export const CanvasSearch: React.FC<CanvasSearchProps> = ({
     }
     setQuery('');
     setReplaceText('');
-    setMatches([]);
-    setCurrentIndex(0);
+    setCursor(null);
     setShowReplace(false);
     setReplaceNotice(null);
     onHighlightMatches([]);
@@ -62,31 +60,31 @@ export const CanvasSearch: React.FC<CanvasSearchProps> = ({
 
   const searching = isOpen && Boolean(query.trim());
   const search = useMemo(() => searching ? indexNodeText(rootNode) : null, [searching, rootNode]);
+  const matches = useMemo(() => search?.(query) ?? [], [query, search]);
+  const currentIndex = useMemo(() => resolveSearchIndex(cursor, query, matches), [cursor, query, matches]);
   useEffect(() => {
     if (!isOpen) return;
-    const found = search?.(query) ?? [];
-    setMatches(found);
-    setCurrentIndex(0);
-    onHighlightMatches(found);
-
-    if (found.length > 0) {
-      onJumpToNode(found[0]);
+    onHighlightMatches(matches);
+    if (!matches.length) {
+      setCursor(null);
+      return;
     }
-  }, [isOpen, query, search]);
+    const id = matches[currentIndex];
+    setCursor({ query, id, index: currentIndex });
+    // Opening a folded path creates a new root. Navigation is already pending
+    // in the editor in that case, so jumping again would steal the viewport.
+    if (cursor?.query !== query || cursor.id !== id) onJumpToNode(id);
+  }, [isOpen, matches]);
 
-  const handleNext = () => {
-    if (matches.length === 0) return;
-    const nextIdx = (currentIndex + 1) % matches.length;
-    setCurrentIndex(nextIdx);
-    onJumpToNode(matches[nextIdx]);
+  const move = (delta: number) => {
+    if (!matches.length) return;
+    const index = (currentIndex + delta + matches.length) % matches.length;
+    const id = matches[index];
+    setCursor({ query, id, index });
+    onJumpToNode(id);
   };
-
-  const handlePrev = () => {
-    if (matches.length === 0) return;
-    const prevIdx = (currentIndex - 1 + matches.length) % matches.length;
-    setCurrentIndex(prevIdx);
-    onJumpToNode(matches[prevIdx]);
-  };
+  const handleNext = () => move(1);
+  const handlePrev = () => move(-1);
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
     if (e.nativeEvent.isComposing || e.nativeEvent.keyCode === 229) return;

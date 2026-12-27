@@ -2,11 +2,15 @@
 
 # Zotero AtlasFlow
 
-Current version **v0.0.18** · [Download XPI](https://github.com/groele/Zotero-AtlasFlow/releases/download/v0.0.18/zotero-atlasflow-0.0.18.xpi) · [简体中文](README.md) · [Repository](https://github.com/groele/Zotero-AtlasFlow)
+Local candidate v0.0.19 improves search, replacement and annotation snapshots. Published version **v0.0.18** · [Download XPI](https://github.com/groele/Zotero-AtlasFlow/releases/download/v0.0.18/zotero-atlasflow-0.0.18.xpi) · [简体中文](README.md) · [Repository](https://github.com/groele/Zotero-AtlasFlow)
 
 Organize papers, PDF annotations and ideas by research topic. Each excerpt retains its source link and an independent copy for later comparison.
 
 ![Research canvas and map library](docs/images/canvas.png)
+
+## Find and replace in a map
+
+Search node text, notes and tags. Press Enter or Shift+Enter to move between matches. Expanding a collapsed branch keeps the active result selected. Ctrl+H opens replacement for node text and notes only. Tags and original evidence stay intact. Duplicating nodes and undoing edits keep independent copies of excerpts, page numbers and annotation links.
 
 ## Reading a paper
 

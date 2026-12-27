@@ -1,70 +1,101 @@
-import { MindMapNode } from './types';
-import { cloneTree, findNode } from './treeCore';
+import type { MindMapNode } from './types';
 
-// Replace text in a specific node
-export function replaceNodeText(
-  root: MindMapNode,
-  targetId: string,
-  fromText: string,
-  toText: string
-): MindMapNode {
-  if (!fromText) return root;
-  const newRoot = cloneTree(root);
-  const target = findNode(newRoot, targetId);
-  if (target) {
-    target.text = replaceLiteral(target.text, fromText, toText).text;
-    if (target.note) target.note = replaceLiteral(target.note, fromText, toText).text;
-  }
-  return newRoot;
+interface PathStep {
+  node: MindMapNode;
+  index: number;
 }
 
-// Replace text across the entire mind map tree
-export function replaceAllNodeText(
-  root: MindMapNode,
-  fromText: string,
-  toText: string
-): { newRoot: MindMapNode; count: number } {
-  if (!fromText) return { newRoot: root, count: 0 };
-  const newRoot = cloneTree(root);
-  let count = 0;
-
-  function walk(node: MindMapNode) {
-    const text = replaceLiteral(node.text, fromText, toText);
-    count += text.count;
-    node.text = text.text;
-    if (node.note) {
-      const note = replaceLiteral(node.note, fromText, toText);
-      count += note.count;
-      node.note = note.text;
-    }
-    if (node.children) {
-      for (const child of node.children) {
-        walk(child);
-      }
+// Scan each edge at most once, retaining only the current ancestor chain.
+function findPath(root: MindMapNode, targetId: string): PathStep[] | null {
+  const path = [{ node: root, index: -1 }];
+  while (path.length) {
+    const frame = path[path.length - 1];
+    if (frame.index === -1 && frame.node.id === targetId) return path;
+    if (++frame.index < frame.node.children.length) {
+      path.push({ node: frame.node.children[frame.index], index: -1 });
+    } else {
+      path.pop();
     }
   }
+  return null;
+}
 
-  walk(newRoot);
-  return { newRoot, count };
+function rebuildPath(path: PathStep[], result: MindMapNode, reveal = false): MindMapNode {
+  for (let i = path.length - 2; i >= 0; i--) {
+    const { node, index } = path[i];
+    if (node.children[index] === result && (!reveal || node.isExpanded !== false)) {
+      result = node;
+      continue;
+    }
+    const children = node.children.slice();
+    children[index] = result;
+    result = reveal ? { ...node, isExpanded: true, children } : { ...node, children };
+  }
+  return result;
+}
+
+function literalPattern(query: string): RegExp {
+  return new RegExp(query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi');
+}
+
+function replaceFields(node: MindMapNode, pattern: RegExp, replacement: string) {
+  let count = 0;
+  const substitute = () => { count++; return replacement; };
+  const text = node.text.replace(pattern, substitute);
+  const note = node.note?.replace(pattern, substitute);
+  if (text === node.text && note === node.note) return { node, count: 0 };
+  return { node: note === undefined ? { ...node, text } : { ...node, text, note }, count };
+}
+
+export function replaceNodeTextWithCount(root: MindMapNode, targetId: string, fromText: string, toText: string) {
+  const path = fromText ? findPath(root, targetId) : null;
+  if (!path) return { newRoot: root, count: 0 };
+  const { node, count } = replaceFields(path[path.length - 1].node, literalPattern(fromText), toText);
+  return { newRoot: count ? rebuildPath(path, node) : root, count };
+}
+
+export function replaceNodeText(root: MindMapNode, targetId: string, fromText: string, toText: string): MindMapNode {
+  return replaceNodeTextWithCount(root, targetId, fromText, toText).newRoot;
+}
+
+// Copy only edited paths. Tags, annotations and their source URIs are never replacement targets.
+export function replaceAllNodeText(root: MindMapNode, fromText: string, toText: string) {
+  if (!fromText) return { newRoot: root, count: 0 };
+  const pattern = literalPattern(fromText);
+  let count = 0;
+  const stack: (PathStep & { editedChildren?: MindMapNode[] })[] = [{ node: root, index: -1 }];
+  while (stack.length) {
+    const frame = stack[stack.length - 1];
+    if (++frame.index < frame.node.children.length) {
+      stack.push({ node: frame.node.children[frame.index], index: -1 });
+      continue;
+    }
+    stack.pop();
+    const edit = replaceFields(frame.node, pattern, toText);
+    count += edit.count;
+    const node = frame.editedChildren ? { ...edit.node, children: frame.editedChildren } : edit.node;
+    if (!stack.length) return { newRoot: node, count };
+    if (node !== frame.node) {
+      const parent = stack[stack.length - 1];
+      parent.editedChildren ??= parent.node.children.slice();
+      parent.editedChildren[parent.index] = node;
+    }
+  }
+  return { newRoot: root, count: 0 };
 }
 
 export function replaceLiteral(text: string, query: string, replacement: string): { text: string; count: number } {
   if (!query) return { text, count: 0 };
-  const pattern = new RegExp(query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi');
   let count = 0;
-  return { text: text.replace(pattern, () => { count++; return replacement; }), count };
+  return { text: text.replace(literalPattern(query), () => { count++; return replacement; }), count };
 }
 
 // Reveal a search/link target while preserving the target's own fold state.
+export function revealNode(root: MindMapNode, id: string): MindMapNode | null {
+  const path = findPath(root, id);
+  return path ? rebuildPath(path, path[path.length - 1].node, true) : null;
+}
+
 export function expandAncestors(root: MindMapNode, id: string): MindMapNode {
-  if (root.id === id) return root;
-  for (let i = 0; i < root.children.length; i++) {
-    const child = root.children[i];
-    if (!findNode(child, id)) continue;
-    const expanded = expandAncestors(child, id);
-    if (root.isExpanded !== false && expanded === child) return root;
-    const children = [...root.children]; children[i] = expanded;
-    return { ...root, isExpanded: true, children };
-  }
-  return root;
+  return revealNode(root, id) ?? root;
 }

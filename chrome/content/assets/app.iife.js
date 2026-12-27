@@ -15155,6 +15155,7 @@
 			tags: node.tags ? [...node.tags] : void 0,
 			icons: node.icons ? [...node.icons] : void 0,
 			internalLink: node.internalLink ? { ...node.internalLink } : void 0,
+			evidence: node.evidence ? { ...node.evidence } : void 0,
 			image: node.image ? { ...node.image } : void 0,
 			task: node.task ? { ...node.task } : void 0,
 			children: node.children ? node.children.map((child) => cloneTree(child, regenerateIds)) : []
@@ -15415,71 +15416,129 @@
 	}
 	//#endregion
 	//#region source/src/core/model/treeText.ts
-	function replaceNodeText(root, targetId, fromText, toText) {
-		if (!fromText) return root;
-		const newRoot = cloneTree(root);
-		const target = findNode(newRoot, targetId);
-		if (target) {
-			target.text = replaceLiteral(target.text, fromText, toText).text;
-			if (target.note) target.note = replaceLiteral(target.note, fromText, toText).text;
+	function findPath(root, targetId) {
+		const path = [{
+			node: root,
+			index: -1
+		}];
+		while (path.length) {
+			const frame = path[path.length - 1];
+			if (frame.index === -1 && frame.node.id === targetId) return path;
+			if (++frame.index < frame.node.children.length) path.push({
+				node: frame.node.children[frame.index],
+				index: -1
+			});
+			else path.pop();
 		}
-		return newRoot;
+		return null;
+	}
+	function rebuildPath(path, result, reveal = false) {
+		for (let i = path.length - 2; i >= 0; i--) {
+			const { node, index } = path[i];
+			if (node.children[index] === result && (!reveal || node.isExpanded !== false)) {
+				result = node;
+				continue;
+			}
+			const children = node.children.slice();
+			children[index] = result;
+			result = reveal ? {
+				...node,
+				isExpanded: true,
+				children
+			} : {
+				...node,
+				children
+			};
+		}
+		return result;
+	}
+	function literalPattern(query) {
+		return new RegExp(query.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "gi");
+	}
+	function replaceFields(node, pattern, replacement) {
+		let count = 0;
+		const substitute = () => {
+			count++;
+			return replacement;
+		};
+		const text = node.text.replace(pattern, substitute);
+		const note = node.note?.replace(pattern, substitute);
+		if (text === node.text && note === node.note) return {
+			node,
+			count: 0
+		};
+		return {
+			node: note === void 0 ? {
+				...node,
+				text
+			} : {
+				...node,
+				text,
+				note
+			},
+			count
+		};
+	}
+	function replaceNodeTextWithCount(root, targetId, fromText, toText) {
+		const path = fromText ? findPath(root, targetId) : null;
+		if (!path) return {
+			newRoot: root,
+			count: 0
+		};
+		const { node, count } = replaceFields(path[path.length - 1].node, literalPattern(fromText), toText);
+		return {
+			newRoot: count ? rebuildPath(path, node) : root,
+			count
+		};
 	}
 	function replaceAllNodeText(root, fromText, toText) {
 		if (!fromText) return {
 			newRoot: root,
 			count: 0
 		};
-		const newRoot = cloneTree(root);
+		const pattern = literalPattern(fromText);
 		let count = 0;
-		function walk(node) {
-			const text = replaceLiteral(node.text, fromText, toText);
-			count += text.count;
-			node.text = text.text;
-			if (node.note) {
-				const note = replaceLiteral(node.note, fromText, toText);
-				count += note.count;
-				node.note = note.text;
+		const stack = [{
+			node: root,
+			index: -1
+		}];
+		while (stack.length) {
+			const frame = stack[stack.length - 1];
+			if (++frame.index < frame.node.children.length) {
+				stack.push({
+					node: frame.node.children[frame.index],
+					index: -1
+				});
+				continue;
 			}
-			if (node.children) for (const child of node.children) walk(child);
+			stack.pop();
+			const edit = replaceFields(frame.node, pattern, toText);
+			count += edit.count;
+			const node = frame.editedChildren ? {
+				...edit.node,
+				children: frame.editedChildren
+			} : edit.node;
+			if (!stack.length) return {
+				newRoot: node,
+				count
+			};
+			if (node !== frame.node) {
+				const parent = stack[stack.length - 1];
+				parent.editedChildren ??= parent.node.children.slice();
+				parent.editedChildren[parent.index] = node;
+			}
 		}
-		walk(newRoot);
 		return {
-			newRoot,
-			count
-		};
-	}
-	function replaceLiteral(text, query, replacement) {
-		if (!query) return {
-			text,
+			newRoot: root,
 			count: 0
 		};
-		const pattern = new RegExp(query.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "gi");
-		let count = 0;
-		return {
-			text: text.replace(pattern, () => {
-				count++;
-				return replacement;
-			}),
-			count
-		};
+	}
+	function revealNode(root, id) {
+		const path = findPath(root, id);
+		return path ? rebuildPath(path, path[path.length - 1].node, true) : null;
 	}
 	function expandAncestors(root, id) {
-		if (root.id === id) return root;
-		for (let i = 0; i < root.children.length; i++) {
-			const child = root.children[i];
-			if (!findNode(child, id)) continue;
-			const expanded = expandAncestors(child, id);
-			if (root.isExpanded !== false && expanded === child) return root;
-			const children = [...root.children];
-			children[i] = expanded;
-			return {
-				...root,
-				isExpanded: true,
-				children
-			};
-		}
-		return root;
+		return revealNode(root, id) ?? root;
 	}
 	//#endregion
 	//#region source/src/services/zotero/zoteroEnvironment.ts
@@ -16857,13 +16916,13 @@
 			if (!this.canUndo()) return null;
 			const previousState = this.undoStack.pop();
 			this.redoStack.push(cloneState(currentState));
-			return cloneState(previousState);
+			return previousState;
 		}
 		redo(currentState) {
 			if (!this.canRedo()) return null;
 			const nextState = this.redoStack.pop();
 			this.undoStack.push(cloneState(currentState));
-			return cloneState(nextState);
+			return nextState;
 		}
 		canUndo() {
 			return this.undoStack.length > 0;
@@ -17983,7 +18042,7 @@
 	};
 	//#endregion
 	//#region source/src/core/version.ts
-	var APP_VERSION = "0.0.18";
+	var APP_VERSION = "0.0.19";
 	//#endregion
 	//#region source/src/services/storage/inboxService.ts
 	var INBOX_STORAGE_KEY = "mindflow_inbox_items";
@@ -21416,8 +21475,9 @@
 		]);
 		const handleSelectAndCenterNode = (0, import_react.useCallback)((nodeId) => {
 			const current = latestDocRef.current;
-			if (!current || !findNode(current.root, nodeId)) return;
-			const revealed = expandAncestors(current.root, nodeId);
+			if (!current) return;
+			const revealed = revealNode(current.root, nodeId);
+			if (!revealed) return;
 			if (revealed !== current.root) {
 				pendingNavigationRef.current = {
 					documentId: current.id,
@@ -21571,12 +21631,8 @@
 		]);
 		const handleReplaceNodeText = (0, import_react.useCallback)((nodeId, fromText, toText) => {
 			if (!doc) return 0;
-			const target = findNode(doc.root, nodeId);
-			if (!target) return 0;
-			const count = replaceLiteral(target.text, fromText, toText).count + replaceLiteral(target.note || "", fromText, toText).count;
-			if (!count) return 0;
-			const newRoot = replaceNodeText(doc.root, nodeId, fromText, toText);
-			commitRootChange(newRoot);
+			const { newRoot, count } = replaceNodeTextWithCount(doc.root, nodeId, fromText, toText);
+			if (count) commitRootChange(newRoot);
 			return count;
 		}, [doc, commitRootChange]);
 		const handleReplaceAllNodeText = (0, import_react.useCallback)((fromText, toText) => {
@@ -29782,17 +29838,29 @@ ${renderOutline(root, "    ")}  </body>
 			});
 			for (let i = (node.children?.length ?? 0) - 1; i >= 0; i--) stack.push(node.children[i]);
 		}
+		let previous = "";
+		let candidates = rows;
 		return (query) => {
 			const key = query.toLowerCase();
-			const ids = [];
-			if (key.trim()) {
-				for (const row of rows) for (const field of row.fields) if (field.includes(key)) {
-					ids.push(row.id);
-					break;
-				}
+			if (!key.trim()) {
+				previous = "";
+				candidates = rows;
+				return [];
 			}
-			return ids;
+			if (key !== previous) {
+				candidates = (previous && key.includes(previous) ? candidates : rows).filter((row) => row.fields.some((field) => field.includes(key)));
+				previous = key;
+			}
+			return candidates.map((row) => row.id);
 		};
+	}
+	/** Retain the selected match through tree edits, then prefer the following match after replacement. */
+	function resolveSearchIndex(cursor, query, ids) {
+		if (!cursor || query !== cursor.query || !ids.length) return 0;
+		if (ids[cursor.index] === cursor.id) return cursor.index;
+		const retained = ids.indexOf(cursor.id);
+		if (retained !== -1) return retained;
+		return cursor.index < ids.length ? cursor.index : 0;
 	}
 	//#endregion
 	//#region source/src/components/search/CanvasSearch.tsx
@@ -29800,8 +29868,7 @@ ${renderOutline(root, "    ")}  </body>
 		const [query, setQuery] = (0, import_react.useState)("");
 		const [replaceText, setReplaceText] = (0, import_react.useState)("");
 		const [showReplace, setShowReplace] = (0, import_react.useState)(false);
-		const [matches, setMatches] = (0, import_react.useState)([]);
-		const [currentIndex, setCurrentIndex] = (0, import_react.useState)(0);
+		const [cursor, setCursor] = (0, import_react.useState)(null);
 		const [replaceNotice, setReplaceNotice] = (0, import_react.useState)(null);
 		const inputRef = (0, import_react.useRef)(null);
 		const noticeTimerRef = (0, import_react.useRef)(null);
@@ -29825,38 +29892,47 @@ ${renderOutline(root, "    ")}  </body>
 			}
 			setQuery("");
 			setReplaceText("");
-			setMatches([]);
-			setCurrentIndex(0);
+			setCursor(null);
 			setShowReplace(false);
 			setReplaceNotice(null);
 			onHighlightMatches([]);
 		}, [isOpen]);
 		const searching = isOpen && Boolean(query.trim());
 		const search = (0, import_react.useMemo)(() => searching ? indexNodeText(rootNode) : null, [searching, rootNode]);
+		const matches = (0, import_react.useMemo)(() => search?.(query) ?? [], [query, search]);
+		const currentIndex = (0, import_react.useMemo)(() => resolveSearchIndex(cursor, query, matches), [
+			cursor,
+			query,
+			matches
+		]);
 		(0, import_react.useEffect)(() => {
 			if (!isOpen) return;
-			const found = search?.(query) ?? [];
-			setMatches(found);
-			setCurrentIndex(0);
-			onHighlightMatches(found);
-			if (found.length > 0) onJumpToNode(found[0]);
-		}, [
-			isOpen,
-			query,
-			search
-		]);
-		const handleNext = () => {
-			if (matches.length === 0) return;
-			const nextIdx = (currentIndex + 1) % matches.length;
-			setCurrentIndex(nextIdx);
-			onJumpToNode(matches[nextIdx]);
+			onHighlightMatches(matches);
+			if (!matches.length) {
+				setCursor(null);
+				return;
+			}
+			const id = matches[currentIndex];
+			setCursor({
+				query,
+				id,
+				index: currentIndex
+			});
+			if (cursor?.query !== query || cursor.id !== id) onJumpToNode(id);
+		}, [isOpen, matches]);
+		const move = (delta) => {
+			if (!matches.length) return;
+			const index = (currentIndex + delta + matches.length) % matches.length;
+			const id = matches[index];
+			setCursor({
+				query,
+				id,
+				index
+			});
+			onJumpToNode(id);
 		};
-		const handlePrev = () => {
-			if (matches.length === 0) return;
-			const prevIdx = (currentIndex - 1 + matches.length) % matches.length;
-			setCurrentIndex(prevIdx);
-			onJumpToNode(matches[prevIdx]);
-		};
+		const handleNext = () => move(1);
+		const handlePrev = () => move(-1);
 		const handleKeyDown = (e) => {
 			if (e.nativeEvent.isComposing || e.nativeEvent.keyCode === 229) return;
 			if (e.key === "Escape") {

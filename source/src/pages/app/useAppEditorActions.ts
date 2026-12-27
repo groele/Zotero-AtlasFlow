@@ -1,5 +1,5 @@
 import { useEffect, useCallback } from 'react';
-import { deleteMultipleNodes, expandAncestors, findNode, generateId, replaceAllNodeText, replaceLiteral, replaceNodeText, setCollapseByLevel, updateMultipleNodes } from '../../core/model/treeOps';
+import { deleteMultipleNodes, expandAncestors, findNode, generateId, replaceAllNodeText, replaceNodeTextWithCount, revealNode, setCollapseByLevel, updateMultipleNodes } from '../../core/model/treeOps';
 import { StorageService } from '../../services/storage/storageService';
 import { RelationshipLink } from '../../core/model/types';
 import { playDeleteNode } from '../../services/audio/soundService';
@@ -57,8 +57,9 @@ export const useAppEditorActions = (ctx: AppContext): void => {
   // Select node and smoothly center canvas on it
   const handleSelectAndCenterNode = useCallback((nodeId: string) => {
     const current = latestDocRef.current;
-    if (!current || !findNode(current.root, nodeId)) return;
-    const revealed = expandAncestors(current.root, nodeId);
+    if (!current) return;
+    const revealed = revealNode(current.root, nodeId);
+    if (!revealed) return;
     if (revealed !== current.root) {
       pendingNavigationRef.current = { documentId: current.id, nodeId };
       commitRootChange(revealed);
@@ -180,12 +181,8 @@ export const useAppEditorActions = (ctx: AppContext): void => {
   // Search & Replace Handlers
   const handleReplaceNodeText = useCallback((nodeId: string, fromText: string, toText: string) => {
     if (!doc) return 0;
-    const target = findNode(doc.root, nodeId);
-    if (!target) return 0;
-    const count = replaceLiteral(target.text, fromText, toText).count + replaceLiteral(target.note || '', fromText, toText).count;
-    if (!count) return 0;
-    const newRoot = replaceNodeText(doc.root, nodeId, fromText, toText);
-    commitRootChange(newRoot);
+    const { newRoot, count } = replaceNodeTextWithCount(doc.root, nodeId, fromText, toText);
+    if (count) commitRootChange(newRoot);
     return count;
   }, [doc, commitRootChange]);
 
