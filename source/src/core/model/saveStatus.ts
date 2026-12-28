@@ -3,6 +3,13 @@ export interface SaveStatus {
   message: string;
 }
 
+export const AUTO_BACKUP_PENDING = '已保存到本地；云端备份将在编辑暂停后运行';
+
+export function clearPendingBackup(status: SaveStatus): SaveStatus {
+  return status.state === 'saved' && status.message === AUTO_BACKUP_PENDING
+    ? { state: 'saved', message: '已保存到本地' } : status;
+}
+
 export function saveStatusLabel(status: SaveStatus): string {
   if (/准备导出/.test(status.message)) return '准备导出…';
   if (/^已取消导出/.test(status.message)) return '已取消导出';

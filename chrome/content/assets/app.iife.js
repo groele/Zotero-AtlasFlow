@@ -15541,8 +15541,35 @@
 		return revealNode(root, id) ?? root;
 	}
 	//#endregion
-	//#region source/src/services/zotero/zoteroEnvironment.ts
+	//#region source/src/core/model/saveStatus.ts
 	var import_client = /* @__PURE__ */ __toESM(require_client(), 1);
+	var AUTO_BACKUP_PENDING = "已保存到本地；云端备份将在编辑暂停后运行";
+	function clearPendingBackup(status) {
+		return status.state === "saved" && status.message === "已保存到本地；云端备份将在编辑暂停后运行" ? {
+			state: "saved",
+			message: "已保存到本地"
+		} : status;
+	}
+	function saveStatusLabel(status) {
+		if (/准备导出/.test(status.message)) return "准备导出…";
+		if (/^已取消导出/.test(status.message)) return "已取消导出";
+		if (/^已导出：/.test(status.message)) return "导出完成";
+		if (status.state === "saving") {
+			if (/等待本地保存/.test(status.message)) return "待保存…";
+			if (/本地文件已保存.*归档/.test(status.message)) return "本地已保存 · 归档中";
+			return "保存中…";
+		}
+		if (status.state === "saved") return "已保存";
+		if (status.state === "error") return "操作失败";
+		if (/云端备份失败|WebDAV.*失败/.test(status.message)) return "云备份失败";
+		if (/版本快照失败/.test(status.message)) return "快照失败";
+		if (/归档失败|大纲笔记保存失败/.test(status.message)) return "归档待处理";
+		if (/冲突副本/.test(status.message)) return "有冲突副本";
+		if (/AI.*草稿|核对|核验/.test(status.message)) return "待核对";
+		return "需注意";
+	}
+	//#endregion
+	//#region source/src/services/zotero/zoteroEnvironment.ts
 	/**
 	* Get the global Zotero object if running inside Zotero 10 / Gecko
 	*/
@@ -17033,6 +17060,7 @@
 		const zoteroSyncQueueRef = (0, import_react.useRef)(Promise.resolve());
 		const pendingSaveTokenRef = (0, import_react.useRef)(0);
 		const autoSyncTimerRef = (0, import_react.useRef)(void 0);
+		const autoSyncControllerRef = (0, import_react.useRef)(null);
 		const saveGenerationRef = (0, import_react.useRef)(0);
 		const pendingNavigationRef = (0, import_react.useRef)(null);
 		const activeDocLoadTokenRef = (0, import_react.useRef)(0);
@@ -17040,10 +17068,14 @@
 		currentDocIdRef.current = doc?.id || null;
 		latestDocRef.current = doc;
 		latestRelationshipsRef.current = relationships;
-		(0, import_react.useEffect)(() => () => window.clearTimeout(autoSyncTimerRef.current), []);
 		(0, import_react.useEffect)(() => {
-			window.clearTimeout(autoSyncTimerRef.current);
+			setSaveStatus(clearPendingBackup);
+			return () => {
+				autoSyncControllerRef.current?.abort();
+				window.clearTimeout(autoSyncTimerRef.current);
+			};
 		}, [
+			doc?.id,
 			settings.webdav.enabled,
 			settings.webdav.autoSyncOnSave,
 			settings.webdav.serverUrl,
@@ -17212,6 +17244,7 @@
 			zoteroSyncQueueRef,
 			pendingSaveTokenRef,
 			autoSyncTimerRef,
+			autoSyncControllerRef,
 			saveGenerationRef,
 			pendingNavigationRef,
 			activeDocLoadTokenRef,
@@ -18042,7 +18075,7 @@
 	};
 	//#endregion
 	//#region source/src/core/version.ts
-	var APP_VERSION = "0.0.19";
+	var APP_VERSION = "0.0.20";
 	//#endregion
 	//#region source/src/services/storage/inboxService.ts
 	var INBOX_STORAGE_KEY = "mindflow_inbox_items";
@@ -19726,7 +19759,7 @@
 	//#endregion
 	//#region source/src/pages/app/useAppHostMessaging.ts
 	var useAppHostMessaging = (ctx) => {
-		const { doc, selectedId, zoteroHostConnectedRef, workspaceBootRef, hostActionQueueRef, executeHostActionRef, initialZoteroActionRef, appMountedRef, analyzeRequestRef, createBlankDocRef, aiAbortRef, aiRequestTokenRef, importFileInputRef, pendingFileImportRef, settings, setSaveStatus, latestDocRef, pendingSaveTokenRef, centerCanvas, flushCurrentDocument, reloadWorkspace, openIncomingZoteroDocument, createMindMapFromZoteroItems, importZoteroCollection } = ctx;
+		const { doc, selectedId, zoteroHostConnectedRef, workspaceBootRef, hostActionQueueRef, executeHostActionRef, initialZoteroActionRef, appMountedRef, analyzeRequestRef, createBlankDocRef, aiAbortRef, aiRequestTokenRef, importFileInputRef, pendingFileImportRef, settings, setSaveStatus, latestDocRef, pendingSaveTokenRef, autoSyncControllerRef, centerCanvas, flushCurrentDocument, reloadWorkspace, openIncomingZoteroDocument, createMindMapFromZoteroItems, importZoteroCollection } = ctx;
 		(0, import_react.useEffect)(() => {
 			if (!doc || !pendingFileImportRef.current || !importFileInputRef.current) return;
 			pendingFileImportRef.current = false;
@@ -19894,6 +19927,7 @@
 				++aiRequestTokenRef.current;
 				aiAbortRef.current?.abort();
 				aiAbortRef.current = null;
+				autoSyncControllerRef.current?.abort();
 				pendingSaveTokenRef.current += 1;
 				const host = getZoteroInstance()?.MindFlow;
 				if (typeof host?.captureWorkspaceOnClose === "function") host.captureWorkspaceOnClose(window);
@@ -20173,7 +20207,7 @@
 		/**
 		* Attempt to create the remote folder via MKCOL
 		*/
-		static async ensureRemoteFolder(config) {
+		static async ensureRemoteFolder(config, signal) {
 			if (!config.basePath || config.basePath === "/" || config.basePath === "") return true;
 			buildUrl(config.serverUrl, config.basePath);
 			const segments = config.basePath.split("/").filter(Boolean);
@@ -20182,6 +20216,7 @@
 				for (let i = 1; i <= segments.length; i += 1) {
 					const res = await requestWebDAV(buildUrl(config.serverUrl, segments.slice(0, i).join("/") + "/"), {
 						method: "MKCOL",
+						signal,
 						headers: { Authorization: auth }
 					});
 					if (res.status !== 201 && res.status !== 200 && res.status !== 405) return false;
@@ -20194,14 +20229,27 @@
 		/**
 		* Upload whole workspace backup JSON to WebDAV
 		*/
-		static async uploadBackup(config, backupData) {
+		static async uploadBackup(config, backupData, signal) {
 			const configSnapshot = { ...config };
-			const dataSnapshot = JSON.parse(JSON.stringify(backupData));
-			const operation = this.uploadQueue.then(() => this.uploadBackupNow(configSnapshot, dataSnapshot));
+			if (signal?.aborted) return {
+				success: false,
+				message: "自动备份已取消"
+			};
+			const payload = JSON.stringify(backupData, null, 2);
+			if (new TextEncoder().encode(payload).byteLength > 20971520) return {
+				success: false,
+				message: "工作区超过 20 MB，云端备份无法按当前安全导入上限恢复。请先导出本地备份并整理数据。"
+			};
+			const count = backupData.documents.length;
+			const operation = this.uploadQueue.then(() => this.uploadBackupNow(configSnapshot, payload, count, signal));
 			this.uploadQueue = operation.catch(() => void 0);
 			return operation;
 		}
-		static async uploadBackupNow(config, backupData) {
+		static async uploadBackupNow(config, payload, count, signal) {
+			if (signal?.aborted) return {
+				success: false,
+				message: "自动备份已取消"
+			};
 			if (!config.serverUrl || !config.username) return {
 				success: false,
 				message: "请先配置 WebDAV 服务器及账户信息"
@@ -20214,14 +20262,13 @@
 					message: err.message || "WebDAV 地址无效"
 				};
 			}
-			const payload = JSON.stringify(backupData, null, 2);
-			if (new TextEncoder().encode(payload).byteLength > 20971520) return {
-				success: false,
-				message: "工作区超过 20 MB，云端备份无法按当前安全导入上限恢复。请先导出本地备份并整理数据。"
-			};
-			if (!await this.ensureRemoteFolder(config)) return {
+			if (!await this.ensureRemoteFolder(config, signal)) return {
 				success: false,
 				message: "无法创建或访问 WebDAV 备份目录，尚未上传文件。请检查路径与权限。"
+			};
+			if (signal?.aborted) return {
+				success: false,
+				message: "自动备份已取消"
 			};
 			const fileName = `mindflow-workspace-${(/* @__PURE__ */ new Date()).toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "")}-${Array.from(crypto.getRandomValues(/* @__PURE__ */ new Uint8Array(4)), (value) => value.toString(16).padStart(2, "0")).join("")}.json`;
 			const remotePath = backupPath(config, fileName);
@@ -20233,12 +20280,14 @@
 				};
 				const response = await requestWebDAV(buildUrl(config.serverUrl, remotePath), {
 					method: "PUT",
+					signal,
 					headers,
 					body: payload
 				});
 				if (response.status === 200 || response.status === 201 || response.status === 204) {
 					const latest = await requestWebDAV(buildUrl(config.serverUrl, backupPath(config, LATEST_BACKUP)), {
 						method: "PUT",
+						signal,
 						headers,
 						body: payload
 					});
@@ -20249,7 +20298,7 @@
 					};
 					return {
 						success: true,
-						message: `已备份 ${backupData.documents.length} 个导图；历史版本 ${fileName} 已保留。`,
+						message: `已备份 ${count} 个导图；历史版本 ${fileName} 已保留。`,
 						statusCode: latest.status
 					};
 				}
@@ -20344,12 +20393,31 @@
 		}
 	};
 	//#endregion
+	//#region source/src/services/sync/autoBackup.ts
+	/** An automatic upload belongs to the save and settings that scheduled it. */
+	async function runAutoBackup(config, signal, isCurrent) {
+		const active = () => !signal.aborted && isCurrent();
+		if (!config.enabled || !config.autoSyncOnSave || !active()) return;
+		const permitted = await WebDAVService.hasServerPermission(config.serverUrl);
+		if (!active()) return;
+		if (!permitted) throw new Error("请在设置中授权当前 WebDAV 服务器");
+		const data = await BackupService.getFullWorkspaceData();
+		if (!active()) return;
+		const result = await WebDAVService.uploadBackup(config, data, signal);
+		return active() ? result : void 0;
+	}
+	//#endregion
 	//#region source/src/pages/app/useAppAutoSave.ts
 	var useAppAutoSave = (ctx) => {
-		const { doc, setDoc, isZoteroMode, zoteroHostConnectedRef, relationships, settings, latestWebdavRef, setSaveStatus, cleanDocRef, cleanRelationshipsRef, latestDocRef, latestRelationshipsRef, saveQueueRef, zoteroSyncQueueRef, pendingSaveTokenRef, autoSyncTimerRef, saveGenerationRef, currentDocIdRef } = ctx;
+		const { doc, setDoc, isZoteroMode, zoteroHostConnectedRef, relationships, settings, latestWebdavRef, setSaveStatus, cleanDocRef, cleanRelationshipsRef, latestDocRef, latestRelationshipsRef, saveQueueRef, zoteroSyncQueueRef, pendingSaveTokenRef, autoSyncTimerRef, autoSyncControllerRef, saveGenerationRef, currentDocIdRef } = ctx;
 		(0, import_react.useEffect)(() => {
 			if (!doc) return;
 			if (cleanDocRef.current === doc && cleanRelationshipsRef.current === relationships) return;
+			autoSyncControllerRef.current?.abort();
+			window.clearTimeout(autoSyncTimerRef.current);
+			const controller = new AbortController();
+			autoSyncControllerRef.current = controller;
+			const config = { ...settings.webdav };
 			const saveToken = ++pendingSaveTokenRef.current;
 			setSaveStatus({
 				state: "saving",
@@ -20428,6 +20496,8 @@
 					latestDocRef.current = savedDocument;
 					setDoc((previous) => previous === doc ? savedDocument : previous);
 					const saveGeneration = ++saveGenerationRef.current;
+					const isCurrentSave = () => saveGenerationRef.current === saveGeneration && saveToken === pendingSaveTokenRef.current && currentDocIdRef.current === doc.id;
+					const canSync = () => isCurrentSave() && !controller.signal.aborted && WebDAVService.sameAutoSyncConfig(config, latestWebdavRef.current);
 					let warning = "";
 					if (settings.autoSnapshotEnabled) try {
 						await BackupService.createAutoSnapshotIfDue(savedDocument, settings.autoSnapshotIntervalMinutes);
@@ -20440,15 +20510,15 @@
 						const archiveTarget = savedDocument.metadata.zoteroItemKey;
 						const archive = zoteroSyncQueueRef.current.catch(() => void 0).then(async () => {
 							const result = await saveMindMapToZoteroAttachment(savedDocument, archiveTarget, { silent: true });
-							if (!result.success && saveGenerationRef.current === saveGeneration) setSaveStatus({
+							if (!result.success && isCurrentSave()) setSaveStatus({
 								state: "warning",
 								message: `本地导图已保存；Zotero 附件归档失败：${result.message}`
 							});
-							else if (result.noteRequested && !result.savedNote && saveGenerationRef.current === saveGeneration) setSaveStatus({
+							else if (result.noteRequested && !result.savedNote && isCurrentSave()) setSaveStatus({
 								state: "warning",
 								message: `导图附件已归档，但 Zotero 大纲笔记保存失败：${result.noteError || "请检查 Zotero 日志"}`
 							});
-							else if (saveGenerationRef.current === saveGeneration) setSaveStatus(warning ? {
+							else if (isCurrentSave()) setSaveStatus(warning ? {
 								state: "warning",
 								message: `Zotero 附件已归档；${warning}`
 							} : {
@@ -20456,29 +20526,28 @@
 								message: "已保存本地文件并归档到 Zotero 文献附件"
 							});
 						}).catch((error) => {
-							if (saveGenerationRef.current === saveGeneration) setSaveStatus({
+							if (isCurrentSave()) setSaveStatus({
 								state: "warning",
 								message: `本地导图已保存；Zotero 附件归档失败：${error?.message || error}`
 							});
 						});
 						zoteroSyncQueueRef.current = archive;
 					}
+					if (!isCurrentSave()) return;
+					const syncPlanned = config.enabled && config.autoSyncOnSave && canSync();
 					setSaveStatus(warning ? {
 						state: "warning",
 						message: warning
 					} : {
 						state: needsZoteroArchive ? "saving" : "saved",
-						message: needsZoteroArchive ? "本地文件已保存，正在归档 Zotero 附件…" : settings.webdav.enabled && settings.webdav.autoSyncOnSave ? "已保存到本地；云端备份将在编辑暂停后运行" : "已保存到本地"
+						message: needsZoteroArchive ? "本地文件已保存，正在归档 Zotero 附件…" : syncPlanned ? AUTO_BACKUP_PENDING : "已保存到本地"
 					});
-					window.clearTimeout(autoSyncTimerRef.current);
-					if (settings.webdav.enabled && settings.webdav.autoSyncOnSave) autoSyncTimerRef.current = window.setTimeout(async () => {
-						if (!WebDAVService.sameAutoSyncConfig(settings.webdav, latestWebdavRef.current)) return;
+					if (syncPlanned) autoSyncTimerRef.current = window.setTimeout(async () => {
 						try {
-							if (!await WebDAVService.hasServerPermission(settings.webdav.serverUrl)) throw new Error("请在设置中授权当前 WebDAV 服务器");
-							const backupData = await BackupService.getFullWorkspaceData();
-							const result = await WebDAVService.uploadBackup(settings.webdav, backupData);
+							const result = await runAutoBackup(config, controller.signal, canSync);
+							if (!result) return;
 							if (needsZoteroArchive) await zoteroSyncQueueRef.current;
-							if (saveGenerationRef.current !== saveGeneration) return;
+							if (!canSync()) return;
 							setSaveStatus((previous) => previous.state === "warning" || previous.state === "error" ? previous : result.success ? {
 								state: "saved",
 								message: needsZoteroArchive ? "本地文件、Zotero 附件和 WebDAV 备份已完成" : "已保存到本地并完成 WebDAV 备份"
@@ -20487,7 +20556,7 @@
 								message: `本地已保存；云端备份失败：${result.message}`
 							});
 						} catch (error) {
-							if (saveGenerationRef.current === saveGeneration) setSaveStatus((previous) => previous.state === "warning" || previous.state === "error" ? previous : {
+							if (canSync()) setSaveStatus((previous) => previous.state === "warning" || previous.state === "error" ? previous : {
 								state: "warning",
 								message: `本地已保存；云端备份失败：${error?.message || "网络错误"}`
 							});
@@ -26431,26 +26500,6 @@ ${renderOutline(root, "    ")}  </body>
 				if (menu.contains(header.ownerDocument.activeElement) || header.ownerDocument.activeElement === header.ownerDocument.body) trigger.focus({ preventScroll: true });
 			};
 		}, [ref, active]);
-	}
-	//#endregion
-	//#region source/src/core/model/saveStatus.ts
-	function saveStatusLabel(status) {
-		if (/准备导出/.test(status.message)) return "准备导出…";
-		if (/^已取消导出/.test(status.message)) return "已取消导出";
-		if (/^已导出：/.test(status.message)) return "导出完成";
-		if (status.state === "saving") {
-			if (/等待本地保存/.test(status.message)) return "待保存…";
-			if (/本地文件已保存.*归档/.test(status.message)) return "本地已保存 · 归档中";
-			return "保存中…";
-		}
-		if (status.state === "saved") return "已保存";
-		if (status.state === "error") return "操作失败";
-		if (/云端备份失败|WebDAV.*失败/.test(status.message)) return "云备份失败";
-		if (/版本快照失败/.test(status.message)) return "快照失败";
-		if (/归档失败|大纲笔记保存失败/.test(status.message)) return "归档待处理";
-		if (/冲突副本/.test(status.message)) return "有冲突副本";
-		if (/AI.*草稿|核对|核验/.test(status.message)) return "待核对";
-		return "需注意";
 	}
 	//#endregion
 	//#region source/src/components/toolbar/ToolbarBrandTitle.tsx

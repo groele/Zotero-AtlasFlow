@@ -1,3 +1,4 @@
+import { clearPendingBackup } from '../../core/model/saveStatus';
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { MindMapDocument, MindMapNode, RelationshipLink, ViewportTransform } from '../../core/model/types';
 import { AIResearchStage } from '../../components/modal/AIResearchModal';
@@ -120,6 +121,7 @@ export const useAppFoundation = (ctx: AppContext): void => {
   const zoteroSyncQueueRef = useRef<Promise<void>>(Promise.resolve());
   const pendingSaveTokenRef = useRef(0);
   const autoSyncTimerRef = useRef<number | undefined>(undefined);
+  const autoSyncControllerRef = useRef<AbortController | null>(null);
   const saveGenerationRef = useRef(0);
   const pendingNavigationRef = useRef<{ documentId: string; nodeId?: string } | null>(null);
   const activeDocLoadTokenRef = useRef(0);
@@ -127,10 +129,13 @@ export const useAppFoundation = (ctx: AppContext): void => {
   currentDocIdRef.current = doc?.id || null;
   latestDocRef.current = doc;
   latestRelationshipsRef.current = relationships;
-  useEffect(() => () => window.clearTimeout(autoSyncTimerRef.current), []);
   useEffect(() => {
-    window.clearTimeout(autoSyncTimerRef.current);
-  }, [settings.webdav.enabled, settings.webdav.autoSyncOnSave, settings.webdav.serverUrl,
+    setSaveStatus(clearPendingBackup);
+    return () => {
+      autoSyncControllerRef.current?.abort();
+      window.clearTimeout(autoSyncTimerRef.current);
+    };
+  }, [doc?.id, settings.webdav.enabled, settings.webdav.autoSyncOnSave, settings.webdav.serverUrl,
     settings.webdav.basePath, settings.webdav.username, settings.webdav.password]);
 
   useEffect(() => {
@@ -247,7 +252,7 @@ export const useAppFoundation = (ctx: AppContext): void => {
                       setCanvasContextMenuState, relationships, setRelationships, settings, setSettings,
                       latestWebdavRef, saveStatus, setSaveStatus, cleanDocRef, cleanRelationshipsRef,
                       latestDocRef, latestRelationshipsRef, emergencyDraftRef, saveQueueRef, zoteroSyncQueueRef,
-                      pendingSaveTokenRef, autoSyncTimerRef, saveGenerationRef, pendingNavigationRef, activeDocLoadTokenRef,
+                      pendingSaveTokenRef, autoSyncTimerRef, autoSyncControllerRef, saveGenerationRef, pendingNavigationRef, activeDocLoadTokenRef,
                       currentDocIdRef, captureCurrentDrafts, getEmergencyDocument, historyRef, canUndo,
                       setCanUndo, canRedo, setCanRedo, containerRef, containerSize,
                       setContainerSize, syncHistoryState, handleToggleDockPosition });

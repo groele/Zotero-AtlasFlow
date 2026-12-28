@@ -156,7 +156,7 @@ export class WebDAVService {
   /**
    * Attempt to create the remote folder via MKCOL
    */
-  public static async ensureRemoteFolder(config: WebDAVConfig): Promise<boolean> {
+  public static async ensureRemoteFolder(config: WebDAVConfig, signal?: AbortSignal): Promise<boolean> {
     if (!config.basePath || config.basePath === '/' || config.basePath === '') {
       return true;
     }
@@ -170,7 +170,7 @@ export class WebDAVService {
       for (let i = 1; i <= segments.length; i += 1) {
         const folderUrl = buildUrl(config.serverUrl, segments.slice(0, i).join('/') + '/');
         const res = await requestWebDAV(folderUrl, {
-          method: 'MKCOL',
+          method: 'MKCOL', signal,
           headers: { Authorization: auth },
         });
         if (res.status !== 201 && res.status !== 200 && res.status !== 405) return false;
@@ -186,16 +186,24 @@ export class WebDAVService {
    */
   public static async uploadBackup(
     config: WebDAVConfig,
-    backupData: WorkspaceBackupData
+    backupData: WorkspaceBackupData,
+    signal?: AbortSignal,
   ): Promise<WebDAVSyncResult> {
     const configSnapshot = { ...config };
-    const dataSnapshot = JSON.parse(JSON.stringify(backupData)) as WorkspaceBackupData;
-    const operation = this.uploadQueue.then(() => this.uploadBackupNow(configSnapshot, dataSnapshot));
+    if (signal?.aborted) return { success: false, message: '自动备份已取消' };
+    // Freeze the queued body exactly once, without retaining a second workspace tree.
+    const payload = JSON.stringify(backupData, null, 2);
+    if (new TextEncoder().encode(payload).byteLength > MAX_BACKUP_BYTES) {
+      return { success: false, message: '工作区超过 20 MB，云端备份无法按当前安全导入上限恢复。请先导出本地备份并整理数据。' };
+    }
+    const count = backupData.documents.length;
+    const operation = this.uploadQueue.then(() => this.uploadBackupNow(configSnapshot, payload, count, signal));
     this.uploadQueue = operation.catch(() => undefined);
     return operation;
   }
 
-  private static async uploadBackupNow(config: WebDAVConfig, backupData: WorkspaceBackupData): Promise<WebDAVSyncResult> {
+  private static async uploadBackupNow(config: WebDAVConfig, payload: string, count: number, signal?: AbortSignal): Promise<WebDAVSyncResult> {
+    if (signal?.aborted) return { success: false, message: '自动备份已取消' };
     if (!config.serverUrl || !config.username) {
       return { success: false, message: '请先配置 WebDAV 服务器及账户信息' };
     }
@@ -206,14 +214,11 @@ export class WebDAVService {
       return { success: false, message: err.message || 'WebDAV 地址无效' };
     }
 
-    const payload = JSON.stringify(backupData, null, 2);
-    if (new TextEncoder().encode(payload).byteLength > MAX_BACKUP_BYTES) {
-      return { success: false, message: '工作区超过 20 MB，云端备份无法按当前安全导入上限恢复。请先导出本地备份并整理数据。' };
-    }
-    if (!(await this.ensureRemoteFolder(config))) {
+    if (!(await this.ensureRemoteFolder(config, signal))) {
       return { success: false, message: '无法创建或访问 WebDAV 备份目录，尚未上传文件。请检查路径与权限。' };
     }
 
+    if (signal?.aborted) return { success: false, message: '自动备份已取消' };
     const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
     const nonce = Array.from(crypto.getRandomValues(new Uint8Array(4)), value => value.toString(16).padStart(2, '0')).join('');
     const fileName = `mindflow-workspace-${stamp}-${nonce}.json`;
@@ -223,21 +228,21 @@ export class WebDAVService {
     try {
       const headers = { Authorization: auth, 'Content-Type': 'application/json; charset=utf-8' };
       const response = await requestWebDAV(buildUrl(config.serverUrl, remotePath), {
-        method: 'PUT',
+        method: 'PUT', signal,
         headers,
         body: payload,
       });
 
       if (response.status === 200 || response.status === 201 || response.status === 204) {
         const latest = await requestWebDAV(buildUrl(config.serverUrl, backupPath(config, LATEST_BACKUP)), {
-          method: 'PUT', headers, body: payload,
+          method: 'PUT', signal, headers, body: payload,
         });
         if (!latest.ok) {
           return { success: false, message: `历史版本 ${fileName} 已保存，但最新备份入口更新失败 (HTTP ${latest.status})。可从历史版本恢复。`, statusCode: latest.status };
         }
         return {
           success: true,
-          message: `已备份 ${backupData.documents.length} 个导图；历史版本 ${fileName} 已保留。`,
+          message: `已备份 ${count} 个导图；历史版本 ${fileName} 已保留。`,
           statusCode: latest.status,
         };
       }

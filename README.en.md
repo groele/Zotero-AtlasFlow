@@ -2,7 +2,7 @@
 
 # Zotero AtlasFlow
 
-Current version **v0.0.19** · [Download XPI](https://github.com/groele/Zotero-AtlasFlow/releases/download/v0.0.19/zotero-atlasflow-0.0.19.xpi) · [简体中文](README.md) · [Repository](https://github.com/groele/Zotero-AtlasFlow)
+Local candidate v0.0.20 cancels stale automatic WebDAV backups. Published version **v0.0.19** · [Download XPI](https://github.com/groele/Zotero-AtlasFlow/releases/download/v0.0.19/zotero-atlasflow-0.0.19.xpi) · [简体中文](README.md) · [Repository](https://github.com/groele/Zotero-AtlasFlow)
 
 Organize papers, PDF annotations and ideas by research topic. Each excerpt retains its source link and an independent copy for later comparison.
 

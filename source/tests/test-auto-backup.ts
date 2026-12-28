@@ -1,0 +1,107 @@
+import { AUTO_BACKUP_PENDING, clearPendingBackup } from '../src/core/model/saveStatus';
+import assert from 'node:assert/strict';
+import { runAutoBackup } from '../src/services/sync/autoBackup';
+import { BackupService } from '../src/services/storage/backupService';
+import { SettingsService } from '../src/services/storage/settingsService';
+import { WebDAVService } from '../src/services/sync/webdavService';
+import type { WorkspaceBackupData } from '../src/services/storage/backupService';
+
+const config = { ...(await SettingsService.getSettings()).webdav, enabled: true, autoSyncOnSave: true,
+  serverUrl: 'https://old.invalid/dav/', username: 'old', basePath: '/maps/archive/' };
+const data = { documents: [] } as unknown as WorkspaceBackupData;
+const original = globalThis.fetch;
+const requests: string[] = [];
+const cases: [string, () => Promise<void>][] = [];
+const run = (name: string, task: () => Promise<void>) => cases.push([name, task]);
+
+for (const stopAt of [0, 1, 2, 3]) {
+  run('disable auto backup after ' + stopAt + ' requests', async () => {
+    const controller = new AbortController();
+    if (!stopAt) controller.abort();
+    globalThis.fetch = async (_url, init) => {
+      requests.push(init?.method || 'GET');
+      if (requests.length === stopAt) controller.abort();
+      return new Response(null, { status: 201 });
+    };
+    const result = await WebDAVService.uploadBackup(config, data, controller.signal);
+    assert.deepEqual(requests, ['MKCOL', 'MKCOL', 'PUT', 'PUT'].slice(0, stopAt));
+    assert.equal(result.success, false);
+  });
+}
+
+run('a cancelled queued backup never writes to either account or stops manual uploads', async () => {
+  const controller = new AbortController();
+  let release!: () => void;
+  const blocked = new Promise<void>(resolve => { release = resolve; });
+  globalThis.fetch = async (url, init) => {
+    requests.push(new URL(String(url)).hostname + ':' + init?.method);
+    if (requests.length === 1) await blocked;
+    return new Response(null, { status: 201 });
+  };
+  const manual = WebDAVService.uploadBackup({ ...config, serverUrl: 'https://manual.invalid/', basePath: '/' }, data);
+  const mutable = { ...config };
+  const automatic = WebDAVService.uploadBackup(mutable, data, controller.signal);
+  mutable.username = 'new'; mutable.serverUrl = 'https://new.invalid/';
+  controller.abort();
+  const next = WebDAVService.uploadBackup({ ...mutable, basePath: '/' }, data);
+  release();
+  const results = await Promise.all([manual, automatic, next]);
+  assert.deepEqual(requests, ['manual.invalid:PUT', 'manual.invalid:PUT', 'new.invalid:PUT', 'new.invalid:PUT']);
+  assert.deepEqual(results.map(result => result.success), [true, false, true]);
+});
+
+for (const stage of ['permission', 'workspace']) {
+  run('invalidating the save during ' + stage + ' prevents network access', async () => {
+    const originalPermission = WebDAVService.hasServerPermission;
+    const originalWorkspace = BackupService.getFullWorkspaceData;
+    const controller = new AbortController();
+    let active = true, snapshots = 0;
+    globalThis.fetch = async () => { requests.push('unexpected'); return new Response(null, { status: 201 }); };
+    try {
+      WebDAVService.hasServerPermission = async () => { if (stage === 'permission') active = false; return true; };
+      BackupService.getFullWorkspaceData = async () => { snapshots++; controller.abort(); return data; };
+      assert.equal(await runAutoBackup(config, controller.signal, () => active), undefined);
+      assert.equal(snapshots, stage === 'permission' ? 0 : 1);
+      assert.deepEqual(requests, []);
+    } finally {
+      WebDAVService.hasServerPermission = originalPermission;
+      BackupService.getFullWorkspaceData = originalWorkspace;
+    }
+  });
+}
+
+run('an abort interrupts a stalled transport and frees the queue for the next backup', async () => {
+  const controller = new AbortController();
+  let started!: () => void;
+  const first = new Promise<void>(resolve => { started = resolve; });
+  globalThis.fetch = async (_url, init) => {
+    requests.push(init?.method || 'GET');
+    if (requests.length === 1) { started(); return new Promise<Response>(() => {}); }
+    return new Response(null, { status: 201 });
+  };
+  const pending = WebDAVService.uploadBackup(config, data, controller.signal);
+  await first;
+  const next = WebDAVService.uploadBackup({ ...config, basePath: '/' }, data);
+  controller.abort();
+  assert.equal((await pending).success, false);
+  assert.equal((await next).success, true);
+  assert.deepEqual(requests, ['MKCOL', 'PUT', 'PUT']);
+});
+
+run('resetting an obsolete pending notice preserves warnings and newer saves', async () => {
+  assert.deepEqual(clearPendingBackup({ state: 'saved', message: AUTO_BACKUP_PENDING }),
+    { state: 'saved', message: '已保存到本地' });
+  for (const state of ['error', 'warning', 'saving', 'saved'] as const) {
+    const current = { state, message: 'another operation' };
+    assert.equal(clearPendingBackup(current), current);
+  }
+});
+
+let failures = 0;
+for (const [name, task] of cases) {
+  requests.length = 0;
+  try { await task(); console.log('PASS', name, requests); }
+  catch (error) { failures++; console.error('FAIL', name, requests, String(error)); }
+  finally { globalThis.fetch = original; }
+}
+assert.equal(failures, 0);

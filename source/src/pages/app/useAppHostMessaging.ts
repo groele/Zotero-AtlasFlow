@@ -7,7 +7,7 @@ export const useAppHostMessaging = (ctx: AppContext): void => {
   const { doc, selectedId, zoteroHostConnectedRef, workspaceBootRef, hostActionQueueRef,
          executeHostActionRef, initialZoteroActionRef, appMountedRef, analyzeRequestRef, createBlankDocRef,
          aiAbortRef, aiRequestTokenRef, importFileInputRef, pendingFileImportRef, settings,
-         setSaveStatus, latestDocRef, pendingSaveTokenRef,
+         setSaveStatus, latestDocRef, pendingSaveTokenRef, autoSyncControllerRef,
          centerCanvas, flushCurrentDocument, reloadWorkspace, openIncomingZoteroDocument, createMindMapFromZoteroItems,
          importZoteroCollection } = ctx;
   // The file input mounts with the document. A cold import request must wait
@@ -226,6 +226,7 @@ export const useAppHostMessaging = (ctx: AppContext): void => {
       ++aiRequestTokenRef.current;
       aiAbortRef.current?.abort();
       aiAbortRef.current = null;
+      autoSyncControllerRef.current?.abort();
       pendingSaveTokenRef.current += 1;
       const host = getZoteroInstance()?.MindFlow;
       if (typeof host?.captureWorkspaceOnClose === 'function') host.captureWorkspaceOnClose(window);

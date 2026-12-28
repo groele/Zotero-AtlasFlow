@@ -1,3 +1,4 @@
+import { AUTO_BACKUP_PENDING } from '../../core/model/saveStatus';
 import { managed } from '../../services/projects/project';
 import { useEffect } from 'react';
 import { MindMapDocument } from '../../core/model/types';
@@ -7,6 +8,7 @@ import { retargetDocumentLinks } from '../../core/model/editorState';
 import { detachedMetadata } from '../../services/zotero/documentIdentity';
 import { BackupService } from '../../services/storage/backupService';
 import { getZoteroInstance, saveMindMapToZoteroAttachment } from '../../services/zotero/zoteroBridge';
+import { runAutoBackup } from '../../services/sync/autoBackup';
 import { WebDAVService } from '../../services/sync/webdavService';
 import type { AppContext } from './appContext';
 
@@ -14,12 +16,17 @@ export const useAppAutoSave = (ctx: AppContext): void => {
   const { doc, setDoc, isZoteroMode, zoteroHostConnectedRef, relationships,
          settings, latestWebdavRef, setSaveStatus, cleanDocRef, cleanRelationshipsRef,
          latestDocRef, latestRelationshipsRef, saveQueueRef, zoteroSyncQueueRef, pendingSaveTokenRef,
-         autoSyncTimerRef, saveGenerationRef, currentDocIdRef } = ctx;
+         autoSyncTimerRef, autoSyncControllerRef, saveGenerationRef, currentDocIdRef } = ctx;
   // Auto-save locally, create interval-based recovery snapshots, then report
   // local/cloud outcomes separately so failures are visible to the user.
   useEffect(() => {
     if (!doc) return;
     if (cleanDocRef.current === doc && cleanRelationshipsRef.current === relationships) return;
+    autoSyncControllerRef.current?.abort();
+    window.clearTimeout(autoSyncTimerRef.current);
+    const controller = new AbortController();
+    autoSyncControllerRef.current = controller;
+    const config = { ...settings.webdav };
     const saveToken = ++pendingSaveTokenRef.current;
     setSaveStatus({ state: 'saving', message: '等待本地保存…' });
     const timeout = setTimeout(() => {
@@ -75,6 +82,10 @@ export const useAppAutoSave = (ctx: AppContext): void => {
       latestDocRef.current = savedDocument;
       setDoc((previous: any) => previous === doc ? savedDocument : previous);
       const saveGeneration = ++saveGenerationRef.current;
+      const isCurrentSave = () => saveGenerationRef.current === saveGeneration &&
+        saveToken === pendingSaveTokenRef.current && currentDocIdRef.current === doc.id;
+      const canSync = () => isCurrentSave() && !controller.signal.aborted &&
+        WebDAVService.sameAutoSyncConfig(config, latestWebdavRef.current);
 
       let warning = '';
       if (settings.autoSnapshotEnabled) {
@@ -98,45 +109,42 @@ export const useAppAutoSave = (ctx: AppContext): void => {
             archiveTarget,
             { silent: true }
           );
-          if (!result.success && saveGenerationRef.current === saveGeneration) {
+          if (!result.success && isCurrentSave()) {
             setSaveStatus({ state: 'warning', message: `本地导图已保存；Zotero 附件归档失败：${result.message}` });
-          } else if (result.noteRequested && !result.savedNote && saveGenerationRef.current === saveGeneration) {
+          } else if (result.noteRequested && !result.savedNote && isCurrentSave()) {
             setSaveStatus({ state: 'warning', message: `导图附件已归档，但 Zotero 大纲笔记保存失败：${result.noteError || '请检查 Zotero 日志'}` });
-          } else if (saveGenerationRef.current === saveGeneration) {
+          } else if (isCurrentSave()) {
             setSaveStatus(warning
               ? { state: 'warning', message: `Zotero 附件已归档；${warning}` }
               : { state: 'saved', message: '已保存本地文件并归档到 Zotero 文献附件' });
           }
         }).catch((error: any) => {
-          if (saveGenerationRef.current === saveGeneration) {
+          if (isCurrentSave()) {
             setSaveStatus({ state: 'warning', message: `本地导图已保存；Zotero 附件归档失败：${error?.message || error}` });
           }
         });
         zoteroSyncQueueRef.current = archive;
       }
 
+      if (!isCurrentSave()) return;
+      const syncPlanned = config.enabled && config.autoSyncOnSave && canSync();
       setSaveStatus(warning
         ? { state: 'warning', message: warning }
         : {
           state: needsZoteroArchive ? 'saving' : 'saved',
           message: needsZoteroArchive
             ? '本地文件已保存，正在归档 Zotero 附件…'
-            : settings.webdav.enabled && settings.webdav.autoSyncOnSave
-            ? '已保存到本地；云端备份将在编辑暂停后运行'
+            : syncPlanned
+            ? AUTO_BACKUP_PENDING
             : '已保存到本地',
         });
-      window.clearTimeout(autoSyncTimerRef.current);
-      if (settings.webdav.enabled && settings.webdav.autoSyncOnSave) {
+      if (syncPlanned) {
         autoSyncTimerRef.current = window.setTimeout(async () => {
-          if (!WebDAVService.sameAutoSyncConfig(settings.webdav, latestWebdavRef.current)) return;
           try {
-            if (!(await WebDAVService.hasServerPermission(settings.webdav.serverUrl))) {
-              throw new Error('请在设置中授权当前 WebDAV 服务器');
-            }
-            const backupData = await BackupService.getFullWorkspaceData();
-            const result = await WebDAVService.uploadBackup(settings.webdav, backupData);
+            const result = await runAutoBackup(config, controller.signal, canSync);
+            if (!result) return;
             if (needsZoteroArchive) await zoteroSyncQueueRef.current;
-            if (saveGenerationRef.current !== saveGeneration) return;
+            if (!canSync()) return;
             setSaveStatus((previous: any) => previous.state === 'warning' || previous.state === 'error'
               ? previous
               : result.success
@@ -145,7 +153,7 @@ export const useAppAutoSave = (ctx: AppContext): void => {
                   : '已保存到本地并完成 WebDAV 备份' }
                 : { state: 'warning', message: `本地已保存；云端备份失败：${result.message}` });
           } catch (error: any) {
-            if (saveGenerationRef.current === saveGeneration) {
+            if (canSync()) {
               setSaveStatus((previous: any) => previous.state === 'warning' || previous.state === 'error'
                 ? previous
                 : { state: 'warning', message: `本地已保存；云端备份失败：${error?.message || '网络错误'}` });
