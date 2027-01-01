@@ -2,9 +2,9 @@
 
 # Zotero AtlasFlow
 
-Candidate version **v0.0.21** · [Release notes](docs/releases/v0.0.21.md) · [Download XPI](https://github.com/groele/Zotero-AtlasFlow/releases/download/v0.0.20/zotero-atlasflow-0.0.20.xpi) · [简体中文](README.md) · [Repository](https://github.com/groele/Zotero-AtlasFlow)
+Current version **v0.0.21** · [Release notes](docs/releases/v0.0.21.md) · [Download XPI](https://github.com/groele/Zotero-AtlasFlow/releases/download/v0.0.21/zotero-atlasflow-0.0.21.xpi) · [简体中文](README.md) · [Repository](https://github.com/groele/Zotero-AtlasFlow)
 
-Installer `zotero-atlasflow-0.0.20.xpi` · 716,738 bytes · SHA-256 `fc7eec51009b2ee1f03da89a2ffab8291f064d694251034b49dbf9890b747030`
+Installer `zotero-atlasflow-0.0.21.xpi` · 716,885 bytes · SHA-256 `ea6af7459a22804c1333e45b0f13b85630c285fedba89c23833527761f4321c2`
 
 Organize papers, PDF annotations and ideas by research topic. Each excerpt retains its source link and an independent copy for later comparison.
 
