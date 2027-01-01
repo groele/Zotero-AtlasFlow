@@ -18075,7 +18075,7 @@
 	};
 	//#endregion
 	//#region source/src/core/version.ts
-	var APP_VERSION = "0.0.20";
+	var APP_VERSION = "0.0.21";
 	//#endregion
 	//#region source/src/services/storage/inboxService.ts
 	var INBOX_STORAGE_KEY = "mindflow_inbox_items";
@@ -19985,10 +19985,24 @@
 		const operation = (async () => {
 			const response = await fetch(url, {
 				...init,
-				signal: controller.signal
+				signal: controller.signal,
+				redirect: "error",
+				credentials: "omit",
+				cache: "no-store"
 			});
-			if (!response.ok || response.status === 204 || response.status === 205 || !["GET", "PROPFIND"].includes(init.method || "GET")) return response;
+			const discard = () => {
+				response.body?.cancel?.().catch(() => void 0);
+			};
+			if (controller.signal.aborted) {
+				discard();
+				throw abortError();
+			}
+			if (options.statusOnly || !response.ok || response.status === 204 || response.status === 205 || !["GET", "PROPFIND"].includes(init.method || "GET")) {
+				discard();
+				return response;
+			}
 			if (Number(response.headers.get("content-length") || 0) > maxBytes) {
+				discard();
 				controller.abort();
 				throw new Error("WebDAV 响应超过安全读取上限");
 			}
@@ -19997,20 +20011,25 @@
 			if (reader) {
 				const decoder = new TextDecoder();
 				let bytes = 0;
+				const cancelRead = () => {
+					reader.cancel().catch(() => void 0);
+				};
+				controller.signal.addEventListener("abort", cancelRead, { once: true });
 				try {
 					while (true) {
 						const chunk = await reader.read();
+						if (controller.signal.aborted) throw abortError();
 						if (chunk.done) break;
 						bytes += chunk.value.byteLength;
 						if (bytes > maxBytes) {
 							controller.abort();
-							reader.cancel().catch(() => void 0);
 							throw new Error("WebDAV 响应超过安全读取上限");
 						}
 						text += decoder.decode(chunk.value, { stream: true });
 					}
 					text += decoder.decode();
 				} finally {
+					controller.signal.removeEventListener("abort", cancelRead);
 					reader.releaseLock();
 				}
 			} else {
@@ -20167,7 +20186,7 @@
 						Depth: "0",
 						"Content-Type": "application/xml; charset=utf-8"
 					}
-				});
+				}, { statusOnly: true });
 				if (response.status === 405) response = await requestWebDAV(testUrl, {
 					method: "OPTIONS",
 					headers: { Authorization: auth }

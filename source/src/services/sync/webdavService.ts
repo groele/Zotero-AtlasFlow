@@ -98,7 +98,7 @@ export class WebDAVService {
           Depth: '0',
           'Content-Type': 'application/xml; charset=utf-8',
         },
-      });
+      }, { statusOnly: true });
 
       // If method not allowed, try OPTIONS
       if (response.status === 405) {

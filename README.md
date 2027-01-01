@@ -2,7 +2,7 @@
 
 # Zotero AtlasFlow · 知图
 
-当前版本 **v0.0.20** · [更新说明](docs/releases/v0.0.20.md) · [下载 XPI](https://github.com/groele/Zotero-AtlasFlow/releases/download/v0.0.20/zotero-atlasflow-0.0.20.xpi) · [English](README.en.md) · [项目仓库](https://github.com/groele/Zotero-AtlasFlow)
+候选版本 **v0.0.21** · [更新说明](docs/releases/v0.0.21.md) · [下载 XPI](https://github.com/groele/Zotero-AtlasFlow/releases/download/v0.0.20/zotero-atlasflow-0.0.20.xpi) · [English](README.en.md) · [项目仓库](https://github.com/groele/Zotero-AtlasFlow)
 
 安装包 `zotero-atlasflow-0.0.20.xpi` · 716,738 字节 · SHA-256 `fc7eec51009b2ee1f03da89a2ffab8291f064d694251034b49dbf9890b747030`
 

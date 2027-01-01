@@ -1,6 +1,7 @@
 import { AUTO_BACKUP_PENDING, clearPendingBackup } from '../src/core/model/saveStatus';
 import assert from 'node:assert/strict';
 import { runAutoBackup } from '../src/services/sync/autoBackup';
+import { requestWebDAV } from '../src/services/sync/webdavRequest';
 import { BackupService } from '../src/services/storage/backupService';
 import { SettingsService } from '../src/services/storage/settingsService';
 import { WebDAVService } from '../src/services/sync/webdavService';
@@ -95,6 +96,40 @@ run('resetting an obsolete pending notice preserves warnings and newer saves', a
     const current = { state, message: 'another operation' };
     assert.equal(clearPendingBackup(current), current);
   }
+});
+
+run('backup writes stay at the configured endpoint and do not inherit browser credentials', async () => {
+  globalThis.fetch = async (_url, init) => {
+    assert.equal(init?.redirect, 'error');
+    assert.equal(init?.credentials, 'omit');
+    assert.equal(init?.cache, 'no-store');
+    assert.equal(init?.body, 'mock');
+    return new Response(null, { status: 201 });
+  };
+  await requestWebDAV(config.serverUrl, { method: 'PUT', body: 'mock' });
+});
+
+run('abort frees a blocked response reader even if the transport ignores its signal', async () => {
+  let cancelled = 0;
+  const stream = new ReadableStream<Uint8Array>({ cancel() { cancelled++; } });
+  globalThis.fetch = async () => new Response(stream);
+  const controller = new AbortController();
+  const request = requestWebDAV(config.serverUrl, { signal: controller.signal });
+  await new Promise(resolve => setTimeout(resolve, 0));
+  assert.ok(stream.locked);
+  controller.abort();
+  await assert.rejects(request, { name: 'AbortError' });
+  assert.equal(cancelled, 1);
+  assert.ok(!stream.locked);
+});
+
+run('the connection probe skips an unused response body', async () => {
+  let cancelled = 0;
+  const stream = new ReadableStream<Uint8Array>({ cancel() { cancelled++; } });
+  globalThis.fetch = async () => new Response(stream, { status: 207 });
+  const response = await requestWebDAV(config.serverUrl, { method: 'PROPFIND' }, { timeoutMs: 50, statusOnly: true });
+  assert.equal(response.status, 207);
+  assert.equal(cancelled, 1);
 });
 
 let failures = 0;

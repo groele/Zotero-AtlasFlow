@@ -2,7 +2,7 @@ import { MAX_BACKUP_BYTES } from '../storage/backupService';
 
 /** Deadline covers both response headers and streamed directory/backup bodies. */
 export async function requestWebDAV(url: string, init: RequestInit,
-  options: { timeoutMs?: number; maxBytes?: number } = {}): Promise<Response> {
+  options: { timeoutMs?: number; maxBytes?: number; statusOnly?: boolean } = {}): Promise<Response> {
   const controller = new AbortController();
   const callerSignal = init.signal;
   const abortError = () => { const error = new Error('The operation was aborted.'); error.name = 'AbortError'; return error; };
@@ -24,9 +24,20 @@ export async function requestWebDAV(url: string, init: RequestInit,
     }, timeoutMs);
   });
   const operation = (async () => {
-    const response = await fetch(url, { ...init, signal: controller.signal });
-    if (!response.ok || response.status === 204 || response.status === 205 || !['GET', 'PROPFIND'].includes(init.method || 'GET')) return response;
+    const response = await fetch(url, {
+      ...init, signal: controller.signal, redirect: 'error', credentials: 'omit', cache: 'no-store',
+    });
+    // No replay of the workspace at a redirected URL. Release unused bodies
+    // before handing status-only results to the upload queue or connection test.
+    const discard = () => { void response.body?.cancel?.().catch(() => undefined); };
+    if (controller.signal.aborted) { discard(); throw abortError(); }
+    if (options.statusOnly || !response.ok || response.status === 204 || response.status === 205
+        || !['GET', 'PROPFIND'].includes(init.method || 'GET')) {
+      discard();
+      return response;
+    }
     if (Number(response.headers.get('content-length') || 0) > maxBytes) {
+      discard();
       controller.abort();
       throw new Error('WebDAV 响应超过安全读取上限');
     }
@@ -35,20 +46,25 @@ export async function requestWebDAV(url: string, init: RequestInit,
     if (reader) {
       const decoder = new TextDecoder();
       let bytes = 0;
+      const cancelRead = () => { void reader.cancel().catch(() => undefined); };
+      controller.signal.addEventListener('abort', cancelRead, { once: true });
       try {
         while (true) {
           const chunk = await reader.read();
+          if (controller.signal.aborted) throw abortError();
           if (chunk.done) break;
           bytes += chunk.value.byteLength;
           if (bytes > maxBytes) {
             controller.abort();
-            void reader.cancel().catch(() => undefined);
             throw new Error('WebDAV 响应超过安全读取上限');
           }
           text += decoder.decode(chunk.value, { stream: true });
         }
         text += decoder.decode();
-      } finally { reader.releaseLock(); }
+      } finally {
+        controller.signal.removeEventListener('abort', cancelRead);
+        reader.releaseLock();
+      }
     } else {
       text = await response.text();
       if (new TextEncoder().encode(text).byteLength > maxBytes) throw new Error('WebDAV 响应超过安全读取上限');
