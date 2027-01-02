@@ -2,7 +2,7 @@
 
 # Zotero AtlasFlow
 
-Current version **v0.0.22** · [Release notes](docs/releases/v0.0.22.md) · [Download XPI](https://github.com/groele/Zotero-AtlasFlow/releases/download/v0.0.22/zotero-atlasflow-0.0.22.xpi) · [简体中文](README.md) · [Repository](https://github.com/groele/Zotero-AtlasFlow)
+Candidate version **v0.0.23** · [Release notes](docs/releases/v0.0.23.md) · [Download XPI](https://github.com/groele/Zotero-AtlasFlow/releases/download/v0.0.22/zotero-atlasflow-0.0.22.xpi) · [简体中文](README.md) · [Repository](https://github.com/groele/Zotero-AtlasFlow)
 
 Installer `zotero-atlasflow-0.0.22.xpi` · 717,182 bytes · SHA-256 `33108c6ff9a58e412f95390af78cadcb8a653e234df4330b19e69be898b9d4e1`
 

@@ -162,6 +162,45 @@ run('directory response includes each valid UTC backup once and ignores unrelate
   } finally { globalThis.DOMParser = originalParser; }
 });
 
+run('invalid WebDAV configuration returns a recoverable result before any request', async () => {
+  globalThis.fetch = async () => { requests.push('unexpected'); return new Response(null, { status: 200 }); };
+  for (const invalid of [{ basePath: '/maps/../secret' }, { serverUrl: 'ftp://other.invalid/data' },
+    { serverUrl: 'https:///missing-host' }, { serverUrl: 'https://old.invalid/dav/?' }, { basePath: '/maps/%00' }]) {
+    const bad = { ...config, ...invalid };
+    assert.equal((await WebDAVService.testConnection(bad)).success, false);
+    assert.equal((await WebDAVService.downloadBackup(bad)).success, false);
+    assert.equal((await WebDAVService.uploadBackup(bad, data)).success, false);
+  }
+  assert.equal(requests.length, 0);
+  assert.equal(WebDAVService.buildUrl('host.invalid:8443/dav/', '/maps'), 'https://host.invalid:8443/dav/maps');
+});
+
+run('folder creation uses one server even if the original settings change mid-request', async () => {
+  const mutable = { ...config };
+  globalThis.fetch = async url => {
+    requests.push(new URL(String(url)).origin);
+    mutable.serverUrl = 'https://other.invalid/';
+    return new Response(null, { status: 201 });
+  };
+  assert.equal(await WebDAVService.ensureRemoteFolder(mutable), true);
+  assert.deepEqual(requests, ['https://old.invalid', 'https://old.invalid']);
+});
+
+run('a pending latest pointer is not reported as a completed backup', async () => {
+  globalThis.fetch = async url => new Response(null, { status: String(url).endsWith('backup.json') ? 202 : 201 });
+  const result = await WebDAVService.uploadBackup(config, data);
+  assert.equal(result.success, false);
+  assert.equal(result.statusCode, 202);
+  assert.match(result.message, /历史版本/);
+});
+
+run('direct restore rejects a timestamp that would be skipped by the listing', async () => {
+  globalThis.fetch = async () => { requests.push('unexpected'); return new Response('{}'); };
+  const result = await WebDAVService.downloadBackup(config, 'mindflow-workspace-20250229T130000Z-aabbccdd.json');
+  assert.equal(result.success, false);
+  assert.equal(requests.length, 0);
+});
+
 let failures = 0;
 for (const [name, task] of cases) {
   requests.length = 0;

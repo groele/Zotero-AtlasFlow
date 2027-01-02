@@ -1,7 +1,7 @@
 import { requestWebDAV } from './webdavRequest';
 import {
   LATEST_BACKUP, VERSIONED_BACKUP, backupPath, buildUrl, getAuthHeader,
-  parseBackupDirectory, parseSecureServerUrl,
+  parseBackupDirectory, parseBackupTimestamp, parseSecureServerUrl,
 } from './webdavPaths';
 import { WebDAVConfig } from '../../core/model/settingsTypes';
 import { MAX_BACKUP_BYTES, WorkspaceBackupData } from '../storage/backupService';
@@ -69,15 +69,8 @@ export class WebDAVService {
     }
 
     try {
-      parseSecureServerUrl(config.serverUrl);
-    } catch (err: any) {
-      return { success: false, message: err.message || 'WebDAV 地址无效' };
-    }
-
-    const testUrl = buildUrl(config.serverUrl, config.basePath || '');
-    const auth = getAuthHeader(config);
-
-    try {
+      const testUrl = buildUrl(config.serverUrl, config.basePath || '');
+      const auth = getAuthHeader(config);
       // 1. First attempt PROPFIND with Depth: 0
       let response = await requestWebDAV(testUrl, {
         method: 'PROPFIND',
@@ -145,18 +138,15 @@ export class WebDAVService {
    * Attempt to create the remote folder via MKCOL
    */
   public static async ensureRemoteFolder(config: WebDAVConfig, signal?: AbortSignal): Promise<boolean> {
-    if (!config.basePath || config.basePath === '/' || config.basePath === '') {
-      return true;
-    }
-
-    // Validate the whole path before creating any intermediate directory.
-    buildUrl(config.serverUrl, config.basePath);
-    const segments = config.basePath.split('/').filter(Boolean);
-    const auth = getAuthHeader(config);
-
+    // Bind every MKCOL to the same validated endpoint and credentials.
+    const { serverUrl, basePath } = config;
     try {
+      buildUrl(serverUrl, basePath || '');
+      if (!basePath || basePath === '/') return true;
+      const segments = basePath.split('/').filter(Boolean);
+      const auth = getAuthHeader(config);
       for (let i = 1; i <= segments.length; i += 1) {
-        const folderUrl = buildUrl(config.serverUrl, segments.slice(0, i).join('/') + '/');
+        const folderUrl = buildUrl(serverUrl, segments.slice(0, i).join('/') + '/');
         const res = await requestWebDAV(folderUrl, {
           method: 'MKCOL', signal,
           headers: { Authorization: auth },
@@ -225,7 +215,7 @@ export class WebDAVService {
         const latest = await requestWebDAV(buildUrl(config.serverUrl, backupPath(config, LATEST_BACKUP)), {
           method: 'PUT', signal, headers, body: payload,
         });
-        if (!latest.ok) {
+        if (![200, 201, 204].includes(latest.status)) {
           return { success: false, message: `历史版本 ${fileName} 已保存，但最新备份入口更新失败 (HTTP ${latest.status})。可从历史版本恢复。`, statusCode: latest.status };
         }
         return {
@@ -263,20 +253,14 @@ export class WebDAVService {
       return { success: false, message: '请先配置 WebDAV 服务器及账户信息' };
     }
 
-    try {
-      parseSecureServerUrl(config.serverUrl);
-    } catch (err: any) {
-      return { success: false, message: err.message || 'WebDAV 地址无效' };
-    }
-
-    if (fileName !== LATEST_BACKUP && !VERSIONED_BACKUP.test(fileName)) {
+    if (fileName !== LATEST_BACKUP &&
+        (!VERSIONED_BACKUP.test(fileName) || !Number.isFinite(parseBackupTimestamp(fileName)))) {
       return { success: false, message: '云端历史版本文件名无效' };
     }
-    const remotePath = backupPath(config, fileName);
-    const targetUrl = buildUrl(config.serverUrl, remotePath);
-    const auth = getAuthHeader(config);
-
     try {
+      const remotePath = backupPath(config, fileName);
+      const targetUrl = buildUrl(config.serverUrl, remotePath);
+      const auth = getAuthHeader(config);
       const response = await requestWebDAV(targetUrl, {
         method: 'GET',
         headers: {
@@ -308,15 +292,8 @@ export class WebDAVService {
         };
       }
 
-      const contentLength = Number(response.headers.get('content-length') || 0);
-      if (contentLength > MAX_BACKUP_BYTES) {
-        return { success: false, message: '云端备份超过 20 MB 安全导入上限。', statusCode: response.status };
-      }
-
+      // requestWebDAV already bounds the stream and validates UTF-8.
       const raw = await response.text();
-      if (new TextEncoder().encode(raw).byteLength > MAX_BACKUP_BYTES) {
-        return { success: false, message: '云端备份超过 20 MB 安全导入上限。', statusCode: response.status };
-      }
       const parsed = JSON.parse(raw);
 
       if (!parsed || !parsed.documents || !Array.isArray(parsed.documents)) {

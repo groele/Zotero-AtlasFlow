@@ -11,6 +11,12 @@ export const VERSIONED_BACKUP = /^mindflow-workspace-\d{8}T\d{6}Z-[a-f0-9]{8}\.j
 /** Validate URL and ensure secure origin. */
 export function parseSecureServerUrl(serverUrl: string): URL {
   const input = (serverUrl || '').trim();
+  // URL's permissive parser can reinterpret a missing host or foreign scheme.
+  if (!input || /[\\?#\u0000-\u001f\u007f]/.test(input) || input.startsWith('/') ||
+      (/^[a-z][a-z0-9+.-]*:/i.test(input) && !/^https?:\/\/[^/]/i.test(input) &&
+       !/^[^/:]+:\d+(?:\/|$)/.test(input))) {
+    throw new Error('WebDAV 服务器地址无效，请填写 HTTPS 服务器和目录。');
+  }
   const normalized = /^https?:\/\//i.test(input) ? input : `https://${input}`;
   const url = new URL(normalized);
   if (url.protocol !== 'https:') {
@@ -32,7 +38,7 @@ export function buildUrl(serverUrl: string, path: string): string {
       /^[a-z][a-z0-9+.-]*:/i.test(cleanPath) || cleanPath.split('/').some(segment => {
         let decoded: string;
         try { decoded = decodeURIComponent(segment); } catch { return true; }
-        return decoded === '..' || decoded.includes('/') || decoded.includes('\\');
+        return /[\u0000-\u001f\u007f]/.test(decoded) || decoded === '..' || decoded.includes('/') || decoded.includes('\\');
       })) {
     throw new Error('WebDAV 目标路径必须位于配置的服务器内。');
   }

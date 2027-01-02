@@ -18075,7 +18075,7 @@
 	};
 	//#endregion
 	//#region source/src/core/version.ts
-	var APP_VERSION = "0.0.22";
+	var APP_VERSION = "0.0.23";
 	//#endregion
 	//#region source/src/services/storage/inboxService.ts
 	var INBOX_STORAGE_KEY = "mindflow_inbox_items";
@@ -20068,6 +20068,7 @@
 	/** Validate URL and ensure secure origin. */
 	function parseSecureServerUrl(serverUrl) {
 		const input = (serverUrl || "").trim();
+		if (!input || /[\\?#\u0000-\u001f\u007f]/.test(input) || input.startsWith("/") || /^[a-z][a-z0-9+.-]*:/i.test(input) && !/^https?:\/\/[^/]/i.test(input) && !/^[^/:]+:\d+(?:\/|$)/.test(input)) throw new Error("WebDAV 服务器地址无效，请填写 HTTPS 服务器和目录。");
 		const normalized = /^https?:\/\//i.test(input) ? input : `https://${input}`;
 		const url = new URL(normalized);
 		if (url.protocol !== "https:") throw new Error("WebDAV 仅允许 HTTPS 连接，避免账户密码通过明文 HTTP 传输。");
@@ -20087,7 +20088,7 @@
 			} catch {
 				return true;
 			}
-			return decoded === ".." || decoded.includes("/") || decoded.includes("\\");
+			return /[\u0000-\u001f\u007f]/.test(decoded) || decoded === ".." || decoded.includes("/") || decoded.includes("\\");
 		})) throw new Error("WebDAV 目标路径必须位于配置的服务器内。");
 		const target = new URL(cleanPath, base);
 		if (target.origin !== base.origin || !target.pathname.startsWith(base.pathname)) throw new Error("WebDAV 目标路径必须位于配置的服务器内。");
@@ -20191,16 +20192,8 @@
 				message: "请填写 WebDAV 用户名"
 			};
 			try {
-				parseSecureServerUrl(config.serverUrl);
-			} catch (err) {
-				return {
-					success: false,
-					message: err.message || "WebDAV 地址无效"
-				};
-			}
-			const testUrl = buildUrl(config.serverUrl, config.basePath || "");
-			const auth = getAuthHeader(config);
-			try {
+				const testUrl = buildUrl(config.serverUrl, config.basePath || "");
+				const auth = getAuthHeader(config);
 				let response = await requestWebDAV(testUrl, {
 					method: "PROPFIND",
 					headers: {
@@ -20249,13 +20242,14 @@
 		* Attempt to create the remote folder via MKCOL
 		*/
 		static async ensureRemoteFolder(config, signal) {
-			if (!config.basePath || config.basePath === "/" || config.basePath === "") return true;
-			buildUrl(config.serverUrl, config.basePath);
-			const segments = config.basePath.split("/").filter(Boolean);
-			const auth = getAuthHeader(config);
+			const { serverUrl, basePath } = config;
 			try {
+				buildUrl(serverUrl, basePath || "");
+				if (!basePath || basePath === "/") return true;
+				const segments = basePath.split("/").filter(Boolean);
+				const auth = getAuthHeader(config);
 				for (let i = 1; i <= segments.length; i += 1) {
-					const res = await requestWebDAV(buildUrl(config.serverUrl, segments.slice(0, i).join("/") + "/"), {
+					const res = await requestWebDAV(buildUrl(serverUrl, segments.slice(0, i).join("/") + "/"), {
 						method: "MKCOL",
 						signal,
 						headers: { Authorization: auth }
@@ -20332,7 +20326,11 @@
 						headers,
 						body: payload
 					});
-					if (!latest.ok) return {
+					if (![
+						200,
+						201,
+						204
+					].includes(latest.status)) return {
 						success: false,
 						message: `历史版本 ${fileName} 已保存，但最新备份入口更新失败 (HTTP ${latest.status})。可从历史版本恢复。`,
 						statusCode: latest.status
@@ -20368,25 +20366,15 @@
 				success: false,
 				message: "请先配置 WebDAV 服务器及账户信息"
 			};
-			try {
-				parseSecureServerUrl(config.serverUrl);
-			} catch (err) {
-				return {
-					success: false,
-					message: err.message || "WebDAV 地址无效"
-				};
-			}
-			if (fileName !== "mindflow-workspace-backup.json" && !VERSIONED_BACKUP.test(fileName)) return {
+			if (fileName !== "mindflow-workspace-backup.json" && (!VERSIONED_BACKUP.test(fileName) || !Number.isFinite(parseBackupTimestamp(fileName)))) return {
 				success: false,
 				message: "云端历史版本文件名无效"
 			};
-			const remotePath = backupPath(config, fileName);
-			const targetUrl = buildUrl(config.serverUrl, remotePath);
-			const auth = getAuthHeader(config);
 			try {
-				const response = await requestWebDAV(targetUrl, {
+				const remotePath = backupPath(config, fileName);
+				const response = await requestWebDAV(buildUrl(config.serverUrl, remotePath), {
 					method: "GET",
-					headers: { Authorization: auth }
+					headers: { Authorization: getAuthHeader(config) }
 				});
 				if (response.status === 404) return {
 					success: false,
@@ -20403,17 +20391,7 @@
 					message: `下载失败 (HTTP ${response.status})：${response.statusText}`,
 					statusCode: response.status
 				};
-				if (Number(response.headers.get("content-length") || 0) > 20971520) return {
-					success: false,
-					message: "云端备份超过 20 MB 安全导入上限。",
-					statusCode: response.status
-				};
 				const raw = await response.text();
-				if (new TextEncoder().encode(raw).byteLength > 20971520) return {
-					success: false,
-					message: "云端备份超过 20 MB 安全导入上限。",
-					statusCode: response.status
-				};
 				const parsed = JSON.parse(raw);
 				if (!parsed || !parsed.documents || !Array.isArray(parsed.documents)) return {
 					success: false,
