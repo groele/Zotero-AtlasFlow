@@ -1,7 +1,7 @@
 import { requestWebDAV } from './webdavRequest';
 import {
   LATEST_BACKUP, VERSIONED_BACKUP, backupPath, buildUrl, getAuthHeader,
-  parseBackupTimestamp, parseSecureServerUrl,
+  parseBackupDirectory, parseSecureServerUrl,
 } from './webdavPaths';
 import { WebDAVConfig } from '../../core/model/settingsTypes';
 import { MAX_BACKUP_BYTES, WorkspaceBackupData } from '../storage/backupService';
@@ -16,6 +16,9 @@ export interface RemoteBackupVersion {
   fileName: string;
   createdAt: number;
 }
+
+// A directory expands into a DOM. Give it a separate limit from workspace downloads.
+const MAX_DIRECTORY_BYTES = 8 * 1024 * 1024;
 
 
 export class WebDAVService {
@@ -32,24 +35,11 @@ export class WebDAVService {
     const response = await requestWebDAV(folderUrl, {
       method: 'PROPFIND',
       headers: { Authorization: getAuthHeader(config), Depth: '1' },
-    });
+    }, { maxBytes: MAX_DIRECTORY_BYTES });
     if (response.status !== 207 && response.status !== 200) {
       throw new Error(`无法列出云端历史版本 (HTTP ${response.status})`);
     }
-    const xml = new DOMParser().parseFromString(await response.text(), 'application/xml');
-    if (xml.getElementsByTagName('parsererror').length) throw new Error('云端目录响应不是有效 XML');
-    const hrefs = Array.from(xml.getElementsByTagName('*')).filter((element) => element.localName === 'href');
-    const versions: RemoteBackupVersion[] = [];
-    for (const href of hrefs) {
-      try {
-        const url = new URL(href.textContent || '', folderUrl);
-        if (url.origin !== new URL(folderUrl).origin) continue;
-        const name = decodeURIComponent(url.pathname.split('/').pop() || '');
-        if (!VERSIONED_BACKUP.test(name) || url.toString() !== buildUrl(config.serverUrl, backupPath(config, name))) continue;
-        versions.push({ fileName: name, createdAt: parseBackupTimestamp(name) });
-      } catch { /* Ignore unrelated DAV resources. */ }
-    }
-    return versions.sort((a, b) => b.createdAt - a.createdAt);
+    return parseBackupDirectory(await response.text(), folderUrl);
   }
   /** Validate URL and ensure secure origin */
   public static async requestServerPermission(serverUrl: string): Promise<boolean> {
@@ -61,8 +51,6 @@ export class WebDAVService {
     parseSecureServerUrl(serverUrl);
     return true;
   }
-
-
 
   /** Retained for external callers and tests; delegates to the shared path primitives. */
   public static buildUrl(serverUrl: string, path: string): string {

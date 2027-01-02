@@ -18075,7 +18075,7 @@
 	};
 	//#endregion
 	//#region source/src/core/version.ts
-	var APP_VERSION = "0.0.21";
+	var APP_VERSION = "0.0.22";
 	//#endregion
 	//#region source/src/services/storage/inboxService.ts
 	var INBOX_STORAGE_KEY = "mindflow_inbox_items";
@@ -20009,7 +20009,15 @@
 			const reader = response.body?.getReader();
 			let text = "";
 			if (reader) {
-				const decoder = new TextDecoder();
+				const decoder = new TextDecoder("utf-8", { fatal: true });
+				const decode = (chunk) => {
+					try {
+						return decoder.decode(chunk, { stream: chunk !== void 0 });
+					} catch {
+						controller.abort();
+						throw new Error("WebDAV 响应不是有效的 UTF-8 文本");
+					}
+				};
 				let bytes = 0;
 				const cancelRead = () => {
 					reader.cancel().catch(() => void 0);
@@ -20025,9 +20033,9 @@
 							controller.abort();
 							throw new Error("WebDAV 响应超过安全读取上限");
 						}
-						text += decoder.decode(chunk.value, { stream: true });
+						text += decode(chunk.value);
 					}
-					text += decoder.decode();
+					text += decode();
 				} finally {
 					controller.signal.removeEventListener("abort", cancelRead);
 					reader.releaseLock();
@@ -20101,10 +20109,38 @@
 	function parseBackupTimestamp(fileName) {
 		const stamp = fileName.slice(19, 35);
 		const iso = `${stamp.slice(0, 4)}-${stamp.slice(4, 6)}-${stamp.slice(6, 8)}T${stamp.slice(9, 11)}:${stamp.slice(11, 13)}:${stamp.slice(13, 15)}Z`;
-		return Date.parse(iso);
+		const parsed = Date.parse(iso);
+		return Number.isFinite(parsed) && new Date(parsed).toISOString() === iso.replace("Z", ".000Z") ? parsed : NaN;
+	}
+	/** Parse a bounded DAV listing. Never follow URLs returned by the server. */
+	function parseBackupDirectory(text, folderUrl) {
+		if (/<!DOCTYPE\b/i.test(text)) throw new Error("云端目录不允许包含 DOCTYPE 声明");
+		const xml = new DOMParser().parseFromString(text, "application/xml");
+		if (xml.getElementsByTagName("parsererror").length) throw new Error("云端目录响应不是有效 XML");
+		const origin = new URL(folderUrl).origin;
+		const seen = /* @__PURE__ */ new Set();
+		const versions = [];
+		for (const href of xml.getElementsByTagName("*")) {
+			if (href.localName !== "href") continue;
+			try {
+				const url = new URL(href.textContent || "", folderUrl);
+				if (url.origin !== origin) continue;
+				const name = decodeURIComponent(url.pathname.split("/").pop() || "");
+				if (seen.has(name) || !VERSIONED_BACKUP.test(name) || url.href !== new URL(name, folderUrl).href) continue;
+				const createdAt = parseBackupTimestamp(name);
+				if (!Number.isFinite(createdAt)) continue;
+				seen.add(name);
+				versions.push({
+					fileName: name,
+					createdAt
+				});
+			} catch {}
+		}
+		return versions.sort((a, b) => b.createdAt - a.createdAt);
 	}
 	//#endregion
 	//#region source/src/services/sync/webdavService.ts
+	var MAX_DIRECTORY_BYTES = 8388608;
 	var WebDAVService = class {
 		static uploadQueue = Promise.resolve();
 		static sameAutoSyncConfig(a, b) {
@@ -20125,23 +20161,9 @@
 					Authorization: getAuthHeader(config),
 					Depth: "1"
 				}
-			});
+			}, { maxBytes: MAX_DIRECTORY_BYTES });
 			if (response.status !== 207 && response.status !== 200) throw new Error(`无法列出云端历史版本 (HTTP ${response.status})`);
-			const xml = new DOMParser().parseFromString(await response.text(), "application/xml");
-			if (xml.getElementsByTagName("parsererror").length) throw new Error("云端目录响应不是有效 XML");
-			const hrefs = Array.from(xml.getElementsByTagName("*")).filter((element) => element.localName === "href");
-			const versions = [];
-			for (const href of hrefs) try {
-				const url = new URL(href.textContent || "", folderUrl);
-				if (url.origin !== new URL(folderUrl).origin) continue;
-				const name = decodeURIComponent(url.pathname.split("/").pop() || "");
-				if (!VERSIONED_BACKUP.test(name) || url.toString() !== buildUrl(config.serverUrl, backupPath(config, name))) continue;
-				versions.push({
-					fileName: name,
-					createdAt: parseBackupTimestamp(name)
-				});
-			} catch {}
-			return versions.sort((a, b) => b.createdAt - a.createdAt);
+			return parseBackupDirectory(await response.text(), folderUrl);
 		}
 		/** Validate URL and ensure secure origin */
 		static async requestServerPermission(serverUrl) {

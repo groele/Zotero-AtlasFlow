@@ -62,5 +62,31 @@ export function parseBackupTimestamp(fileName: string): number {
   const start = 'mindflow-workspace-'.length;
   const stamp = fileName.slice(start, start + 16);
   const iso = `${stamp.slice(0, 4)}-${stamp.slice(4, 6)}-${stamp.slice(6, 8)}T${stamp.slice(9, 11)}:${stamp.slice(11, 13)}:${stamp.slice(13, 15)}Z`;
-  return Date.parse(iso);
+  const parsed = Date.parse(iso);
+  // Date.parse normalizes dates such as 29 February in a non-leap year.
+  return Number.isFinite(parsed) && new Date(parsed).toISOString() === iso.replace('Z', '.000Z') ? parsed : NaN;
+}
+
+/** Parse a bounded DAV listing. Never follow URLs returned by the server. */
+export function parseBackupDirectory(text: string, folderUrl: string) {
+  if (/<!DOCTYPE\b/i.test(text)) throw new Error('云端目录不允许包含 DOCTYPE 声明');
+  const xml = new DOMParser().parseFromString(text, 'application/xml');
+  if (xml.getElementsByTagName('parsererror').length) throw new Error('云端目录响应不是有效 XML');
+  const origin = new URL(folderUrl).origin;
+  const seen = new Set<string>();
+  const versions: { fileName: string; createdAt: number }[] = [];
+  for (const href of xml.getElementsByTagName('*')) {
+    if (href.localName !== 'href') continue;
+    try {
+      const url = new URL(href.textContent || '', folderUrl);
+      if (url.origin !== origin) continue;
+      const name = decodeURIComponent(url.pathname.split('/').pop() || '');
+      if (seen.has(name) || !VERSIONED_BACKUP.test(name) || url.href !== new URL(name, folderUrl).href) continue;
+      const createdAt = parseBackupTimestamp(name);
+      if (!Number.isFinite(createdAt)) continue;
+      seen.add(name);
+      versions.push({ fileName: name, createdAt });
+    } catch { /* Ignore unrelated DAV resources. */ }
+  }
+  return versions.sort((a, b) => b.createdAt - a.createdAt);
 }

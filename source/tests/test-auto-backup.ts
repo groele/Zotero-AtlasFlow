@@ -132,6 +132,36 @@ run('the connection probe skips an unused response body', async () => {
   assert.equal(cancelled, 1);
 });
 
+run('reject malformed UTF-8 before it can silently replace text in a restored backup', async () => {
+  globalThis.fetch = async () => new Response(new Uint8Array([34, 0xc3, 0x28, 34]));
+  await assert.rejects(requestWebDAV(config.serverUrl, {}), /UTF-8/i);
+});
+
+run('directory parsing rejects DTDs and oversized listings before DOM allocation', async () => {
+  globalThis.fetch = async () => new Response('<!DOCTYPE multistatus><multistatus/>', { status: 207 });
+  await assert.rejects(WebDAVService.listBackupVersions(config), /DOCTYPE/);
+  globalThis.fetch = async () => new Response('small', { status: 207, headers: { 'Content-Length': String(9 * 1024 * 1024) } });
+  await assert.rejects(WebDAVService.listBackupVersions(config), /上限/);
+});
+
+run('directory response includes each valid UTC backup once and ignores unrelated paths', async () => {
+  const file = 'mindflow-workspace-20240229T135959Z-aabbccdd.json';
+  const bad = file.replace('20240229', '20230229');
+  const hrefs = [file, file, bad, 'https://other.invalid/' + file, '../' + file];
+  const originalParser = globalThis.DOMParser;
+  globalThis.DOMParser = class {
+    parseFromString() {
+      return { getElementsByTagName: (tag: string) => tag === 'parsererror' ? [] :
+        hrefs.map(textContent => ({ localName: 'href', textContent })) };
+    }
+  } as unknown as typeof DOMParser;
+  globalThis.fetch = async () => new Response('<multistatus/>', { status: 207 });
+  try {
+    assert.deepEqual(await WebDAVService.listBackupVersions(config),
+      [{ fileName: file, createdAt: Date.UTC(2024, 1, 29, 13, 59, 59) }]);
+  } finally { globalThis.DOMParser = originalParser; }
+});
+
 let failures = 0;
 for (const [name, task] of cases) {
   requests.length = 0;

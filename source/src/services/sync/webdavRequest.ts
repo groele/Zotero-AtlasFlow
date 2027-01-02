@@ -44,7 +44,15 @@ export async function requestWebDAV(url: string, init: RequestInit,
     const reader = response.body?.getReader();
     let text = '';
     if (reader) {
-      const decoder = new TextDecoder();
+      // Replacement characters can turn a damaged backup into valid but altered JSON.
+      const decoder = new TextDecoder('utf-8', { fatal: true });
+      const decode = (chunk?: Uint8Array) => {
+        try { return decoder.decode(chunk, { stream: chunk !== undefined }); }
+        catch {
+          controller.abort();
+          throw new Error('WebDAV 响应不是有效的 UTF-8 文本');
+        }
+      };
       let bytes = 0;
       const cancelRead = () => { void reader.cancel().catch(() => undefined); };
       controller.signal.addEventListener('abort', cancelRead, { once: true });
@@ -58,9 +66,9 @@ export async function requestWebDAV(url: string, init: RequestInit,
             controller.abort();
             throw new Error('WebDAV 响应超过安全读取上限');
           }
-          text += decoder.decode(chunk.value, { stream: true });
+          text += decode(chunk.value);
         }
-        text += decoder.decode();
+        text += decode();
       } finally {
         controller.signal.removeEventListener('abort', cancelRead);
         reader.releaseLock();
