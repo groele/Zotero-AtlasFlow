@@ -17,6 +17,6 @@
   "repository": "https://github.com/groele/Zotero-AtlasFlow",
   "addonID": "mindflow@groele.org",
   "version": "0.0.23",
-  "releaseStatus": "unreleased",
+  "releaseStatus": "released",
   "license": "MIT"
 }
